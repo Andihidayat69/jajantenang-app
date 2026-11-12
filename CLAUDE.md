@@ -1,0 +1,61 @@
+# CLAUDE.md
+
+Application code for **Jajan Tenang**: a mobile financial habit companion for Android and iOS, built for Gen Z (ages 18–29, already earning an income). It helps users pause before impulsive buys, save first on payday, and stay consistent through missions and points, without taking away the joy of spending. A mascot keeps them company at key moments.
+
+## Where Context Lives
+
+This file is always loaded, so it stays short. Read the documents below only when the task needs them.
+
+| Need | Read |
+|---|---|
+| What the product is, who it is for, what each version includes | `docs/product/product-definition.md` |
+| How the app looks, moves and speaks (colors, character, tone) | `docs/design/design-system.md` |
+| How a feature should behave | `docs/specs/<feature>.md` (new specs start from `docs/specs/_template.md`) |
+| Current stack and data flow | `docs/architecture/architecture.md` |
+| Stored data: entities, fields, relations | `docs/architecture/data-model.md` |
+| Backend endpoints (only if there is a backend) | `docs/architecture/api.md` |
+| Why the architecture is the way it is | `docs/decisions/` (new decisions start from `docs/decisions/_template.md`) |
+| What a domain term means and how to name it in code | `docs/glossary.md` |
+
+If a document is contradictory or unclear, ask first; do not guess.
+
+## Way of Working: Agentic Engineering
+
+- **Spec first, then code.** Every feature has an approved spec in `docs/specs/` before it is implemented.
+- **Tests and evals are written before or alongside the code.** A feature is not done until its tests pass.
+- **Keep the prototype vs production boundary explicit.** Experiments (for example, character animation) may be built quickly, but they are marked as prototypes and are not merged into core code without tests.
+- **Humans own architecture and final judgment.** Architecture decisions are recorded in `docs/decisions/`, and every line that ships is reviewed.
+- **Keep context current.** When code changes behavior, update the matching spec, glossary entry or decision in the same change.
+
+## Language
+
+- English: code, comments, commit messages, all of `docs/`, and this file.
+- Indonesian: user-facing app text only (character greetings, notifications, education articles).
+
+## Scope of This Repo
+
+This repo builds the **Next** version: a working app with real data storage. (v0.1 is a clickable prototype made outside this repo.)
+
+1. Tier 1: welcome and Financial Habit Check (ending with the jajan budget), Home, Pause Before Buying (the signature flow), Smart Saving, Payday Reminder, Expense Tracker.
+2. Tier 2: Daily Habit Mission, Habit Tracker, Progress Report.
+
+Out of scope: Saving Battle, leaderboards, saving with friends, Split Bill, bank or e-wallet connection, and the Later version (premium features, scan bill, full character animation). Full list and open questions are in `docs/product/product-definition.md`.
+
+## Hard Rules
+
+- User financial data is sensitive. Do not log it, send it to third-party services, or use real data as examples in code or tests. Use made-up data.
+- Do not commit secrets, API keys, or `.env` files.
+- Do not add features outside the scope above without approval.
+- This repo is self-contained. Docs and code reference only files inside the repo, never paths or file names outside it. If outside material is needed, bring its content into `docs/` first.
+
+## Stack
+
+Expo (React Native) with TypeScript, using development builds (not Expo Go). Local-first: no backend, all data in an on-device SQLite database encrypted with SQLCipher, accessed through Drizzle ORM. Tests: Jest + React Native Testing Library, Maestro for end-to-end. Details in `docs/architecture/architecture.md`, reasons in `docs/decisions/0001`–`0004`.
+
+The app sends no user data over the network. Adding any network call or backend needs a new decision.
+
+## Not Yet Decided
+
+- Source folder structure, build and test commands: —
+
+Update this section as soon as a decision is made (record it in `docs/decisions/`), then move the result into the appropriate section.
