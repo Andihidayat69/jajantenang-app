@@ -2,7 +2,7 @@
 
 Mobile personal finance app (Android and iOS) for Gen Z: control spending, reduce impulsive buying, build a saving habit.
 
-Status: pre-development. Stack decided: Expo (React Native) + TypeScript, local-first with encrypted SQLite (see `docs/decisions/`). No code yet.
+Status: project scaffolded (Expo SDK 58), no features yet. Stack: Expo (React Native) + TypeScript, local-first with encrypted SQLite (see `docs/decisions/`).
 
 ## Structure
 
@@ -23,4 +23,12 @@ Status: pre-development. Stack decided: Expo (React Native) + TypeScript, local-
 
 ## Getting Started
 
-—
+Requirements: Node 22, Android SDK (for Android), Xcode (for local iOS builds).
+
+```bash
+npm install
+npm test
+npx expo run:android   # development build; Expo Go does not work with this app
+```
+
+All commands are listed in `CLAUDE.md`.

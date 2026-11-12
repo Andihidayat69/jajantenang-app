@@ -54,8 +54,37 @@ Expo (React Native) with TypeScript, using development builds (not Expo Go). Loc
 
 The app sends no user data over the network. Adding any network call or backend needs a new decision.
 
+Expo ships breaking changes every SDK release; do not rely on memory for Expo or React Native APIs. Check the `expo` major version in `package.json` and read the matching docs at `https://docs.expo.dev/versions/v<major>.0.0/` (index: `https://docs.expo.dev/llms.txt`).
+
+## Folder Structure
+
+| Path | Contents |
+|---|---|
+| `src/app/` | Expo Router routes only: every file is a screen, `_layout.tsx` defines navigators. No tests or helpers here. |
+| `src/db/` | Drizzle schema (`schema.ts`) and generated migrations (`migrations/`) |
+| `src/__tests__/` | Tests for screens and components |
+| `assets/` | Icons, splash, fonts, mascot images |
+
+`ios/` and `android/` are generated (Continuous Native Generation) and not committed. Never edit them by hand; configure native behavior in `app.json` and config plugins.
+
+## Commands
+
+```bash
+npx expo install <package>  # always use this to add packages (picks SDK-compatible versions)
+npx expo run:android        # build and run a development build on Android
+npx expo start              # start the dev server for an installed development build
+npm test                    # Jest unit and component tests
+npm run typecheck           # TypeScript
+npm run lint                # ESLint
+npm run db:generate         # generate a Drizzle migration after changing src/db/schema.ts
+npx expo-doctor             # check dependency and config issues
+```
+
+Run `npm test`, `npm run typecheck` and `npm run lint` before calling a task done. Expo Go does not work (SQLCipher needs a development build).
+
 ## Not Yet Decided
 
-- Source folder structure, build and test commands: —
+- Android package name and iOS bundle identifier: —
+- iOS builds: Xcode is not installed on the development Mac; local iOS builds or EAS Build: —
 
 Update this section as soon as a decision is made (record it in `docs/decisions/`), then move the result into the appropriate section.
