@@ -13,6 +13,8 @@ test("Home starts safe; editing the budget from Profil updates Home", async () =
   await fireEvent.press(screen.getByLabelText("Profil"));
   await waitFor(() => expect(app.getPathname()).toBe("/profil"));
   expect(screen.getByText("Si Gercep")).toBeTruthy();
+  const { expo } = require("../../app.json");
+  expect(screen.getByTestId("app-version")).toHaveTextContent(`Versi ${expo.version} (${expo.android.versionCode})`);
   expect(screen.getByTestId("profile-budget")).toHaveTextContent("Rp800.000");
 
   await fireEvent.press(screen.getByText("Ubah kuota"));

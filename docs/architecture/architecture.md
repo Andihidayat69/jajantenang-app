@@ -31,6 +31,7 @@ Everything happens on the device; the app sends no user data over the network.
 
 - Expo SDK 58 (React Native 0.88), Expo Router, TypeScript strict.
 - `app.json`: `expo-sqlite` plugin with `useSQLCipher: true`; `expo-secure-store` and `expo-notifications` plugins.
+- App icon, Android adaptive icon (Ice Blue background, with a monochrome layer for themed icons), splash (stacked logo on Soft White) and the notification small icon come from `assets/brand/`; `expo-notifications` is configured with the notification icon and Electric Blue accent.
 - `babel.config.js` and `metro.config.js` bundle Drizzle's `.sql` migration files into the app; `drizzle.config.ts` points Drizzle Kit at `src/db/`.
 
 Folder structure and commands are listed in `CLAUDE.md`.

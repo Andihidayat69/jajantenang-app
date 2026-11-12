@@ -70,7 +70,8 @@ Expo ships breaking changes every SDK release; do not rely on memory for Expo or
 | `src/__tests__/` | Tests. Whole-app tests render the real routes through `src/test-utils/app.tsx`, one scenario per file (expo-router keeps navigation state in module globals). |
 | `src/types/` | Ambient type declarations (for example `*.sql` imports) |
 | `src/test-utils/` | Test harness and mocks (an in-memory profile store replaces SQLite; `reanimated-mock.tsx` replaces Reanimated, whose own mock fails under Jest in 4.7) |
-| `assets/` | Icons, splash, and `mascot/` (the 15 poses, WebP) |
+| `assets/` | `brand/` (app icon, adaptive and notification icons, splash and header logos; sources in `brand/source/`, derived by `tools/build_icons.py`) and `mascot/` (the 15 poses, WebP) |
+| `tools/` | Asset scripts (`build_icons.py`) |
 
 Code imports use the `@/` alias for `src/` (and `@/assets/` for `assets/`).
 
@@ -87,7 +88,10 @@ npm run typecheck           # TypeScript
 npm run lint                # ESLint
 npm run db:generate         # generate a Drizzle migration after changing src/db/schema.ts
 npx expo-doctor             # check dependency and config issues
+python3 tools/build_icons.py  # rebuild icons after changing assets/brand/source (needs Pillow)
 ```
+
+Versioning (decision 0005): every shared build bumps the build number in `app.json`, gets a `CHANGELOG.md` entry and a `v<version>` tag. Test APK for phones (release, JavaScript bundled): `npx expo prebuild --platform android --clean`, then `cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a`. Details in `README.md`.
 
 Run `npm test`, `npm run typecheck` and `npm run lint` before calling a task done. Expo Go does not work (SQLCipher needs a development build).
 

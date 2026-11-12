@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText, Button, Card, Pad, Screen, StepHeader } from "@/components";
 import { habitTypeContent } from "@/features/habit-check/habit-types";
+import { appVersionLabel } from "@/lib/app-version";
 import { formatRupiah } from "@/lib/money";
 import { useProfile } from "@/state/profile-context";
 
@@ -41,6 +42,9 @@ export default function Profil() {
             onPress={() => router.push("/gajian")}
           />
         </Card>
+        <AppText variant="caption" align="center" style={styles.version} testID="app-version">
+          Versi {appVersionLabel()}
+        </AppText>
       </Pad>
     </Screen>
   );
@@ -49,4 +53,5 @@ export default function Profil() {
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center" },
   grow: { flex: 1, gap: 2 },
+  version: { marginTop: 8, opacity: 0.7 },
 });

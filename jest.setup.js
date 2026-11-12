@@ -6,3 +6,12 @@ require("react-native-reanimated");
 
 // expo-notifications has no native module under Jest; use an in-memory stand-in.
 jest.mock("expo-notifications", () => require("./src/test-utils/notifications-mock"));
+
+// expo-constants has no embedded app config under Jest; read the real app.json so the version
+// shown in Profil is tested against the actual configuration.
+jest.mock("expo-constants", () => {
+  const actual = jest.requireActual("expo-constants");
+  const expoConfig = require("./app.json").expo;
+  const constants = { ...(actual.default ?? actual), expoConfig };
+  return { __esModule: true, ...constants, default: constants };
+});
