@@ -1,14 +1,15 @@
 import { Feather } from "@expo/vector-icons";
+import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { colors, layout } from "@/theme";
 
 import { AppText } from "./AppText";
 
-type Props = { label: string; onBack: () => void; step?: number; total?: number };
+type Props = { label: string; onBack: () => void; step?: number; total?: number; right?: ReactNode };
 
 /** Back button, optional step dots, and a label. step is 0-based. */
-export function StepHeader({ label, onBack, step, total }: Props) {
+export function StepHeader({ label, onBack, step, total, right }: Props) {
   return (
     <View style={styles.bar}>
       <Pressable accessibilityRole="button" accessibilityLabel="Kembali" onPress={onBack} style={styles.back} hitSlop={8}>
@@ -26,6 +27,7 @@ export function StepHeader({ label, onBack, step, total }: Props) {
           {label}
         </AppText>
       </View>
+      {right}
     </View>
   );
 }

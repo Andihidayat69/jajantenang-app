@@ -65,6 +65,41 @@ One row per Pause Before Buying decision. Spec: `docs/specs/pause-before-buying.
 
 A "buy" writes the pause and its expense in one transaction. The points total is the sum of `points` over all pauses.
 
+### Goals
+
+Saving goals. Spec: `docs/specs/smart-saving.md`.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID |
+| `name` | `name` | text, not null | Up to 30 characters, trimmed |
+| `icon` | `icon` | text, not null | `smartphone`, `music`, `map`, `gift`, `book`, `shield`, `home` or `star` |
+| `target` | `target` | integer, not null | Rupiah; > 0 (check constraint); the app allows Rp1.000 to Rp100.000.000 |
+| `createdAt` | `created_at` | integer (ms), not null | Orders goals; the main goal is the oldest unfinished one |
+| `updatedAt` | `updated_at` | integer (ms), not null | |
+| `reachedAt` | `reached_at` | integer (ms) | Set when deposits first reach the target (one-time celebration); cleared if they drop below it. Updated in the same transaction as the deposit change |
+
+### Deposits
+
+Money recorded as set aside toward a goal. Not expenses.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID |
+| `goalId` | `goal_id` | text, not null | Foreign key to `goals.id`, `ON DELETE CASCADE` (indexed) |
+| `amount` | `amount` | integer, not null | Rupiah; > 0 (check constraint) |
+| `occurredOn` | `occurred_on` | text, not null | Local calendar date `YYYY-MM-DD` (indexed) |
+| `source` | `source` | text, not null | `manual` or `pause`. Only `pause` deposits reduce jajan left, in their own month |
+| `pauseId` | `pause_id` | text | For `source = pause`: the pause it came from. Foreign key, `ON DELETE SET NULL` |
+| `createdAt` | `created_at` | integer (ms), not null | |
+| `updatedAt` | `updated_at` | integer (ms), not null | |
+
+Saved per goal = sum of its deposits.
+
 ## Relations
 
-- `pauses.entry_id` → `entries.id` (optional, on delete set null). Foreign keys are enforced (`PRAGMA foreign_keys = ON` when the database opens).
+Foreign keys are enforced (`PRAGMA foreign_keys = ON` when the database opens).
+
+- `pauses.entry_id` → `entries.id` (optional, on delete set null).
+- `deposits.goal_id` → `goals.id` (required, on delete cascade).
+- `deposits.pause_id` → `pauses.id` (optional, on delete set null).

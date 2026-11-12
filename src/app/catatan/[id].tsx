@@ -2,11 +2,12 @@ import { Redirect, router, useLocalSearchParams } from "expo-router";
 
 import { useToast } from "@/components";
 import { EntryForm } from "@/features/expenses/EntryForm";
-import { summarizeMonth } from "@/features/expenses/summary";
 import { savedMessage } from "@/features/expenses/toast-message";
+import { jajanForMonth } from "@/features/home/jajan";
 import { monthOf } from "@/lib/dates";
 import { useEntries } from "@/state/entries-context";
 import { useProfile } from "@/state/profile-context";
+import { useSavings } from "@/state/savings-context";
 import { useToday } from "@/state/use-today";
 
 export default function EditEntry() {
@@ -14,6 +15,7 @@ export default function EditEntry() {
   const today = useToday();
   const { entries, updateEntry, removeEntry } = useEntries();
   const { profile } = useProfile();
+  const { deposits } = useSavings();
   const toast = useToast();
   const entry = entries.find((e) => e.id === id);
   if (!entry) return <Redirect href="/catat" />;
@@ -27,8 +29,9 @@ export default function EditEntry() {
       onSave={async (input) => {
         const saved = await updateEntry(entry.id, input);
         const after = entries.map((e) => (e.id === entry.id ? saved : e));
-        const jajanSpent = summarizeMonth(after, monthOf(today)).jajanSpent;
-        toast(savedMessage(input, (profile?.jajanBudget ?? 0) - jajanSpent));
+        const budget = profile?.jajanBudget ?? 0;
+        const { status } = jajanForMonth(budget, after, deposits, monthOf(today));
+        toast(savedMessage(input, status.left));
         router.back();
       }}
       onDelete={async () => {

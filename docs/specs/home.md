@@ -1,10 +1,10 @@
 # Home
 
-- Status: implemented in part (2026-11-13): header (with the points chip), hero, Pause card, Profil and budget editing. The main saving goal card and payday pop-up ship with their features (see Delivery Order).
+- Status: implemented in part (2026-11-13): everything except the payday pop-up, which ships with Payday Reminder (see Delivery Order).
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: "Tier 1 also includes … the Home screen")
 - Depends on: `docs/specs/ui-foundation.md`, `docs/specs/financial-habit-check.md` (jajan budget)
-- Related, specs not written yet: Expense Tracker (jajan spending), Pause Before Buying, Smart Saving, Payday Reminder
+- Related: `docs/specs/expense-tracker.md`, `docs/specs/pause-before-buying.md`, `docs/specs/smart-saving.md`; spec not written yet: Payday Reminder
 
 ## Goal
 
@@ -31,7 +31,7 @@ Beranda tab, top to bottom. At most three blocks below the hero (design system).
 
 ### Jajan Left
 
-- `jajanLeft = jajanBudget − jajanSpentThisMonth`.
+- `jajanLeft = jajanBudget − jajanSpentThisMonth − jajanMovedToSavingThisMonth`. The last term is the sum of this month's deposits made from Pause Before Buying ("Pindahkan ke tabungan"); it is 0 until Smart Saving ships. See `docs/specs/smart-saving.md`, Jajan Left and Deposits.
 - `jajanSpentThisMonth` = the sum of expenses recorded in the jajan categories: Makan & jajan, Belanja online and Hiburan. Transportasi, Tagihan and Lainnya are recorded in Expense Tracker but do not reduce jajan left. (The v0.1 prototype counted every expense.) whose date falls in the current calendar month (1st to last day), in the phone's time zone. Calendar month rather than payday to payday, because the payday is optional and not set during onboarding.
 - The big number shows `jajanLeft`; negative values show as `−Rp25.000`.
 - The progress bar shows the share of the budget already spent (clamped to 0–100%).

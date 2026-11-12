@@ -67,3 +67,44 @@ export const pauses = sqliteTable(
     check("pauses_points_not_negative", sql`${t.points} >= 0`),
   ],
 );
+
+/** Saving goals (docs/specs/smart-saving.md). */
+export const goals = sqliteTable(
+  "goals",
+  {
+    id: text("id").primaryKey(), // UUID
+    name: text("name").notNull(),
+    icon: text("icon", { enum: ["smartphone", "music", "map", "gift", "book", "shield", "home", "star"] }).notNull(),
+    /** Integer rupiah. */
+    target: integer("target").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+    /** When deposits first reached the target; cleared if they drop below it. */
+    reachedAt: integer("reached_at", { mode: "timestamp_ms" }),
+  },
+  (t) => [check("goals_target_positive", sql`${t.target} > 0`)],
+);
+
+/** Deposits toward saving goals. Not expenses; only `source = pause` reduces jajan left. */
+export const deposits = sqliteTable(
+  "deposits",
+  {
+    id: text("id").primaryKey(), // UUID
+    goalId: text("goal_id")
+      .notNull()
+      .references(() => goals.id, { onDelete: "cascade" }),
+    /** Integer rupiah. */
+    amount: integer("amount").notNull(),
+    /** Local calendar date, YYYY-MM-DD. */
+    occurredOn: text("occurred_on").notNull(),
+    source: text("source", { enum: ["manual", "pause"] }).notNull(),
+    pauseId: text("pause_id").references(() => pauses.id, { onDelete: "set null" }),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [
+    index("deposits_goal_id").on(t.goalId),
+    index("deposits_occurred_on").on(t.occurredOn),
+    check("deposits_amount_positive", sql`${t.amount} > 0`),
+  ],
+);

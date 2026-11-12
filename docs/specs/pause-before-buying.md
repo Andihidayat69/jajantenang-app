@@ -4,7 +4,7 @@
 - Tier: 1 (signature flow)
 - Product reference: `docs/product/product-definition.md` (Features: Pause Before Buying)
 - Depends on: `docs/specs/home.md` (jajan left, Pause card), `docs/specs/expense-tracker.md` (a "buy" records an expense)
-- Related, spec not written yet: Smart Saving ("Pindahkan ke tabungan")
+- Related: `docs/specs/smart-saving.md` ("Pindahkan ke tabungan")
 
 ## Goal
 
@@ -63,7 +63,7 @@ Four steps, each with a step header "Langkah N dari 4" and step dots. One job pe
 - Hero with the `gembira` mascot and a short confetti burst (respects reduce-motion), title "Keren, kamu tahan diri!".
 - Label "Uang yang terselamatkan" and the big number = price.
 - Points chip (Butter Yellow): "+10 poin" when this wait earned points; hidden when it did not (see Points).
-- Buttons: "Kembali ke beranda". "Pindahkan ke tabungan" is added when Smart Saving exists.
+- Buttons: primary "Pindahkan ke tabungan" (opens a deposit; see `docs/specs/smart-saving.md`) and secondary "Kembali ke beranda".
 
 ### Step 4b: Bought
 
@@ -111,7 +111,6 @@ Points total = the sum of `points` over all pause records (other sources, such a
 
 ## Out of Scope
 
-- "Pindahkan ke tabungan" (ships with Smart Saving).
 - Reminders to revisit a waited item, or a list of waited items.
 - Buy-or-wait advice (premium; product definition open question 3).
 - Spending points, streaks.

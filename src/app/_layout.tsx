@@ -9,11 +9,14 @@ import { AppText, Mascot, ToastProvider } from "@/components";
 import type { EntryStore } from "@/db/entry-store";
 import { openAppStores } from "@/db/open";
 import type { PauseStore } from "@/db/pause-store";
+import type { SavingStore } from "@/db/saving-store";
 import type { Profile, ProfileStore } from "@/db/profile-store";
 import type { Entry } from "@/features/expenses/entry";
 import type { Pause } from "@/features/pause/pause";
+import type { Deposit, SavingGoal } from "@/features/saving/goals";
 import { EntriesProvider } from "@/state/entries-context";
 import { PausesProvider } from "@/state/pauses-context";
+import { SavingsProvider } from "@/state/savings-context";
 import { ProfileProvider, useProfile } from "@/state/profile-context";
 import { colors, layout } from "@/theme";
 import { appFonts } from "@/theme/fonts";
@@ -27,6 +30,9 @@ type Ready = {
   entries: Entry[];
   pauseStore: PauseStore;
   pauses: Pause[];
+  savingStore: SavingStore;
+  goals: SavingGoal[];
+  deposits: Deposit[];
 };
 
 export default function RootLayout() {
@@ -40,10 +46,12 @@ export default function RootLayout() {
     (async () => {
       try {
         const stores = await openAppStores();
-        const [profile, entries, pauses] = await Promise.all([
+        const [profile, entries, pauses, goals, deposits] = await Promise.all([
           stores.profile.getProfile(),
           stores.entries.listAll(),
           stores.pauses.listAll(),
+          stores.saving.listGoals(),
+          stores.saving.listDeposits(),
         ]);
         if (!cancelled) {
           setReady({
@@ -53,6 +61,9 @@ export default function RootLayout() {
             entries,
             pauseStore: stores.pauses,
             pauses,
+            savingStore: stores.saving,
+            goals,
+            deposits,
           });
         }
       } catch {
@@ -78,12 +89,14 @@ export default function RootLayout() {
   return (
     <ProfileProvider store={ready.profileStore} initialProfile={ready.profile}>
       <EntriesProvider store={ready.entryStore} initialEntries={ready.entries}>
-        <PausesProvider store={ready.pauseStore} initialPauses={ready.pauses}>
-          <ToastProvider>
-            <StatusBar style="dark" />
-            <RootStack />
-          </ToastProvider>
-        </PausesProvider>
+        <SavingsProvider store={ready.savingStore} initialGoals={ready.goals} initialDeposits={ready.deposits}>
+          <PausesProvider store={ready.pauseStore} initialPauses={ready.pauses}>
+            <ToastProvider>
+              <StatusBar style="dark" />
+              <RootStack />
+            </ToastProvider>
+          </PausesProvider>
+        </SavingsProvider>
       </EntriesProvider>
     </ProfileProvider>
   );
@@ -105,6 +118,12 @@ function RootStack() {
         <Stack.Screen name="catatan/[id]" />
         <Stack.Screen name="riwayat" />
         <Stack.Screen name="tahan" />
+        <Stack.Screen name="tujuan/baru" />
+        <Stack.Screen name="tujuan/[id]" />
+        <Stack.Screen name="tujuan/ubah/[id]" />
+        <Stack.Screen name="setoran/baru" />
+        <Stack.Screen name="setoran/[id]" />
+        <Stack.Screen name="setoran/tercapai" />
       </Stack.Protected>
     </Stack>
   );

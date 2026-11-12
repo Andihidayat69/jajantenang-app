@@ -8,13 +8,16 @@ import { fireEvent, renderRouter, screen } from "expo-router/testing-library";
 
 import { createInMemoryEntryStore, type EntryStore } from "@/db/entry-store";
 import { createInMemoryPauseStore, type PauseStore } from "@/db/pause-store";
+import { createInMemorySavingStore, type SavingStore } from "@/db/saving-store";
 import { createInMemoryProfileStore, type Profile, type ProfileStore } from "@/db/profile-store";
 import type { Entry } from "@/features/expenses/entry";
 import type { Pause } from "@/features/pause/pause";
+import type { Deposit, SavingGoal } from "@/features/saving/goals";
 
 let mockStore: ProfileStore = createInMemoryProfileStore();
 let mockEntryStore: EntryStore = createInMemoryEntryStore();
 let mockPauseStore: PauseStore = createInMemoryPauseStore(mockEntryStore);
+let mockSavingStore: SavingStore = createInMemorySavingStore();
 let mockFailSaves = false;
 
 jest.mock("@/db/open", () => ({
@@ -36,18 +39,31 @@ jest.mock("@/db/open", () => ({
       record: (input: never) =>
         mockFailSaves ? Promise.reject(new Error("save failed")) : mockPauseStore.record(input),
     },
+    // Delegates to whichever in-memory store the current test launched with.
+    saving: new Proxy({} as SavingStore, {
+      get: (_target, key: keyof SavingStore) => (...args: never[]) =>
+        (mockSavingStore[key] as (...a: never[]) => unknown)(...args),
+    }),
   }),
 }));
 
 export async function launchApp(
-  options: { profile?: Profile | null; entries?: Entry[]; pauses?: Pause[]; failSaves?: boolean } = {},
+  options: {
+    profile?: Profile | null;
+    entries?: Entry[];
+    pauses?: Pause[];
+    goals?: SavingGoal[];
+    deposits?: Deposit[];
+    failSaves?: boolean;
+  } = {},
 ) {
   mockStore = createInMemoryProfileStore(options.profile ?? null);
   mockEntryStore = createInMemoryEntryStore(options.entries ?? []);
   mockPauseStore = createInMemoryPauseStore(mockEntryStore, options.pauses ?? []);
+  mockSavingStore = createInMemorySavingStore(options.goals ?? [], options.deposits ?? []);
   mockFailSaves = options.failSaves ?? false;
   const app = await renderRouter("./src/app", { initialUrl: "/" });
-  return { app, store: mockStore, entryStore: mockEntryStore, pauseStore: mockPauseStore };
+  return { app, store: mockStore, entryStore: mockEntryStore, pauseStore: mockPauseStore, savingStore: mockSavingStore };
 }
 
 /** A made-up onboarded profile. */

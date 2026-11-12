@@ -1,11 +1,12 @@
 import { Feather } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText, Button, Card, Hero, Mascot, MoneyText, Pad, ProgressBar } from "@/components";
 import { moodContent } from "@/features/home/jajan-left";
+import { MainGoalCard } from "@/features/saving/MainGoalCard";
 import { formatRupiah } from "@/lib/money";
 import { usePauses } from "@/state/pauses-context";
 import { useJajan } from "@/state/use-jajan";
@@ -61,23 +62,25 @@ export default function Beranda() {
           <ProgressBar value={status.spentShare} tone={status.mood === "safe" ? "default" : "danger"} onTinted />
         </View>
       </Hero>
-      <Pad>
-        <View style={{ marginTop: 16 }}>
-          <Card>
-            <View style={styles.cardRow}>
-              <View style={styles.iconCircle}>
-                <Feather name="clock" size={24} color={colors.primary} />
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <Pad gap={16}>
+          <View style={{ marginTop: 16 }}>
+            <Card>
+              <View style={styles.cardRow}>
+                <View style={styles.iconCircle}>
+                  <Feather name="clock" size={24} color={colors.primary} />
+                </View>
+                <View style={styles.grow}>
+                  <AppText variant="title">Mau beli sesuatu?</AppText>
+                  <AppText>Tahan dulu, cek sisa jajanmu.</AppText>
+                </View>
               </View>
-              <View style={styles.grow}>
-                <AppText variant="title">Mau beli sesuatu?</AppText>
-                <AppText>Tahan dulu, cek sisa jajanmu.</AppText>
-              </View>
-            </View>
-            <Button label="Tahan dulu" onPress={() => router.push("/tahan")} />
-          </Card>
-        </View>
-      </Pad>
-      {/* The main saving goal card ships with Smart Saving (docs/specs/home.md, Delivery Order). */}
+              <Button label="Tahan dulu" onPress={() => router.push("/tahan")} />
+            </Card>
+          </View>
+          <MainGoalCard />
+        </Pad>
+      </ScrollView>
     </View>
   );
 }
@@ -100,6 +103,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  scroll: { paddingBottom: 24 },
   heroRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   points: {
     flexDirection: "row",

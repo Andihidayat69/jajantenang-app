@@ -1,9 +1,7 @@
-import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useState } from "react";
-import { Platform, StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 
-import { AppText, Button, Chip, ConfirmDialog, MoneyInput, Pad, Screen, StepHeader } from "@/components";
-import { addDays, dayLabel, fromLocalDate, toLocalDate } from "@/lib/dates";
+import { AppText, Button, Chip, ConfirmDialog, DateField, MoneyInput, Pad, Screen, StepHeader } from "@/components";
 import { colors, fontFamily, layout, maxFontSizeMultiplier } from "@/theme";
 
 import { validateEntryAmount } from "./amount";
@@ -30,24 +28,6 @@ export function EntryForm({ title, today, initial, onBack, onSave, onDelete }: P
   const [saveFailed, setSaveFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [iosPickerOpen, setIosPickerOpen] = useState(false);
-
-  const yesterday = addDays(today, -1);
-  const customDate = occurredOn !== today && occurredOn !== yesterday;
-
-  const pickDate = () => {
-    const onPicked = (date: Date) => setOccurredOn(toLocalDate(date));
-    if (Platform.OS === "android") {
-      DateTimePickerAndroid.open({
-        value: fromLocalDate(occurredOn),
-        mode: "date",
-        maximumDate: fromLocalDate(today),
-        onValueChange: (_event, date) => onPicked(date),
-      });
-    } else {
-      setIosPickerOpen((open) => !open);
-    }
-  };
 
   const save = async () => {
     const amount = validateEntryAmount(digits);
@@ -151,27 +131,7 @@ export function EntryForm({ title, today, initial, onBack, onSave, onDelete }: P
           />
         </View>
 
-        <View style={styles.field}>
-          <AppText variant="label">Tanggal</AppText>
-          <View style={styles.chips}>
-            <Chip label="Hari ini" selected={occurredOn === today} onPress={() => setOccurredOn(today)} />
-            <Chip label="Kemarin" selected={occurredOn === yesterday} onPress={() => setOccurredOn(yesterday)} />
-            <Chip
-              label={customDate ? dayLabel(occurredOn, today) : "Pilih tanggal"}
-              selected={customDate}
-              onPress={pickDate}
-            />
-          </View>
-          {Platform.OS === "ios" && iosPickerOpen ? (
-            <DateTimePicker
-              value={fromLocalDate(occurredOn)}
-              mode="date"
-              display="inline"
-              maximumDate={fromLocalDate(today)}
-              onValueChange={(_event, date) => setOccurredOn(toLocalDate(date))}
-            />
-          ) : null}
-        </View>
+        <DateField value={occurredOn} today={today} onChange={setOccurredOn} />
 
         {saveFailed ? (
           <AppText color={colors.dangerSoft} accessibilityLiveRegion="polite">

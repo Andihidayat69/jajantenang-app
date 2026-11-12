@@ -1,19 +1,19 @@
 import { useMemo } from "react";
 
-import { summarizeMonth } from "@/features/expenses/summary";
-import { jajanStatus } from "@/features/home/jajan-left";
+import { jajanForMonth } from "@/features/home/jajan";
 import { monthOf } from "@/lib/dates";
 
 import { useEntries } from "./entries-context";
 import { useProfile } from "./profile-context";
+import { useSavings } from "./savings-context";
 
-/** Jajan budget, spending and status for the month that contains `today`. */
+/** Jajan budget, spending, money moved to saving and status for the month that contains `today`. */
 export function useJajan(today: string) {
   const { profile } = useProfile();
   const { entries } = useEntries();
+  const { deposits } = useSavings();
   return useMemo(() => {
     const budget = profile?.jajanBudget ?? 0;
-    const summary = summarizeMonth(entries, monthOf(today));
-    return { budget, summary, status: jajanStatus(budget, summary.jajanSpent) };
-  }, [profile, entries, today]);
+    return { budget, ...jajanForMonth(budget, entries, deposits, monthOf(today)) };
+  }, [profile, entries, deposits, today]);
 }

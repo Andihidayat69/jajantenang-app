@@ -32,8 +32,21 @@ export default function PauseResult() {
   const header = <StepHeader label="Langkah 4 dari 4" step={3} total={4} onBack={goHome} />;
 
   if (result.pause.decision === "wait") {
+    const moveToSaving = () =>
+      router.push({
+        pathname: "/setoran/baru",
+        params: { pauseId: result.pause.id, amount: String(result.pause.price) },
+      });
     return (
-      <Screen header={header} actions={<Button label="Kembali ke beranda" onPress={goHome} />}>
+      <Screen
+        header={header}
+        actions={
+          <>
+            <Button label="Pindahkan ke tabungan" onPress={moveToSaving} />
+            <Button label="Kembali ke beranda" variant="secondary" onPress={goHome} />
+          </>
+        }
+      >
         <Hero tone="soft">
           <Confetti />
           <Mascot pose="gembira" height={160} />
