@@ -8,13 +8,14 @@ Sources (copied from the Jajan Tenang logo set; replace them there, then copy ag
     adaptive-foreground-432.png Android adaptive icon foreground (logo inside the safe zone)
     adaptive-background-432.png Android adaptive icon background (Ice Blue)
     icon-white-600.png          white silhouette of the logo mark
-    logo-stacked-600.png        stacked logo for the splash screen
+    icon-color-600.png          the logo mark in colour (splash screen)
 
 Outputs in assets/brand/:
     app-icon.png, adaptive-foreground.png, adaptive-background.png  (copied as is)
     adaptive-monochrome.png  white silhouette placed like the foreground (Android 13 themed icons)
     notification-icon.png    96x96 white silhouette on transparent (Android notification small icon)
-    splash-logo.png          stacked logo
+    splash-logo.png          logo mark centred on a square canvas so that it fits the circle
+                             Android 12+ crops splash icons to (a wide logo with text gets cut)
 """
 
 from pathlib import Path
@@ -43,7 +44,6 @@ def main() -> None:
         ("app-icon-1024.png", "app-icon.png"),
         ("adaptive-foreground-432.png", "adaptive-foreground.png"),
         ("adaptive-background-432.png", "adaptive-background.png"),
-        ("logo-stacked-600.png", "splash-logo.png"),
     ]:
         shutil.copyfile(SRC / name, OUT / target)
 
@@ -53,6 +53,15 @@ def main() -> None:
     # Themed icon: same position and size as the coloured foreground's logo.
     foreground = Image.open(SRC / "adaptive-foreground-432.png").convert("RGBA")
     fit_into(mark, foreground.getbbox(), foreground.width).save(OUT / "adaptive-monochrome.png")
+
+    # Splash: Android 12+ shows the icon inside a circle whose diameter is 2/3 of the image.
+    # Size the canvas so the mark's diagonal fits that circle, with a little air.
+    color_mark = Image.open(SRC / "icon-color-600.png").convert("RGBA")
+    color_mark = color_mark.crop(color_mark.getbbox())
+    diagonal = (color_mark.width**2 + color_mark.height**2) ** 0.5
+    canvas = int(diagonal * 1.5 * 1.08)
+    margin_x, margin_y = (canvas - color_mark.width) // 2, (canvas - color_mark.height) // 2
+    fit_into(color_mark, (margin_x, margin_y, canvas - margin_x, canvas - margin_y), canvas).save(OUT / "splash-logo.png")
 
     # Notification small icon: 96x96 with a small margin.
     fit_into(mark, (8, 8, 88, 88), 96).save(OUT / "notification-icon.png")

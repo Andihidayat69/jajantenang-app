@@ -55,7 +55,7 @@ It is signed with the debug key from the Expo template: fine for sideloading to 
 
 ## App Icon and Splash
 
-Brand sources are in `assets/brand/source/` (copied from the Jajan Tenang logo set). `tools/build_icons.py` derives the app icon, Android adaptive and themed (monochrome) icons, the notification icon and the splash logo into `assets/brand/`:
+Brand sources are in `assets/brand/source/` (copied from the Jajan Tenang logo set). `tools/build_icons.py` derives the app icon, Android adaptive and themed (monochrome) icons, the notification icon and the splash logo (the mark only: Android 12+ crops splash icons to a circle) into `assets/brand/`:
 
 ```bash
 python3 tools/build_icons.py   # needs Pillow
