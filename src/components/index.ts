@@ -13,3 +13,4 @@ export * from "./ComingSoon";
 export * from "./Card";
 export * from "./ConfirmDialog";
 export * from "./Toast";
+export * from "./Confetti";

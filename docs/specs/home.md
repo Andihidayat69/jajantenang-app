@@ -1,6 +1,6 @@
 # Home
 
-- Status: implemented in part (2026-11-13): header, hero, Profil and budget editing. The Pause card, main saving goal card and payday pop-up ship with their features (see Delivery Order).
+- Status: implemented in part (2026-11-13): header (with the points chip), hero, Pause card, Profil and budget editing. The main saving goal card and payday pop-up ship with their features (see Delivery Order).
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: "Tier 1 also includes … the Home screen")
 - Depends on: `docs/specs/ui-foundation.md`, `docs/specs/financial-habit-check.md` (jajan budget)
@@ -84,7 +84,7 @@ Home's blocks depend on features that are not built yet. Each block ships with t
 
 ## Out of Scope
 
-- Points and streak chips in the header (they come with Pause Before Buying points and Habit Tracker).
+- Streak chip in the header (comes with Habit Tracker). The points chip is defined in `docs/specs/pause-before-buying.md`.
 - Budget history per month and rolling over unspent budget.
 - Notifications about the budget running low.
 - Any other profile or settings items (name, theme, data export).

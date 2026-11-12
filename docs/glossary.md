@@ -16,10 +16,11 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | main goal | The oldest saving goal that has not reached its target, shown on Home. On screen: "tujuan utama" | — |
 | saving goal | A named savings target with an amount, such as "Tiket konser" | — |
 | deposit | Money the user records as set aside toward a saving goal | — |
-| pause | One Pause Before Buying session: item, price, reflection, decision (buy or wait) | — |
-| money saved | The price of an item the user decided to wait on | — |
+| pause | One Pause Before Buying decision: item, price, jajan category, reflection question, decision (`wait` or `buy`). On screen: "Tahan dulu" | `Pause` |
+| money saved | The price of an item the user decided to wait on. On screen: "Uang yang terselamatkan" | `pause.price` where `decision = "wait"` |
 | mission | A short daily quiz task in Daily Habit Mission | — |
-| points | Reward earned from missions and streaks, spent on mascot items | — |
+| points | Reward earned by waiting in Pause Before Buying (10, at most 3 times a day) and later by missions and streaks; spent on mascot items (tier 3). On screen: "poin" | `points` (stored per pause; total = sum) |
+| reflection question | The one question shown on step 3 of Pause Before Buying, picked at random | `question` (1–3), `reflectionQuestions` |
 | streak | Consecutive days the user kept their daily habits | — |
 | onboarding | Welcome, Financial Habit Check and jajan budget, shown until the jajan budget is saved | `onboarding`, `onboardingCompletedAt` |
 | premium | Paid features, shown locked to free users | — |

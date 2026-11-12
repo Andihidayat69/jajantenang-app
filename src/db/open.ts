@@ -5,14 +5,16 @@ import { openDatabaseAsync } from "expo-sqlite";
 import { getOrCreateDatabaseKey } from "./encryption-key";
 import migrations from "./migrations/migrations";
 import type { EntryStore } from "./entry-store";
+import type { PauseStore } from "./pause-store";
 import type { ProfileStore } from "./profile-store";
 import * as schema from "./schema";
 import { createSqliteEntryStore } from "./sqlite-entry-store";
+import { createSqlitePauseStore } from "./sqlite-pause-store";
 import { createSqliteProfileStore } from "./sqlite-profile-store";
 
 const DATABASE_NAME = "jajantenang.db";
 
-export type AppStores = { profile: ProfileStore; entries: EntryStore };
+export type AppStores = { profile: ProfileStore; entries: EntryStore; pauses: PauseStore };
 
 /** Opens the encrypted database, runs pending migrations, and returns the stores. */
 export async function openAppStores(): Promise<AppStores> {
@@ -23,5 +25,9 @@ export async function openAppStores(): Promise<AppStores> {
   await sqlite.execAsync("PRAGMA foreign_keys = ON;");
   const db = drizzle(sqlite, { schema });
   await migrate(db, migrations);
-  return { profile: createSqliteProfileStore(db), entries: createSqliteEntryStore(db) };
+  return {
+    profile: createSqliteProfileStore(db),
+    entries: createSqliteEntryStore(db),
+    pauses: createSqlitePauseStore(db),
+  };
 }

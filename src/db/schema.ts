@@ -42,3 +42,28 @@ export const entries = sqliteTable(
     ),
   ],
 );
+
+/** Pause Before Buying decisions (docs/specs/pause-before-buying.md). */
+export const pauses = sqliteTable(
+  "pauses",
+  {
+    id: text("id").primaryKey(), // UUID
+    item: text("item").notNull(),
+    /** Integer rupiah. */
+    price: integer("price").notNull(),
+    category: text("category", { enum: ["food_snacks", "online_shopping", "entertainment"] }).notNull(),
+    question: integer("question").notNull(),
+    decision: text("decision", { enum: ["wait", "buy"] }).notNull(),
+    /** Local calendar date, YYYY-MM-DD. */
+    decidedOn: text("decided_on").notNull(),
+    decidedAt: integer("decided_at", { mode: "timestamp_ms" }).notNull(),
+    /** The expense recorded for "buy"; cleared if that expense is deleted. */
+    entryId: text("entry_id").references(() => entries.id, { onDelete: "set null" }),
+    points: integer("points").notNull(),
+  },
+  (t) => [
+    index("pauses_decided_on").on(t.decidedOn),
+    check("pauses_price_positive", sql`${t.price} > 0`),
+    check("pauses_points_not_negative", sql`${t.points} >= 0`),
+  ],
+);

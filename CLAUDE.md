@@ -68,6 +68,7 @@ Expo ships breaking changes every SDK release; do not rely on memory for Expo or
 | `src/lib/` | Small shared helpers: `money.ts` (integer rupiah), `dates.ts` (local `YYYY-MM-DD` dates and `YYYY-MM` months) |
 | `src/db/` | Drizzle schema (`schema.ts`), generated migrations (`migrations/`), stores, and database opening (`open.ts`) |
 | `src/__tests__/` | Tests. Whole-app tests render the real routes through `src/test-utils/app.tsx`, one scenario per file (expo-router keeps navigation state in module globals). |
+| `src/types/` | Ambient type declarations (for example `*.sql` imports) |
 | `src/test-utils/` | Test harness and mocks (an in-memory profile store replaces SQLite; `reanimated-mock.tsx` replaces Reanimated, whose own mock fails under Jest in 4.7) |
 | `assets/` | Icons, splash, and `mascot/` (the 15 poses, WebP) |
 

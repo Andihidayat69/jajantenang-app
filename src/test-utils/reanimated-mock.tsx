@@ -17,5 +17,6 @@ module.exports = {
   useAnimatedStyle: (factory: () => object) => factory(),
   withRepeat: identity,
   withTiming: identity,
-  Easing: { inOut: identity, quad: identity, linear: identity },
+  withDelay: (_delay: number, animation: unknown) => animation,
+  Easing: { inOut: identity, out: identity, quad: identity, linear: identity },
 };

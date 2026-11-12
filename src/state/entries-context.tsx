@@ -9,6 +9,8 @@ type EntriesContextValue = {
   addEntry: (input: EntryInput) => Promise<Entry>;
   updateEntry: (id: string, input: EntryInput) => Promise<Entry>;
   removeEntry: (id: string) => Promise<void>;
+  /** Adds an entry another store already saved (for example a "buy" in Pause Before Buying). */
+  addSavedEntry: (entry: Entry) => void;
 };
 
 const EntriesContext = createContext<EntriesContextValue | null>(null);
@@ -48,9 +50,11 @@ export function EntriesProvider({
     [store],
   );
 
+  const addSavedEntry = useCallback((entry: Entry) => setEntries((prev) => [...prev, entry]), []);
+
   const value = useMemo(
-    () => ({ entries, addEntry, updateEntry, removeEntry }),
-    [entries, addEntry, updateEntry, removeEntry],
+    () => ({ entries, addEntry, updateEntry, removeEntry, addSavedEntry }),
+    [entries, addEntry, updateEntry, removeEntry, addSavedEntry],
   );
   return <EntriesContext.Provider value={value}>{children}</EntriesContext.Provider>;
 }

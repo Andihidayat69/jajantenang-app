@@ -46,6 +46,25 @@ Whether a category counts against the jajan budget (Makan & jajan, Belanja onlin
 
 The app loads all entries into memory on start (personal-scale data) and computes monthly summaries there.
 
+### Pauses
+
+One row per Pause Before Buying decision. Spec: `docs/specs/pause-before-buying.md`.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID |
+| `item` | `item` | text, not null | Up to 40 characters, trimmed |
+| `price` | `price` | integer, not null | Rupiah; > 0 (check constraint) |
+| `category` | `category` | text, not null | A jajan category: `food_snacks`, `online_shopping` or `entertainment` |
+| `question` | `question` | integer, not null | Reflection question shown, 1–3 |
+| `decision` | `decision` | text, not null | `wait` or `buy` |
+| `decidedOn` | `decided_on` | text, not null | Local calendar date `YYYY-MM-DD` (indexed); used for the daily points limit |
+| `decidedAt` | `decided_at` | integer (ms), not null | |
+| `entryId` | `entry_id` | text | For `buy`: the expense recorded in `entries`. Foreign key, `ON DELETE SET NULL`, so deleting the expense keeps the pause |
+| `points` | `points` | integer, not null | Points this decision earned (10 or 0); ≥ 0 (check constraint) |
+
+A "buy" writes the pause and its expense in one transaction. The points total is the sum of `points` over all pauses.
+
 ## Relations
 
-None yet.
+- `pauses.entry_id` → `entries.id` (optional, on delete set null). Foreign keys are enforced (`PRAGMA foreign_keys = ON` when the database opens).

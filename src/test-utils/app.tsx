@@ -7,11 +7,14 @@ import { jest } from "@jest/globals";
 import { fireEvent, renderRouter, screen } from "expo-router/testing-library";
 
 import { createInMemoryEntryStore, type EntryStore } from "@/db/entry-store";
+import { createInMemoryPauseStore, type PauseStore } from "@/db/pause-store";
 import { createInMemoryProfileStore, type Profile, type ProfileStore } from "@/db/profile-store";
 import type { Entry } from "@/features/expenses/entry";
+import type { Pause } from "@/features/pause/pause";
 
 let mockStore: ProfileStore = createInMemoryProfileStore();
 let mockEntryStore: EntryStore = createInMemoryEntryStore();
+let mockPauseStore: PauseStore = createInMemoryPauseStore(mockEntryStore);
 let mockFailSaves = false;
 
 jest.mock("@/db/open", () => ({
@@ -28,17 +31,23 @@ jest.mock("@/db/open", () => ({
       update: (id: string, input: never) => mockEntryStore.update(id, input),
       remove: (id: string) => mockEntryStore.remove(id),
     },
+    pauses: {
+      listAll: () => mockPauseStore.listAll(),
+      record: (input: never) =>
+        mockFailSaves ? Promise.reject(new Error("save failed")) : mockPauseStore.record(input),
+    },
   }),
 }));
 
 export async function launchApp(
-  options: { profile?: Profile | null; entries?: Entry[]; failSaves?: boolean } = {},
+  options: { profile?: Profile | null; entries?: Entry[]; pauses?: Pause[]; failSaves?: boolean } = {},
 ) {
   mockStore = createInMemoryProfileStore(options.profile ?? null);
   mockEntryStore = createInMemoryEntryStore(options.entries ?? []);
+  mockPauseStore = createInMemoryPauseStore(mockEntryStore, options.pauses ?? []);
   mockFailSaves = options.failSaves ?? false;
   const app = await renderRouter("./src/app", { initialUrl: "/" });
-  return { app, store: mockStore, entryStore: mockEntryStore };
+  return { app, store: mockStore, entryStore: mockEntryStore, pauseStore: mockPauseStore };
 }
 
 /** A made-up onboarded profile. */

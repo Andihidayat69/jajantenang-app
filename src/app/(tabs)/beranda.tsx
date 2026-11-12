@@ -4,9 +4,10 @@ import { router } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AppText, Hero, Mascot, MoneyText, ProgressBar } from "@/components";
+import { AppText, Button, Card, Hero, Mascot, MoneyText, Pad, ProgressBar } from "@/components";
 import { moodContent } from "@/features/home/jajan-left";
 import { formatRupiah } from "@/lib/money";
+import { usePauses } from "@/state/pauses-context";
 import { useJajan } from "@/state/use-jajan";
 import { useToday } from "@/state/use-today";
 import { colors, layout } from "@/theme";
@@ -19,12 +20,20 @@ export default function Beranda() {
   const mood = moodContent[status.mood];
   const over = status.mood === "over";
   const insets = useSafeAreaInsets();
+  const { points } = usePauses();
 
   return (
     <View style={styles.safe}>
       {/* The header's Ice Blue runs up behind the status bar, so there is no white strip. */}
       <View style={[styles.header, { paddingTop: insets.top + 4 }]}>
         <Image source={logo} style={styles.logo} contentFit="contain" accessibilityLabel="Jajan Tenang" />
+        <View style={styles.grow} />
+        {points > 0 ? (
+          <View style={styles.points} accessibilityLabel={`${points} poin`} testID="points-chip">
+            <Feather name="star" size={16} color={colors.text} />
+            <AppText variant="label">{points} poin</AppText>
+          </View>
+        ) : null}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Profil"
@@ -52,7 +61,23 @@ export default function Beranda() {
           <ProgressBar value={status.spentShare} tone={status.mood === "safe" ? "default" : "danger"} onTinted />
         </View>
       </Hero>
-      {/* Pause card and main saving goal card ship with their features (docs/specs/home.md, Delivery Order). */}
+      <Pad>
+        <View style={{ marginTop: 16 }}>
+          <Card>
+            <View style={styles.cardRow}>
+              <View style={styles.iconCircle}>
+                <Feather name="clock" size={24} color={colors.primary} />
+              </View>
+              <View style={styles.grow}>
+                <AppText variant="title">Mau beli sesuatu?</AppText>
+                <AppText>Tahan dulu, cek sisa jajanmu.</AppText>
+              </View>
+            </View>
+            <Button label="Tahan dulu" onPress={() => router.push("/tahan")} />
+          </Card>
+        </View>
+      </Pad>
+      {/* The main saving goal card ships with Smart Saving (docs/specs/home.md, Delivery Order). */}
     </View>
   );
 }
@@ -62,7 +87,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    gap: 8,
     paddingLeft: layout.sideMargin,
     paddingRight: 8,
     paddingVertical: 4,
@@ -76,5 +101,23 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   heroRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  points: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: layout.pill,
+    backgroundColor: colors.highlight,
+  },
+  cardRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  iconCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.accent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   grow: { flex: 1, gap: 2 },
 });
