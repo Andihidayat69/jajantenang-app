@@ -28,9 +28,13 @@ test("welcome → three answers → result → budget → Beranda, and the profi
   expect(screen.getByTestId("jajan-budget-input").props.value).toBe("800.000");
   await fireEvent.press(screen.getByText("Simpan kuota"));
 
+  // Optional payday reminder step; onboarding is already complete here.
+  await waitFor(() => expect(app.getPathname()).toBe("/gajian"));
+  expect(await store.getProfile()).not.toBeNull();
+  await fireEvent.press(screen.getByText("Nanti saja"));
   await waitFor(() => expect(app.getPathname()).toBe("/beranda"));
   const saved = await store.getProfile();
-  expect(saved).toMatchObject({ habitType: "hard_to_save", jajanBudget: 800000 });
+  expect(saved).toMatchObject({ habitType: "hard_to_save", jajanBudget: 800000, payday: null });
   expect(saved?.onboardingCompletedAt).toBeInstanceOf(Date);
   for (const tab of ["Beranda", "Catat", "Tabung", "Misi"]) expect(screen.getAllByText(tab).length).toBeGreaterThan(0);
 });

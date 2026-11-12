@@ -28,6 +28,19 @@ export default function Profil() {
           </View>
           <Button label="Ubah kuota" variant="secondary" onPress={() => router.push("/kuota")} />
         </Card>
+        <Card>
+          <AppText variant="caption">Pengingat gajian</AppText>
+          <AppText variant="title" testID="profile-payday">
+            {profile.payday
+              ? `Tgl ${profile.payday.day} · ${formatRupiah(profile.payday.saveAmount)}`
+              : "Belum diatur"}
+          </AppText>
+          <Button
+            label={profile.payday ? "Ubah pengingat" : "Atur pengingat"}
+            variant="secondary"
+            onPress={() => router.push("/gajian")}
+          />
+        </Card>
       </Pad>
     </Screen>
   );

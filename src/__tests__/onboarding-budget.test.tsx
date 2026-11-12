@@ -17,6 +17,6 @@ test("budget: empty shows an error and saves nothing; a typed amount is saved", 
   expect(screen.getByTestId("jajan-budget-input").props.value).toBe("1.234.567");
 
   await fireEvent.press(screen.getByText("Simpan kuota"));
-  await waitFor(() => expect(app.getPathname()).toBe("/beranda"));
+  await waitFor(() => expect(app.getPathname()).toBe("/gajian"));
   expect(await store.getProfile()).toMatchObject({ jajanBudget: 1234567, habitType: "steady" });
 });

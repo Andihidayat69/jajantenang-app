@@ -12,6 +12,12 @@ export const profile = sqliteTable(
     /** Integer rupiah. */
     jajanBudget: integer("jajan_budget").notNull(),
     onboardingCompletedAt: integer("onboarding_completed_at", { mode: "timestamp_ms" }).notNull(),
+    /** Payday Reminder (docs/specs/payday-reminder.md): day of month 1–31, empty when off. */
+    paydayDay: integer("payday_day"),
+    /** Integer rupiah to set aside on payday. */
+    paydaySaveAmount: integer("payday_save_amount"),
+    /** The payday (YYYY-MM-DD) whose pop-up was last acted on. */
+    paydayHandledFor: text("payday_handled_for"),
   },
   (t) => [check("profile_single_row", sql`${t.id} = 1`), check("jajan_budget_positive", sql`${t.jajanBudget} > 0`)],
 );

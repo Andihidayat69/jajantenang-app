@@ -24,8 +24,11 @@ The single local user. Exactly one row (`id = 1`), written when onboarding compl
 | `habitType` | `habit_type` | text, not null | `impulsive`, `hard_to_save`, `not_tracking` or `steady` |
 | `jajanBudget` | `jajan_budget` | integer, not null | Monthly jajan budget in rupiah; > 0 (check constraint); the app allows Rp1.000 to Rp100.000.000 |
 | `onboardingCompletedAt` | `onboarding_completed_at` | integer (ms), not null | When the jajan budget was saved |
+| `paydayDay` | `payday_day` | integer | Payday Reminder: day of month 1–31; empty when the reminder is off. Spec: `docs/specs/payday-reminder.md` |
+| `paydaySaveAmount` | `payday_save_amount` | integer | Rupiah to set aside on payday; empty when off |
+| `paydayHandledFor` | `payday_handled_for` | text | The payday (`YYYY-MM-DD`) whose pop-up was last acted on, so it shows once per payday |
 
-Quiz answers are not stored.
+Quiz answers are not stored. Scheduled payday notifications live in the operating system, found by the identifier prefix `payday-`; they are not stored.
 
 ### Entries
 

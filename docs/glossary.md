@@ -25,4 +25,6 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | reflection question | The one question shown on step 3 of Pause Before Buying, picked at random | `question` (1–3), `reflectionQuestions` |
 | streak | Consecutive days the user kept their daily habits | — |
 | onboarding | Welcome, Financial Habit Check and jajan budget, shown until the jajan budget is saved | `onboarding`, `onboardingCompletedAt` |
+| payday | The day of the month the user gets paid; in a shorter month, its last day. On screen: "hari gajian" | `paydayIn()`, `latestPayday()` |
+| payday reminder | Notification at 09:00 on payday plus a Home pop-up (payday and the 3 days after) to set money aside first. On screen: "pengingat gajian" | `profile.payday` (`day`, `saveAmount`) |
 | premium | Paid features, shown locked to free users | — |

@@ -22,12 +22,13 @@ let mockFailSaves = false;
 
 jest.mock("@/db/open", () => ({
   openAppStores: async () => ({
-    profile: {
-      getProfile: () => mockStore.getProfile(),
-      completeOnboarding: (input: never) =>
-        mockFailSaves ? Promise.reject(new Error("save failed")) : mockStore.completeOnboarding(input),
-      updateJajanBudget: (value: number) => mockStore.updateJajanBudget(value),
-    },
+    // Delegates to the current test's store; completeOnboarding can be made to fail.
+    profile: new Proxy({} as ProfileStore, {
+      get: (_target, key: keyof ProfileStore) => (...args: never[]) =>
+        key === "completeOnboarding" && mockFailSaves
+          ? Promise.reject(new Error("save failed"))
+          : (mockStore[key] as (...a: never[]) => unknown)(...args),
+    }),
     entries: {
       listAll: () => mockEntryStore.listAll(),
       add: (input: never) => mockEntryStore.add(input),
@@ -67,8 +68,15 @@ export async function launchApp(
 }
 
 /** A made-up onboarded profile. */
-export function onboardedProfile(jajanBudget = 800000): Profile {
-  return { habitType: "impulsive", jajanBudget, onboardingCompletedAt: new Date(2026, 0, 1) };
+export function onboardedProfile(jajanBudget = 800000, over: Partial<Profile> = {}): Profile {
+  return {
+    habitType: "impulsive",
+    jajanBudget,
+    onboardingCompletedAt: new Date(2026, 0, 1),
+    payday: null,
+    paydayHandledFor: null,
+    ...over,
+  };
 }
 
 /** Selects an answer on the current question and continues. */

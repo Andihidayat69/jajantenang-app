@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText, Button, Card, Hero, Mascot, MoneyText, Pad, ProgressBar } from "@/components";
 import { moodContent } from "@/features/home/jajan-left";
+import { PaydayPopup } from "@/features/payday/PaydayPopup";
 import { MainGoalCard } from "@/features/saving/MainGoalCard";
 import { formatRupiah } from "@/lib/money";
 import { usePauses } from "@/state/pauses-context";
@@ -81,6 +82,7 @@ export default function Beranda() {
           <MainGoalCard />
         </Pad>
       </ScrollView>
+      <PaydayPopup today={today} />
     </View>
   );
 }

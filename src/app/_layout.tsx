@@ -12,6 +12,7 @@ import type { PauseStore } from "@/db/pause-store";
 import type { SavingStore } from "@/db/saving-store";
 import type { Profile, ProfileStore } from "@/db/profile-store";
 import type { Entry } from "@/features/expenses/entry";
+import { configureNotificationHandler, schedulePaydayNotifications } from "@/features/payday/notifications";
 import type { Pause } from "@/features/pause/pause";
 import type { Deposit, SavingGoal } from "@/features/saving/goals";
 import { EntriesProvider } from "@/state/entries-context";
@@ -22,6 +23,7 @@ import { colors, layout } from "@/theme";
 import { appFonts } from "@/theme/fonts";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+configureNotificationHandler();
 
 type Ready = {
   profileStore: ProfileStore;
@@ -105,6 +107,12 @@ export default function RootLayout() {
 function RootStack() {
   const { profile } = useProfile();
   const onboarded = profile !== null;
+  const paydayDay = profile?.payday?.day ?? null;
+
+  // Top up the next 3 payday notifications on every app open (docs/specs/payday-reminder.md).
+  useEffect(() => {
+    if (paydayDay !== null) schedulePaydayNotifications(paydayDay).catch(() => {});
+  }, [paydayDay]);
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg2 } }}>
       <Stack.Protected guard={!onboarded}>
@@ -124,6 +132,7 @@ function RootStack() {
         <Stack.Screen name="setoran/baru" />
         <Stack.Screen name="setoran/[id]" />
         <Stack.Screen name="setoran/tercapai" />
+        <Stack.Screen name="gajian" />
       </Stack.Protected>
     </Stack>
   );

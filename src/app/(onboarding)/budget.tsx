@@ -15,7 +15,8 @@ export default function Budget() {
       onBack={() => router.back()}
       onSave={async (jajanBudget) => {
         await completeOnboarding({ habitType, jajanBudget });
-        router.replace("/beranda");
+        // Optional last step; onboarding is already complete (docs/specs/payday-reminder.md).
+        router.replace({ pathname: "/gajian", params: { from: "onboarding" } });
       }}
     />
   );

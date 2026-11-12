@@ -1,10 +1,10 @@
 # Home
 
-- Status: implemented in part (2026-11-13): everything except the payday pop-up, which ships with Payday Reminder (see Delivery Order).
+- Status: implemented (2026-11-13)
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: "Tier 1 also includes … the Home screen")
 - Depends on: `docs/specs/ui-foundation.md`, `docs/specs/financial-habit-check.md` (jajan budget)
-- Related: `docs/specs/expense-tracker.md`, `docs/specs/pause-before-buying.md`, `docs/specs/smart-saving.md`; spec not written yet: Payday Reminder
+- Related: `docs/specs/expense-tracker.md`, `docs/specs/pause-before-buying.md`, `docs/specs/smart-saving.md`, `docs/specs/payday-reminder.md`
 
 ## Goal
 

@@ -7,7 +7,7 @@ import { formatRupiah } from "@/lib/money";
 import { useSavings } from "@/state/savings-context";
 import { useToday } from "@/state/use-today";
 
-type Params = { goalId?: string; pauseId?: string; amount?: string };
+type Params = { goalId?: string; pauseId?: string; amount?: string; mainGoal?: string };
 
 /**
  * Add a deposit. From Pause ("Pindahkan ke tabungan") it carries `pauseId` and the price, and the
@@ -28,7 +28,7 @@ export default function NewDeposit() {
   const preselected =
     params.goalId && goals.some((g) => g.id === params.goalId)
       ? params.goalId
-      : fromPause
+      : fromPause || params.mainGoal
         ? mainGoal(goals, savedByGoal(deposits))?.id
         : undefined;
 

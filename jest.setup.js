@@ -3,3 +3,6 @@
 // mock here caches it, so later jest.mock calls (expo-router's) do not replace it.
 jest.mock("react-native-reanimated", () => require("./src/test-utils/reanimated-mock"));
 require("react-native-reanimated");
+
+// expo-notifications has no native module under Jest; use an in-memory stand-in.
+jest.mock("expo-notifications", () => require("./src/test-utils/notifications-mock"));
