@@ -3,13 +3,25 @@ import { StyleSheet, View } from "react-native";
 
 import { colors, layout } from "@/theme";
 
-type Props = { tone?: "primary" | "soft"; children: ReactNode; align?: "center" | "start" };
+type Props = {
+  tone?: "primary" | "soft";
+  children: ReactNode;
+  align?: "center" | "start";
+  /** Extra top padding when the hero runs up behind the status bar. */
+  topInset?: number;
+};
 
 /** Top block of a main screen: holds the mascot and one big number. */
-export function Hero({ tone = "soft", children, align = "center" }: Props) {
+export function Hero({ tone = "soft", children, align = "center", topInset = 0 }: Props) {
   const primary = tone === "primary";
   return (
-    <View style={[styles.hero, { backgroundColor: primary ? colors.primary : colors.bg1 }, align === "center" && styles.center]}>
+    <View
+      style={[
+        styles.hero,
+        { backgroundColor: primary ? colors.primary : colors.bg1, paddingTop: 24 + topInset },
+        align === "center" && styles.center,
+      ]}
+    >
       <View style={[styles.blob, styles.blobLarge, { backgroundColor: primary ? colors.secondary : colors.accent }]} />
       <View style={[styles.blob, styles.blobSmall, { backgroundColor: primary ? colors.secondary : colors.accent }]} />
       {children}

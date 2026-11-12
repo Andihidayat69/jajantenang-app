@@ -75,7 +75,7 @@ Measurable only in a working app, so they apply from the Next version:
 Items marked *proposed* are the working answer until confirmed.
 
 1. Saving Challenge: *proposed* as a mode inside Smart Saving, not a separate feature.
-2. Expense categories: *proposed* Makan & jajan, Transportasi, Belanja online, Hiburan, Tagihan, Lainnya.
+2. ~~Expense categories~~ Decided 2026-11-12: Makan & jajan, Transportasi, Belanja online, Hiburan, Tagihan, Lainnya. Only Makan & jajan, Belanja online and Hiburan count against the jajan budget (`docs/specs/home.md`).
 3. Premium: subscription form, price, and the free vs premium line. Are premium locks and the offer screen part of the Next version?
 4. Mission content: source and number of questions (5 sample questions in v0.1).
 5. Mascot name. Look and expressions are set in `docs/design/design-system.md`.

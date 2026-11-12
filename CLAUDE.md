@@ -64,8 +64,8 @@ Expo ships breaking changes every SDK release; do not rely on memory for Expo or
 | `src/components/` | Shared UI built from the design system (Button, MoneyInput, Mascot, …); import from `@/components` |
 | `src/theme/` | Color, spacing and type tokens; screens never use hex values or raw font names |
 | `src/features/<feature>/` | Feature logic (plain TypeScript, no UI or storage imports where possible) and feature-local state |
-| `src/state/` | App-wide React state (for example the profile) |
-| `src/lib/` | Small shared helpers (for example `money.ts`) |
+| `src/state/` | App-wide React state: profile, entries, `useToday()` (refreshes on focus and foreground), `useJajan()` |
+| `src/lib/` | Small shared helpers: `money.ts` (integer rupiah), `dates.ts` (local `YYYY-MM-DD` dates and `YYYY-MM` months) |
 | `src/db/` | Drizzle schema (`schema.ts`), generated migrations (`migrations/`), stores, and database opening (`open.ts`) |
 | `src/__tests__/` | Tests. Whole-app tests render the real routes through `src/test-utils/app.tsx`, one scenario per file (expo-router keeps navigation state in module globals). |
 | `src/test-utils/` | Test harness and mocks (an in-memory profile store replaces SQLite; `reanimated-mock.tsx` replaces Reanimated, whose own mock fails under Jest in 4.7) |

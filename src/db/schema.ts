@@ -1,7 +1,7 @@
 // Drizzle schema for the on-device database (decision 0003).
 // Documented in docs/architecture/data-model.md; names follow docs/glossary.md.
 import { sql } from "drizzle-orm";
-import { check, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { check, index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 /** The single local user's profile. One row, id = 1. Written when onboarding completes. */
 export const profile = sqliteTable(
@@ -14,4 +14,31 @@ export const profile = sqliteTable(
     onboardingCompletedAt: integer("onboarding_completed_at", { mode: "timestamp_ms" }).notNull(),
   },
   (t) => [check("profile_single_row", sql`${t.id} = 1`), check("jajan_budget_positive", sql`${t.jajanBudget} > 0`)],
+);
+
+/** Recorded expenses and income (docs/specs/expense-tracker.md). */
+export const entries = sqliteTable(
+  "entries",
+  {
+    id: text("id").primaryKey(), // UUID, unique without a server (decision 0002)
+    type: text("type", { enum: ["expense", "income"] }).notNull(),
+    /** Integer rupiah. */
+    amount: integer("amount").notNull(),
+    category: text("category", {
+      enum: ["food_snacks", "transport", "online_shopping", "entertainment", "bills", "other"],
+    }),
+    note: text("note"),
+    /** Local calendar date, YYYY-MM-DD. */
+    occurredOn: text("occurred_on").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [
+    index("entries_occurred_on").on(t.occurredOn),
+    check("entries_amount_positive", sql`${t.amount} > 0`),
+    check(
+      "entries_category_matches_type",
+      sql`(${t.type} = 'expense' AND ${t.category} IS NOT NULL) OR (${t.type} = 'income' AND ${t.category} IS NULL)`,
+    ),
+  ],
 );

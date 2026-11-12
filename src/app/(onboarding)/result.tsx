@@ -1,6 +1,7 @@
 import { Redirect, router, useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { BackHandler } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText, Button, Hero, Mascot, Pad, Screen } from "@/components";
 import { useHabitCheck } from "@/features/habit-check/habit-check-context";
@@ -9,6 +10,7 @@ import { colors } from "@/theme";
 
 export default function Result() {
   const { habitType } = useHabitCheck();
+  const insets = useSafeAreaInsets();
 
   // The quiz is done: Android back does nothing here.
   useFocusEffect(
@@ -23,7 +25,7 @@ export default function Result() {
 
   return (
     <Screen edges={["bottom"]} actions={<Button label="Lanjut" onPress={() => router.push("/budget")} />}>
-      <Hero tone="soft">
+      <Hero tone="soft" topInset={insets.top}>
         <Mascot pose="juara" height={170} />
         <AppText variant="label" style={{ marginTop: 12 }}>
           Tipe kebiasaanmu

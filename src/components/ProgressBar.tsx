@@ -2,14 +2,14 @@ import { StyleSheet, View } from "react-native";
 
 import { colors, layout } from "@/theme";
 
-type Props = { value: number; tone?: "default" | "danger" };
+type Props = { value: number; tone?: "default" | "danger"; /** White on Ice Blue surfaces such as heroes. */ onTinted?: boolean };
 
 /** value is 0..1. */
-export function ProgressBar({ value, tone = "default" }: Props) {
+export function ProgressBar({ value, tone = "default", onTinted = false }: Props) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
   return (
     <View
-      style={styles.track}
+      style={[styles.track, onTinted && { backgroundColor: colors.white }]}
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}
     >

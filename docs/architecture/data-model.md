@@ -27,6 +27,25 @@ The single local user. Exactly one row (`id = 1`), written when onboarding compl
 
 Quiz answers are not stored.
 
+### Entries
+
+Recorded expenses and income, one row per entry. Spec: `docs/specs/expense-tracker.md`.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID, unique without a server (decision 0002) |
+| `type` | `type` | text, not null | `expense` or `income` |
+| `amount` | `amount` | integer, not null | Rupiah; > 0 (check constraint); the app allows up to Rp100.000.000 |
+| `category` | `category` | text | Expense category code (`food_snacks`, `transport`, `online_shopping`, `entertainment`, `bills`, `other`); required for expenses, empty for income (check constraint) |
+| `note` | `note` | text | Optional, up to 40 characters, trimmed |
+| `occurredOn` | `occurred_on` | text, not null | Local calendar date `YYYY-MM-DD` (indexed). Month filters compare this, so an entry stays on the day the user picked even if the time zone changes |
+| `createdAt` | `created_at` | integer (ms), not null | |
+| `updatedAt` | `updated_at` | integer (ms), not null | |
+
+Whether a category counts against the jajan budget (Makan & jajan, Belanja online, Hiburan) is defined in code (`src/features/expenses/categories.ts`), not stored.
+
+The app loads all entries into memory on start (personal-scale data) and computes monthly summaries there.
+
 ## Relations
 
 None yet.

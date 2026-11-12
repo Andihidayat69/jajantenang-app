@@ -5,16 +5,19 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { AppText, Mascot } from "@/components";
+import { AppText, Mascot, ToastProvider } from "@/components";
+import type { EntryStore } from "@/db/entry-store";
 import { openAppStores } from "@/db/open";
 import type { Profile, ProfileStore } from "@/db/profile-store";
+import type { Entry } from "@/features/expenses/entry";
+import { EntriesProvider } from "@/state/entries-context";
 import { ProfileProvider, useProfile } from "@/state/profile-context";
 import { colors, layout } from "@/theme";
 import { appFonts } from "@/theme/fonts";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-type Ready = { store: ProfileStore; profile: Profile | null };
+type Ready = { profileStore: ProfileStore; profile: Profile | null; entryStore: EntryStore; entries: Entry[] };
 
 export default function RootLayout() {
   // Fonts that fail to load fall back to the system font (error is non-null), not a blank screen.
@@ -27,8 +30,8 @@ export default function RootLayout() {
     (async () => {
       try {
         const stores = await openAppStores();
-        const profile = await stores.profile.getProfile();
-        if (!cancelled) setReady({ store: stores.profile, profile });
+        const [profile, entries] = await Promise.all([stores.profile.getProfile(), stores.entries.listAll()]);
+        if (!cancelled) setReady({ profileStore: stores.profile, profile, entryStore: stores.entries, entries });
       } catch {
         // Never log details: the error may carry user data.
         if (!cancelled) setFailed(true);
@@ -50,9 +53,13 @@ export default function RootLayout() {
   if (failed || !ready) return <StartupError />;
 
   return (
-    <ProfileProvider store={ready.store} initialProfile={ready.profile}>
-      <StatusBar style="dark" />
-      <RootStack />
+    <ProfileProvider store={ready.profileStore} initialProfile={ready.profile}>
+      <EntriesProvider store={ready.entryStore} initialEntries={ready.entries}>
+        <ToastProvider>
+          <StatusBar style="dark" />
+          <RootStack />
+        </ToastProvider>
+      </EntriesProvider>
     </ProfileProvider>
   );
 }
@@ -67,6 +74,11 @@ function RootStack() {
       </Stack.Protected>
       <Stack.Protected guard={onboarded}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="profil" />
+        <Stack.Screen name="kuota" />
+        <Stack.Screen name="catatan/baru" />
+        <Stack.Screen name="catatan/[id]" />
+        <Stack.Screen name="riwayat" />
       </Stack.Protected>
     </Stack>
   );

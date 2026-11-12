@@ -5,6 +5,7 @@ import type { CompleteOnboardingInput, Profile, ProfileStore } from "@/db/profil
 type ProfileContextValue = {
   profile: Profile | null;
   completeOnboarding: (input: CompleteOnboardingInput) => Promise<Profile>;
+  updateJajanBudget: (jajanBudget: number) => Promise<Profile>;
 };
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
@@ -27,7 +28,18 @@ export function ProfileProvider({
     },
     [store],
   );
-  const value = useMemo(() => ({ profile, completeOnboarding }), [profile, completeOnboarding]);
+  const updateJajanBudget = useCallback(
+    async (jajanBudget: number) => {
+      const saved = await store.updateJajanBudget(jajanBudget);
+      setProfile(saved);
+      return saved;
+    },
+    [store],
+  );
+  const value = useMemo(
+    () => ({ profile, completeOnboarding, updateJajanBudget }),
+    [profile, completeOnboarding, updateJajanBudget],
+  );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }
 

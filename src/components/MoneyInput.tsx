@@ -13,9 +13,10 @@ type Props = {
   placeholder?: string;
   error?: string | null;
   testID?: string;
+  autoFocus?: boolean;
 };
 
-export function MoneyInput({ label, value, onChangeText, placeholder, error, testID }: Props) {
+export function MoneyInput({ label, value, onChangeText, placeholder, error, testID, autoFocus }: Props) {
   const [focused, setFocused] = useState(false);
   const borderColor = error ? colors.dangerSoft : focused ? colors.primary : colors.accent;
   return (
@@ -27,6 +28,7 @@ export function MoneyInput({ label, value, onChangeText, placeholder, error, tes
         </AppText>
         <TextInput
           testID={testID}
+          autoFocus={autoFocus}
           accessibilityLabel={label}
           value={formatRupiahInput(value)}
           onChangeText={(text) => onChangeText(text.replace(/\D/g, ""))}

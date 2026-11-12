@@ -12,6 +12,7 @@ export type CompleteOnboardingInput = Pick<Profile, "habitType" | "jajanBudget">
 export interface ProfileStore {
   getProfile(): Promise<Profile | null>;
   completeOnboarding(input: CompleteOnboardingInput): Promise<Profile>;
+  updateJajanBudget(jajanBudget: number): Promise<Profile>;
 }
 
 export function createInMemoryProfileStore(initial: Profile | null = null): ProfileStore {
@@ -22,6 +23,11 @@ export function createInMemoryProfileStore(initial: Profile | null = null): Prof
     },
     async completeOnboarding(input) {
       current = { ...input, onboardingCompletedAt: new Date() };
+      return current;
+    },
+    async updateJajanBudget(jajanBudget) {
+      if (!current) throw new Error("No profile");
+      current = { ...current, jajanBudget };
       return current;
     },
   };

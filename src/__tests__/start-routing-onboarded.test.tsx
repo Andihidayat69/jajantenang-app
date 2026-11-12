@@ -9,5 +9,5 @@ test("a saved profile opens Beranda with the four tabs", async () => {
   });
   await waitFor(() => expect(app.getPathname()).toBe("/beranda"));
   for (const tab of ["Beranda", "Catat", "Tabung", "Misi"]) expect(screen.getAllByText(tab).length).toBeGreaterThan(0);
-  expect(screen.getByText("Segera hadir.")).toBeTruthy();
+  expect(screen.getByText("Jajanmu masih aman!")).toBeTruthy();
 });

@@ -24,5 +24,15 @@ export function createSqliteProfileStore(db: ExpoSQLiteDatabase<typeof schema>):
       });
       return { habitType, jajanBudget, onboardingCompletedAt: values.onboardingCompletedAt };
     },
+    async updateJajanBudget(jajanBudget) {
+      const rows = await db
+        .update(schema.profile)
+        .set({ jajanBudget })
+        .where(eq(schema.profile.id, PROFILE_ID))
+        .returning();
+      const row = rows[0];
+      if (!row) throw new Error("No profile");
+      return { habitType: row.habitType, jajanBudget: row.jajanBudget, onboardingCompletedAt: row.onboardingCompletedAt };
+    },
   };
 }
