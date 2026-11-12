@@ -60,10 +60,18 @@ Expo ships breaking changes every SDK release; do not rely on memory for Expo or
 
 | Path | Contents |
 |---|---|
-| `src/app/` | Expo Router routes only: every file is a screen, `_layout.tsx` defines navigators. No tests or helpers here. |
-| `src/db/` | Drizzle schema (`schema.ts`) and generated migrations (`migrations/`) |
-| `src/__tests__/` | Tests for screens and components |
-| `assets/` | Icons, splash, fonts, mascot images |
+| `src/app/` | Expo Router routes only: every file is a screen, `_layout.tsx` defines navigators. No tests or helpers here. `(onboarding)/` and `(tabs)/` are route groups. |
+| `src/components/` | Shared UI built from the design system (Button, MoneyInput, Mascot, …); import from `@/components` |
+| `src/theme/` | Color, spacing and type tokens; screens never use hex values or raw font names |
+| `src/features/<feature>/` | Feature logic (plain TypeScript, no UI or storage imports where possible) and feature-local state |
+| `src/state/` | App-wide React state (for example the profile) |
+| `src/lib/` | Small shared helpers (for example `money.ts`) |
+| `src/db/` | Drizzle schema (`schema.ts`), generated migrations (`migrations/`), stores, and database opening (`open.ts`) |
+| `src/__tests__/` | Tests. Whole-app tests render the real routes through `src/test-utils/app.tsx`, one scenario per file (expo-router keeps navigation state in module globals). |
+| `src/test-utils/` | Test harness and mocks (an in-memory profile store replaces SQLite; `reanimated-mock.tsx` replaces Reanimated, whose own mock fails under Jest in 4.7) |
+| `assets/` | Icons, splash, and `mascot/` (the 15 poses, WebP) |
+
+Code imports use the `@/` alias for `src/` (and `@/assets/` for `assets/`).
 
 `ios/` and `android/` are generated (Continuous Native Generation) and not committed. Never edit them by hand; configure native behavior in `app.json` and config plugins.
 

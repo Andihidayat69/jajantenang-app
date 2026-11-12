@@ -22,9 +22,10 @@ Android and iOS. The app must install and run on both.
 
 Everything happens on the device; the app sends no user data over the network.
 
-1. Screens call feature logic (plain TypeScript, no UI imports).
-2. Feature logic reads and writes the encrypted SQLite database through Drizzle.
-3. Reminders (such as the Payday Reminder) are scheduled as local notifications on the device.
+1. On start, the root layout (`src/app/_layout.tsx`) loads the fonts, reads the database key from the secure store (creating it on first launch), opens the encrypted database, runs pending migrations and loads the profile. The splash screen stays up until this is done; if the database cannot be opened, a friendly error screen shows instead.
+2. With no profile, only the onboarding routes are reachable; with a profile, only the main tabs (`Stack.Protected`).
+3. Screens call feature logic (plain TypeScript, no UI imports) and stores (`src/db/`), which read and write the database through Drizzle. Stores sit behind small interfaces (for example `ProfileStore`) so tests can use in-memory versions.
+4. Reminders (such as the Payday Reminder) are scheduled as local notifications on the device.
 
 ## Configuration
 

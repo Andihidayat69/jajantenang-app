@@ -55,7 +55,7 @@ One family: **Plus Jakarta Sans** (fallback Inter). No serif anywhere.
 | Title | 20 / SemiBold | Card titles, reflection questions |
 | Body | 16 / Regular | Body text |
 | Caption | 14 / Regular | Labels; nothing smaller than 14 |
-| Button | 18 / Bold | Button labels (see Open Issues) |
+| Button | 19 / Bold | Button labels (19, not 18, so white on Electric Blue meets WCAG AA for large text) |
 
 Sentence case everywhere. Rupiah format: `Rp400.000` (dot thousands separator, no space).
 
@@ -117,4 +117,4 @@ User-facing text is casual, polite Indonesian, addressing the user as "kamu". Sh
 
 ## Open Issues
 
-1. White on Electric Blue is about 3.6:1. WCAG AA allows that only for large text (bold from 14 pt, about 18.7 px), so 18 px Bold button labels fall just short. Fix: labels at 19 px Bold or more, or a darker primary.
+None. (Resolved 2026-11-12: white on Electric Blue is about 3.6:1, which WCAG AA allows only for large text, bold from 14 pt, about 18.7 px; button labels are therefore 19 px Bold.)
