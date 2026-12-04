@@ -1,14 +1,17 @@
 import { router } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Switch, View } from "react-native";
 
 import { AppText, Button, Card, Pad, Screen, StepHeader } from "@/components";
 import { habitTypeContent } from "@/features/habit-check/habit-types";
 import { appVersionLabel } from "@/lib/app-version";
 import { formatRupiah } from "@/lib/money";
+import { usePremium } from "@/state/premium-context";
 import { useProfile } from "@/state/profile-context";
+import { colors } from "@/theme";
 
 export default function Profil() {
   const { profile } = useProfile();
+  const { isPremium, setPremiumForDev } = usePremium();
   if (!profile) return null;
 
   return (
@@ -42,6 +45,24 @@ export default function Profil() {
             onPress={() => router.push("/gajian")}
           />
         </Card>
+        {__DEV__ ? (
+          // Development builds only (docs/specs/education-library.md, "Premium entitlement").
+          <Card>
+            <View style={styles.row}>
+              <View style={styles.grow}>
+                <AppText variant="caption">Mode pengembang</AppText>
+                <AppText variant="label">Premium (uji coba)</AppText>
+              </View>
+              <Switch
+                testID="dev-premium-switch"
+                accessibilityLabel="Premium uji coba"
+                value={isPremium}
+                onValueChange={setPremiumForDev}
+                trackColor={{ true: colors.primary, false: colors.accent }}
+              />
+            </View>
+          </Card>
+        ) : null}
         <AppText variant="caption" align="center" style={styles.version} testID="app-version">
           Versi {appVersionLabel()}
         </AppText>

@@ -11,6 +11,8 @@ export const colors = {
   success: "#3DBE8B",
   card: "#FFFFFF",
   white: "#FFFFFF",
+  whiteTint: "rgba(255,255,255,0.25)", // pills and progress tracks on Electric Blue cards
+  scrim: "rgba(23,43,85,0.45)", // behind bottom sheets
 } as const;
 
 export type ColorToken = keyof typeof colors;

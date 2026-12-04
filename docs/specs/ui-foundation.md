@@ -22,6 +22,18 @@ Give every feature the same building blocks (colors, type, components, mascot, n
 - Light mode only. The app ignores the phone's dark mode setting (`userInterfaceStyle: "light"`).
 - Spacing on an 8 px scale, side margin 20, radius 16 for cards and buttons, pill radius for chips and progress bars, shadow Deep Navy 8% blur 16 y 4.
 
+### Screen Sizes
+
+The app must look right on every phone width from 320 to 480 points (small Android phones up to large iPhones) and with the font size setting up to the cap. Rules:
+
+- No fixed screen widths or heights. Lay out with flex, percentages and the 20 px side margin; content scrolls inside `Screen` (or a `ScrollView`) and the primary button stays pinned at the bottom.
+- Cards size to their content (`minHeight`, never a fixed `height` around text), so larger fonts make them taller instead of clipping.
+- Rows with a number on one side give the text `flex: 1` and `numberOfLines={1}`; money uses `MoneyText`/`displaySizeFor` so long amounts step down instead of overflowing.
+- Grids use percentage cells (for example four icons per row at 25% each), so they keep their column count and only the gaps change.
+- Pictures use `contentFit="cover"` inside a box sized by percentage or aspect ratio.
+- Touch targets stay at least 48 px whatever the width.
+- Bottom sheets cap their height (about 88%) and scroll inside, and respect the bottom safe area.
+
 ### Typography
 
 - Plus Jakarta Sans, bundled in the app (no download at runtime), weights Regular, SemiBold, Bold and ExtraBold.
@@ -49,6 +61,7 @@ Built from the design system's Components section:
 | `Mascot` | shows one pose by name at a given height; enforces the minimum sizes (96, or 240 for `sapa`); idle float animation that respects the phone's reduce-motion setting |
 | `StepHeader` | back button, step dots, label (used by multi-step flows) |
 | `Screen` | safe area, Soft White background, bottom action area for the primary button |
+| `GoalHeroCard` | goal picture card (Smart Saving): picture on the right, blue fade, name, money, white progress bar; height follows content |
 
 ### Mascot Images
 

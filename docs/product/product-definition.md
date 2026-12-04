@@ -37,7 +37,7 @@ Grouped by habit stage. Tier sets build order: 1 = must have, 2 = next, 3 = mini
 | Awareness | Financial Habit Check | Onboarding quiz that identifies the user's money habit type (impulsive, hard to save, not tracking), then sets the monthly jajan budget | — | 1 |
 | Awareness | Expense Tracker | Record income and spending by category; monthly summary and largest category | Scan bill, spending evaluation | 1 |
 | Action | Payday Reminder | User sets payday and an amount or percentage to save; a notification on payday prompts setting money aside first | — | 1 |
-| Action | Smart Saving | Named goals ("Tiket konser", "Dana darurat") with a user-set target; record deposits; show progress | Suggested target amount | 1 |
+| Action | Smart Saving | Named goals ("Tiket konser", "Dana darurat") with a user-set target and a picture that follows the chosen icon; record deposits; show progress | More than 3 active goals (decision 0007); suggested target amount (Later) | 1 |
 | Action | Pause Before Buying | **Signature flow.** Enter item and price, see the budget left if bought, answer a reflection question, decide to buy or wait. Waiting shows money saved, gives points, and offers moving it to savings. Every decision is logged. | Buy-or-wait advice | 1 |
 | Action | Saving Challenge | Daily saving challenge with user-chosen amount and duration | — | 3 |
 | Motivation | Daily Habit Mission | One short lesson, then three questions about it; 8 levels, a level quiz to move up, and review of finished levels (`docs/specs/daily-habit-mission.md`) | — | 2 |
@@ -78,7 +78,7 @@ Items marked *proposed* are the working answer until confirmed.
 
 1. Saving Challenge: *proposed* as a mode inside Smart Saving, not a separate feature.
 2. ~~Expense categories~~ Decided 2026-11-12: Makan & jajan, Transportasi, Belanja online, Hiburan, Tagihan, Lainnya. Only Makan & jajan, Belanja online and Hiburan count against the jajan budget (`docs/specs/home.md`).
-3. Premium: subscription form, price and trial. Decided 2026-12-04: the education library is the first premium feature in Next, with a local entitlement flag (decision 0006); the purchase flow is still open.
+3. Premium: subscription form, price and trial. Decided 2026-12-04: the education library is the first premium feature in Next, with a local entitlement flag (decision 0006). Decided 2026-12-05: free users can have 3 active saving goals, premium has no limit (decision 0007). The purchase flow is still open.
 4. ~~Mission content~~ Decided 2026-12-04: bundled bank of 13 topics (8 free levels, 5 premium modules), 39 lessons and 97 questions with sources (`docs/content/education-bank.md`).
 5. Mascot name. Look and expressions are set in `docs/design/design-system.md`.
 6. Distribution: Play Store and App Store, or test builds only (TestFlight, APK)?

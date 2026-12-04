@@ -1,7 +1,12 @@
 import { describe, expect, test } from "@jest/globals";
 
 import { jajanForMonth } from "../features/home/jajan";
+import { FREE_ACTIVE_GOAL_LIMIT } from "../features/premium/premium";
+import { goalImages } from "../features/saving/goal-images";
 import {
+  activeGoalCount,
+  canCreateGoal,
+  goalIconCodes,
   goalProgress,
   jajanMovedToSaving,
   mainGoal,
@@ -106,4 +111,32 @@ describe("validation", () => {
     expect(validateGoalTarget("4.000.000")).toEqual({ ok: true, value: 4000000 });
     expect(validateGoalTarget("100000001")).toEqual({ ok: false, error: "Maksimal Rp100.000.000, ya." });
   });
+});
+
+describe("free goal limit (decision 0007)", () => {
+  const goal = (id: string, target = 100000) => makeGoal({ id, target });
+  const three = [goal("a"), goal("b"), goal("c")];
+
+  test("only goals below their target count as active", () => {
+    const saved = savedByGoal([makeDeposit({ goalId: "a", amount: 100000, occurredOn: "2026-11-01" })]);
+    expect(activeGoalCount(three, saved)).toBe(2);
+  });
+
+  test("free users can have three active goals; a reached goal frees a slot", () => {
+    expect(FREE_ACTIVE_GOAL_LIMIT).toBe(3);
+    expect(canCreateGoal(three.slice(0, 2), new Map(), false, FREE_ACTIVE_GOAL_LIMIT)).toBe(true);
+    expect(canCreateGoal(three, new Map(), false, FREE_ACTIVE_GOAL_LIMIT)).toBe(false);
+    const oneReached = savedByGoal([makeDeposit({ goalId: "b", amount: 120000, occurredOn: "2026-11-01" })]);
+    expect(canCreateGoal(three, oneReached, false, FREE_ACTIVE_GOAL_LIMIT)).toBe(true);
+  });
+
+  test("premium has no limit", () => {
+    const many = [...three, goal("d"), goal("e")];
+    expect(canCreateGoal(many, new Map(), true, FREE_ACTIVE_GOAL_LIMIT)).toBe(true);
+  });
+});
+
+test("every goal icon has a bundled picture", () => {
+  for (const code of goalIconCodes) expect(goalImages[code]).toBeTruthy();
+  expect(Object.keys(goalImages).sort()).toEqual([...goalIconCodes].sort());
 });

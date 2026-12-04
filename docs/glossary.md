@@ -15,6 +15,9 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | jajan category | An expense category that counts against the jajan budget: Makan & jajan, Belanja online, Hiburan | `countsAsJajan` |
 | main goal | The oldest saving goal that has not reached its target, shown on Home. On screen: "tujuan utama" | `mainGoal()` |
 | saving goal | A named savings target with an amount, such as "Tiket konser". On screen: "tujuan" | `SavingGoal` (`goals` table) |
+| active goal | A saving goal that has not reached its target. Free users can have 3 at once (decision 0007). On screen: "tujuan aktif" | `activeGoalCount()`, `FREE_ACTIVE_GOAL_LIMIT` |
+| goal picture | The bundled picture shown for a goal, chosen by its icon. On screen: "gambar kartu" | `goalImages` (`assets/goals/`) |
+| premium | The paid plan; access comes only from the local entitlement. On screen: "Premium" | `usePremium()`, `isPremium` |
 | deposit | Money the user records as set aside toward a saving goal; not an expense. On screen: "setoran" | `Deposit` (`source`: `manual` or `pause`) |
 | reached | A goal whose deposits have reached its target. On screen: "Tercapai" | `reachedAt` |
 | jajan moved to saving | Deposits made from Pause Before Buying ("Pindahkan ke tabungan"); they reduce jajan left in their month | `jajanMovedToSaving()` |

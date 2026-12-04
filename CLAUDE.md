@@ -71,8 +71,8 @@ Expo ships breaking changes every SDK release; do not rely on memory for Expo or
 | `src/__tests__/` | Tests. Whole-app tests render the real routes through `src/test-utils/app.tsx`, one scenario per file (expo-router keeps navigation state in module globals). |
 | `src/types/` | Ambient type declarations (for example `*.sql` imports) |
 | `src/test-utils/` | Test harness and mocks (an in-memory profile store replaces SQLite; `reanimated-mock.tsx` replaces Reanimated, whose own mock fails under Jest in 4.7) |
-| `assets/` | `brand/` (app icon, adaptive and notification icons, splash and header logos; sources in `brand/source/`, derived by `tools/build_icons.py`) and `mascot/` (the 15 poses, WebP) |
-| `tools/` | Asset scripts (`build_icons.py`) |
+| `assets/` | `brand/` (app icon, adaptive and notification icons, splash and header logos; sources in `brand/source/`, derived by `tools/build_icons.py`) `mascot/` (the 15 poses, WebP) and `goals/` (one goal picture per goal icon, WebP, built by `tools/build_goal_images.py`) |
+| `tools/` | Asset scripts (`build_icons.py`, `build_goal_images.py`) |
 
 Code imports use the `@/` alias for `src/` (and `@/assets/` for `assets/`).
 
@@ -90,6 +90,7 @@ npm run lint                # ESLint
 npm run db:generate         # generate a Drizzle migration after changing src/db/schema.ts
 npx expo-doctor             # check dependency and config issues
 python3 tools/build_icons.py  # rebuild icons after changing assets/brand/source (needs Pillow)
+python3 tools/build_goal_images.py  # rebuild goal pictures in assets/goals (needs rsvg-convert and Pillow)
 ```
 
 Versioning (decision 0005): every shared build bumps the build number in `app.json`, gets a `CHANGELOG.md` entry and a `v<version>` tag. Test APK for phones (release, JavaScript bundled): `npx expo prebuild --platform android --clean`, then `cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a`. Details in `README.md`.
