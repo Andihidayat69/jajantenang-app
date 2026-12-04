@@ -1,0 +1,142 @@
+{
+  "id": "lps",
+  "level": null,
+  "tier": "premium",
+  "title": "Simpanan aman & LPS",
+  "tagline": "Pahami penjaminan simpanan dan syarat 3T.",
+  "summary": [
+    "LPS menjamin simpanan di bank (tabungan, giro, deposito) hingga Rp2 miliar per nasabah per bank.",
+    "Syarat 3T: tercatat dalam pembukuan bank, tingkat bunga tidak melebihi tingkat bunga penjaminan LPS, dan tidak melakukan tindakan yang merugikan bank.",
+    "Saldo semua rekening di bank yang sama dijumlahkan.",
+    "Waspadai tawaran bunga yang jauh di atas rata-rata."
+  ],
+  "sourceIds": [
+    "lps-penjaminan"
+  ],
+  "lessons": [
+    {
+      "id": "lps-m1",
+      "order": 1,
+      "title": "Apa itu LPS?",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Lembaga Penjamin Simpanan (LPS) menjamin simpanan nasabah di bank, seperti tabungan, giro, dan deposito, hingga Rp2 miliar per nasabah per bank.",
+          "heading": "Penjamin simpananmu",
+          "image": {
+            "kind": "illustration",
+            "id": "brankas-lps",
+            "alt": "Brankas bank dengan perisai"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lps-m2",
+      "order": 2,
+      "title": "Syarat 3T",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Supaya dijamin, simpanan harus memenuhi 3T: Tercatat dalam pembukuan bank; Tingkat bunga simpanan tidak melebihi tingkat bunga penjaminan LPS; dan Tidak melakukan tindakan yang merugikan bank, misalnya kredit macet.",
+          "heading": "Tiga syarat",
+          "image": {
+            "kind": "mascot",
+            "pose": "fokus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lps-m3",
+      "order": 3,
+      "title": "Tips menyimpan",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Batas Rp2 miliar berlaku untuk total saldo di satu bank, bukan per rekening. Pastikan transaksimu tercatat, misalnya lewat buku tabungan atau e-statement, dan waspadai tawaran bunga yang jauh di atas bank lain.",
+          "heading": "Simpan dengan sadar",
+          "image": {
+            "kind": "mascot",
+            "pose": "tabungan-aman"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Tabungan Rp1,5 miliar + deposito Rp1 miliar di bank yang sama",
+              "Total Rp2,5 miliar",
+              "Yang masuk batas penjaminan: maksimal Rp2 miliar"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "lps-kuis-q1",
+      "topicId": "lps",
+      "difficulty": 1,
+      "prompt": "LPS menjamin simpanan nasabah hingga…",
+      "options": [
+        "Rp2 miliar per rekening tanpa syarat",
+        "Rp200 juta per nasabah",
+        "Rp2 miliar per nasabah per bank"
+      ],
+      "correctIndex": 2,
+      "explanation": "Batasnya per nasabah per bank, dan simpanan harus memenuhi syarat 3T."
+    },
+    {
+      "id": "lps-kuis-q2",
+      "topicId": "lps",
+      "difficulty": 1,
+      "prompt": "Tiga syarat agar simpanan dijamin LPS disebut…",
+      "options": [
+        "3T",
+        "2L",
+        "50:30:20"
+      ],
+      "correctIndex": 0,
+      "explanation": "3T: tercatat, tingkat bunga tidak melebihi bunga penjaminan, tidak merugikan bank."
+    },
+    {
+      "id": "lps-kuis-q3",
+      "topicId": "lps",
+      "difficulty": 1,
+      "prompt": "Salah satu syarat 3T: tingkat bunga simpanan…",
+      "options": [
+        "Tidak melebihi tingkat bunga penjaminan LPS",
+        "Minimal 10%",
+        "Bebas berapa saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bunga di atas tingkat bunga penjaminan membuat simpanan tidak dijamin."
+    },
+    {
+      "id": "lps-kuis-q4",
+      "topicId": "lps",
+      "difficulty": 2,
+      "prompt": "Kamu punya tabungan Rp1,5 miliar dan deposito Rp1 miliar di bank yang sama. Berapa maksimal yang masuk batas penjaminan?",
+      "options": [
+        "Rp2,5 miliar",
+        "Rp1 miliar",
+        "Rp2 miliar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Saldo dijumlahkan jadi Rp2,5 miliar, sedangkan batas penjaminan Rp2 miliar per nasabah per bank."
+    },
+    {
+      "id": "lps-kuis-q5",
+      "topicId": "lps",
+      "difficulty": 1,
+      "prompt": "Ada tawaran deposito dengan bunga jauh di atas bank lain. Sebaiknya?",
+      "options": [
+        "Langsung ambil",
+        "Sebarkan ke teman",
+        "Cek dulu, karena bisa membuat simpanan tidak dijamin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bunga terlalu tinggi bisa melewati tingkat bunga penjaminan LPS."
+    }
+  ]
+}

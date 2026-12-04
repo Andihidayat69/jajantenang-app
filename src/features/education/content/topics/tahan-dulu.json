@@ -1,0 +1,213 @@
+{
+  "id": "tahan-dulu",
+  "level": 5,
+  "tier": "free",
+  "title": "Kekuatan Tahan Dulu",
+  "tagline": "Kenali pemicu belanja impulsif dan cara menundanya.",
+  "summary": [
+    "Pemicu belanja impulsif: promo terbatas waktu, FOMO, emosi, dan checkout satu klik.",
+    "Aturan tunda 24 jam: simpan dulu di keranjang, putuskan besok.",
+    "Hitung harga dalam jam kerja supaya harga lebih terasa."
+  ],
+  "sourceIds": [
+    "ojk-sikapiuangmu"
+  ],
+  "lessons": [
+    {
+      "id": "tahan-dulu-m1",
+      "order": 1,
+      "title": "Kenapa kita belanja impulsif?",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Belanja impulsif sering dipicu promo yang terbatas waktu, FOMO (takut ketinggalan tren), perasaan lagi capek, sedih, atau bosan, dan checkout yang cuma satu klik.",
+          "heading": "Kenali pemicunya",
+          "image": {
+            "kind": "mascot",
+            "pose": "kaget"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tahan-dulu-m2",
+      "order": 2,
+      "title": "Aturan tunda 24 jam",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Masukkan barang ke keranjang atau wishlist, lalu tunggu 24 jam. Besok, kalau kamu masih butuh dan masih ada di kuota jajan, beli dengan tenang.",
+          "heading": "Kasih jeda",
+          "image": {
+            "kind": "illustration",
+            "id": "jam-24",
+            "alt": "Jam dengan angka 24 dan keranjang belanja di sebelahnya"
+          }
+        },
+        {
+          "body": "Tujuannya bukan melarang belanja, tapi memberi waktu untuk berpikir jernih. Banyak keinginan hilang sendiri setelah ditunda.",
+          "image": {
+            "kind": "mascot",
+            "pose": "berpikir"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tahan-dulu-m3",
+      "order": 3,
+      "title": "Hitung pakai jam kerja",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Ubah harga barang jadi jam kerja: harga dibagi penghasilan per jam.",
+          "heading": "Harga dalam jam",
+          "image": {
+            "kind": "illustration",
+            "id": "jam-kerja",
+            "alt": "Label harga yang berubah jadi ikon jam"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Penghasilan Rp4.000.000 untuk 160 jam kerja",
+              "= Rp25.000 per jam",
+              "Sepatu Rp500.000 = 20 jam kerja"
+            ]
+          }
+        },
+        {
+          "body": "Cara ini membuat harga lebih terasa. Apakah barang itu sepadan dengan 20 jam kerjamu?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "tahan-dulu-m1-q1",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m1",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk pemicu belanja impulsif?",
+      "options": [
+        "Anggaran bulanan",
+        "Promo 'tinggal 1 jam lagi!'",
+        "Daftar belanja yang dibuat dari rumah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Batas waktu membuat kita buru-buru memutuskan."
+    },
+    {
+      "id": "tahan-dulu-m1-q2",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m1",
+      "difficulty": 1,
+      "prompt": "FOMO artinya…",
+      "options": [
+        "Metode menabung",
+        "Takut ketinggalan tren, jadi ikut beli",
+        "Diskon akhir tahun"
+      ],
+      "correctIndex": 1,
+      "explanation": "FOMO = fear of missing out, rasa takut ketinggalan."
+    },
+    {
+      "id": "tahan-dulu-m1-q3",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m1",
+      "difficulty": 1,
+      "prompt": "Kenapa perlu hati-hati belanja saat lagi bosan atau sedih?",
+      "options": [
+        "Harga naik saat kita sedih",
+        "Toko tutup",
+        "Emosi bisa membuat kita membeli barang yang tidak dibutuhkan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Belanja bisa jadi pelarian emosi, padahal masalahnya tidak selesai."
+    },
+    {
+      "id": "tahan-dulu-m2-q1",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m2",
+      "difficulty": 1,
+      "prompt": "Setelah 24 jam kamu masih butuh barangnya dan masih ada di kuota jajan. Lalu?",
+      "options": [
+        "Tetap dilarang beli",
+        "Tunda lagi selamanya",
+        "Boleh beli dengan tenang"
+      ],
+      "correctIndex": 2,
+      "explanation": "Menunda bukan melarang. Kalau masih butuh dan ada anggarannya, silakan."
+    },
+    {
+      "id": "tahan-dulu-m2-q2",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m2",
+      "difficulty": 1,
+      "prompt": "Tujuan menunda pembelian adalah…",
+      "options": [
+        "Memberi waktu untuk berpikir jernih, bukan melarang belanja",
+        "Menunggu harga naik",
+        "Supaya barangnya habis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jeda membuat keputusan lebih sadar."
+    },
+    {
+      "id": "tahan-dulu-m2-q3",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m2",
+      "difficulty": 1,
+      "prompt": "Cara paling gampang menerapkan aturan tunda?",
+      "options": [
+        "Titip kartu ke teman",
+        "Hapus aplikasi belanja setiap hari",
+        "Masukkan ke keranjang atau wishlist dulu, jangan langsung bayar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Keranjang atau wishlist menyimpan pilihanmu tanpa membuat kamu langsung bayar."
+    },
+    {
+      "id": "tahan-dulu-m3-q1",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m3",
+      "difficulty": 1,
+      "prompt": "Penghasilan Rp4.000.000 untuk 160 jam kerja sebulan. Berapa penghasilan per jam?",
+      "options": [
+        "Rp16.000",
+        "Rp25.000",
+        "Rp40.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp4.000.000 ÷ 160 = Rp25.000."
+    },
+    {
+      "id": "tahan-dulu-m3-q2",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m3",
+      "difficulty": 1,
+      "prompt": "Dengan penghasilan Rp25.000 per jam, sepatu Rp500.000 setara berapa jam kerja?",
+      "options": [
+        "50 jam",
+        "20 jam",
+        "5 jam"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp500.000 ÷ Rp25.000 = 20 jam."
+    },
+    {
+      "id": "tahan-dulu-m3-q3",
+      "topicId": "tahan-dulu",
+      "lessonId": "tahan-dulu-m3",
+      "difficulty": 1,
+      "prompt": "Apa manfaat menghitung harga dalam jam kerja?",
+      "options": [
+        "Harga jadi lebih terasa, sehingga keputusan lebih sadar",
+        "Gaji jadi naik",
+        "Barang jadi lebih murah"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kamu melihat harga sebagai waktu dan tenaga yang kamu keluarkan."
+    }
+  ]
+}

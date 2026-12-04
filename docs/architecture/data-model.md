@@ -106,3 +106,9 @@ Foreign keys are enforced (`PRAGMA foreign_keys = ON` when the database opens).
 - `pauses.entry_id` → `entries.id` (optional, on delete set null).
 - `deposits.goal_id` → `goals.id` (required, on delete cascade).
 - `deposits.pause_id` → `pauses.id` (optional, on delete set null).
+
+## Planned
+
+Tables specified but not yet in `src/db/schema.ts`. Add them with the implementation and move them into Entities above.
+
+- Daily Habit Mission: `lesson_reads`, `mission_days`, `mission_answers`, `level_passes` (fields in `docs/specs/daily-habit-mission.md`, Data). Lesson and question content is not stored in the database; it is bundled JSON (`src/features/education/content/`), and progress refers to its stable ids.

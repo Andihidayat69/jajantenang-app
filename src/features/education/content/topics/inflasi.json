@@ -1,0 +1,148 @@
+{
+  "id": "inflasi",
+  "level": null,
+  "tier": "premium",
+  "title": "Inflasi & nilai uang",
+  "tagline": "Kenapa harga naik, dan kenapa uangmu perlu tumbuh.",
+  "summary": [
+    "Inflasi adalah kenaikan harga barang dan jasa secara umum, jadi daya beli uang turun.",
+    "Pemerintah dan Bank Indonesia menetapkan sasaran inflasi 2026–2027 sebesar 2,5±1%.",
+    "Bunga majemuk: bunga dihitung dari pokok ditambah bunga sebelumnya, jadi mulai lebih awal lebih menguntungkan."
+  ],
+  "sourceIds": [
+    "bi-sasaran-inflasi"
+  ],
+  "lessons": [
+    {
+      "id": "inflasi-m1",
+      "order": 1,
+      "title": "Apa itu inflasi?",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Inflasi adalah kenaikan harga barang dan jasa secara umum. Uang yang sama jadi bisa membeli lebih sedikit. Pemerintah bersama Bank Indonesia menjaga inflasi dalam kisaran sasaran 2,5±1% (1,5%–3,5%) untuk 2026 dan 2027.",
+          "heading": "Harga merayap naik",
+          "image": {
+            "kind": "illustration",
+            "id": "harga-naik",
+            "alt": "Keranjang belanja dengan panah harga naik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflasi-m2",
+      "order": 2,
+      "title": "Hitungan sederhana",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Kalau inflasi 3% setahun, barang seharga Rp100.000 kira-kira jadi Rp103.000 tahun depan. Uang yang disimpan tanpa imbal hasil daya belinya pelan-pelan turun.",
+          "heading": "Coba hitung",
+          "image": {
+            "kind": "mascot",
+            "pose": "berpikir"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Harga sekarang: Rp100.000",
+              "Inflasi: 3% setahun",
+              "Tahun depan: sekitar Rp103.000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflasi-m3",
+      "order": 3,
+      "title": "Bunga majemuk",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Bunga majemuk adalah bunga yang dihitung dari pokok ditambah bunga sebelumnya. Makin lama uangmu tumbuh, makin besar efeknya, jadi mulai lebih awal lebih baik.",
+          "heading": "Bunga berbunga",
+          "image": {
+            "kind": "mascot",
+            "pose": "menabung"
+          },
+          "example": {
+            "label": "Rp1.000.000, bunga 5% per tahun (belum termasuk pajak dan biaya)",
+            "lines": [
+              "Tahun 1: Rp1.050.000",
+              "Tahun 2: Rp1.102.500"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "inflasi-kuis-q1",
+      "topicId": "inflasi",
+      "difficulty": 1,
+      "prompt": "Inflasi artinya…",
+      "options": [
+        "Gaji naik otomatis",
+        "Harga barang dan jasa naik secara umum",
+        "Harga turun"
+      ],
+      "correctIndex": 1,
+      "explanation": "Inflasi membuat daya beli uang turun."
+    },
+    {
+      "id": "inflasi-kuis-q2",
+      "topicId": "inflasi",
+      "difficulty": 1,
+      "prompt": "Berapa sasaran inflasi Indonesia 2026–2027 yang ditetapkan Pemerintah bersama Bank Indonesia?",
+      "options": [
+        "10%",
+        "0%",
+        "2,5±1%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sasarannya 2,5±1%, atau kisaran 1,5%–3,5%."
+    },
+    {
+      "id": "inflasi-kuis-q3",
+      "topicId": "inflasi",
+      "difficulty": 1,
+      "prompt": "Barang Rp100.000, inflasi 3% setahun. Perkiraan harganya tahun depan?",
+      "options": [
+        "Rp103.000",
+        "Rp130.000",
+        "Rp97.000"
+      ],
+      "correctIndex": 0,
+      "explanation": "3% × Rp100.000 = Rp3.000, jadi sekitar Rp103.000."
+    },
+    {
+      "id": "inflasi-kuis-q4",
+      "topicId": "inflasi",
+      "difficulty": 3,
+      "prompt": "Rp1.000.000 dengan bunga majemuk 5% per tahun. Berapa setelah 2 tahun, sebelum pajak dan biaya?",
+      "options": [
+        "Rp1.050.000",
+        "Rp1.102.500",
+        "Rp1.100.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tahun 1: Rp1.050.000. Tahun 2: Rp1.050.000 × 1,05 = Rp1.102.500."
+    },
+    {
+      "id": "inflasi-kuis-q5",
+      "topicId": "inflasi",
+      "difficulty": 1,
+      "prompt": "Kenapa uang yang disimpan lama tanpa imbal hasil bisa turun nilainya?",
+      "options": [
+        "Karena uangnya hilang",
+        "Karena bank memotong separuhnya",
+        "Karena harga naik, daya belinya berkurang"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jumlah uangnya sama, tapi bisa membeli lebih sedikit."
+    }
+  ]
+}

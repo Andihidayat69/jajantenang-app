@@ -1,0 +1,68 @@
+{
+  "ojk-sikapiuangmu": {
+    "id": "ojk-sikapiuangmu",
+    "title": "Sikapi Uangmu (minisite edukasi keuangan OJK)",
+    "publisher": "Otoritas Jasa Keuangan",
+    "url": "https://sikapiuangmu.ojk.go.id"
+  },
+  "ojk-agenda-keuangan": {
+    "id": "ojk-agenda-keuangan",
+    "title": "Buku Agenda Pengelolaan Keuangan: tabungan per bulan = jumlah yang diperlukan dibagi waktu menabung (bulan)",
+    "publisher": "Otoritas Jasa Keuangan",
+    "url": "https://sikapiuangmu.ojk.go.id/FrontEnd/CMS/Download/549"
+  },
+  "ojk-503020": {
+    "id": "ojk-503020",
+    "title": "OJK sarankan anak muda terapkan pola keuangan 50:30:20 (50% kebutuhan, 30% tabungan dan investasi, 20% keinginan)",
+    "publisher": "Media Asuransi, mengutip Ketua Dewan Komisioner OJK",
+    "url": "https://mediaasuransinews.co.id/perbankan/ojk-sarankan-anak-muda-terapkan-pola-keuangan-503020-begini-penjelasannya/"
+  },
+  "ojk-dana-darurat": {
+    "id": "ojk-dana-darurat",
+    "title": "Tips dana darurat dari @sikapiuangmu: lajang berpenghasilan tetap idealnya 3-6 bulan pengeluaran",
+    "publisher": "detikFinance, mengutip OJK",
+    "url": "https://finance.detik.com/perencanaan-keuangan/d-8031657/gen-z-milenial-simak-ini-tips-biar-gaji-kamu-nggak-numpang-lewat"
+  },
+  "ojk-simpan-dana-darurat": {
+    "id": "ojk-simpan-dana-darurat",
+    "title": "Tempat simpan dana darurat yang aman menurut OJK (rekening terpisah, deposito tenor pendek)",
+    "publisher": "Kompas TV, mengutip OJK",
+    "url": "https://www.kompas.tv/ekonomi/628433/3-tempat-simpan-dana-darurat-yang-aman-menurut-ojk"
+  },
+  "ojk-pinjol-ilegal": {
+    "id": "ojk-pinjol-ilegal",
+    "title": "Waspada! Pinjaman Online Ilegal (cek legalitas ke Kontak OJK 157 / WA 081-157-157-157)",
+    "publisher": "Otoritas Jasa Keuangan",
+    "url": "https://www.ojk.go.id/id/berita-dan-kegiatan/info-terkini/Documents/Pages/Waspada!-Pinjaman-Online-Ilegal/Waspada! Pinjaman Online Ilegal.pdf"
+  },
+  "ojk-satgas-pasti-2l": {
+    "id": "ojk-satgas-pasti-2l",
+    "title": "Siaran pers Satgas PASTI: perhatikan Legal dan Logis (2L), laporkan ke sipasti.ojk.go.id, korban penipuan ke iasc.ojk.go.id",
+    "publisher": "Otoritas Jasa Keuangan / Satgas PASTI",
+    "url": "https://ojk.go.id/waspada-investasi/id/siaran-pers/Pages/Satgas-Pasti-Blokir-585-Pinjol-Ilegal-dan-Pinpri-serta-17-Investasi-Ilegal-.aspx"
+  },
+  "ojk-bnpl-2026": {
+    "id": "ojk-bnpl-2026",
+    "title": "OJK tegaskan aturan usia dan penghasilan debitur paylater (PADK No. 2/2026) sudah berlaku",
+    "publisher": "Kontan, 16 November 2026",
+    "url": "https://keuangan.kontan.co.id/news/ojk-tegaskan-aturan-usia-dan-penghasilan-debitur-paylater-sudah-berlaku"
+  },
+  "ojk-paylater-slik": {
+    "id": "ojk-paylater-slik",
+    "title": "OJK: PayLater sudah tercatat dalam SLIK, tunggakan memengaruhi skor kredit",
+    "publisher": "Antara, mengutip OJK",
+    "url": "https://kaltim.antaranews.com/berita/192075/anak-muda-sulit-ajukan-kpr-ojk-sebut-biang-keroknya"
+  },
+  "lps-penjaminan": {
+    "id": "lps-penjaminan",
+    "title": "LPS menjamin simpanan hingga Rp2 miliar per nasabah per bank dengan syarat 3T",
+    "publisher": "Bisnis.com, mengutip LPS (September 2026)",
+    "url": "https://finansial.bisnis.com/read/20260930/90/2008432/lps-ingatkan-risiko-bunga-deposito-di-atas-tbp-bank-diminta-transparan"
+  },
+  "bi-sasaran-inflasi": {
+    "id": "bi-sasaran-inflasi",
+    "title": "Pemerintah dan Bank Indonesia menjaga inflasi 2026 dalam kisaran sasaran 2,5±1%",
+    "publisher": "Bank Indonesia",
+    "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_282226.aspx"
+  }
+}

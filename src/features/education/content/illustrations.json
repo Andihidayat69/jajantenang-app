@@ -1,0 +1,86 @@
+{
+  "dompet-masuk-keluar": {
+    "id": "dompet-masuk-keluar",
+    "description": "Dompet dengan panah hijau masuk dan panah oranye keluar"
+  },
+  "bocor-kecil": {
+    "id": "bocor-kecil",
+    "description": "Celengan dengan tetesan koin kecil yang bocor dari bawah"
+  },
+  "timbangan-butuh-ingin": {
+    "id": "timbangan-butuh-ingin",
+    "description": "Timbangan: kiri ikon rumah/makanan (butuh), kanan ikon tas/gim (ingin)"
+  },
+  "saringan-pertanyaan": {
+    "id": "saringan-pertanyaan",
+    "description": "Corong saringan dengan tanda tanya di atasnya"
+  },
+  "buku-catatan": {
+    "id": "buku-catatan",
+    "description": "Buku catatan dengan daftar dan pensil"
+  },
+  "grafik-kategori": {
+    "id": "grafik-kategori",
+    "description": "Diagram batang 3 kategori, satu batang paling tinggi"
+  },
+  "pie-503020": {
+    "id": "pie-503020",
+    "description": "Diagram lingkaran 3 bagian berlabel 50, 30, 20"
+  },
+  "amplop-mingguan": {
+    "id": "amplop-mingguan",
+    "description": "Empat amplop berlabel Minggu 1 sampai Minggu 4"
+  },
+  "jam-24": {
+    "id": "jam-24",
+    "description": "Jam dengan angka 24 dan keranjang belanja di sebelahnya"
+  },
+  "jam-kerja": {
+    "id": "jam-kerja",
+    "description": "Label harga yang berubah jadi ikon jam"
+  },
+  "label-diskon": {
+    "id": "label-diskon",
+    "description": "Label harga coret dengan tulisan -30%"
+  },
+  "hitung-checkout": {
+    "id": "hitung-checkout",
+    "description": "Struk belanja dengan baris ongkir dan biaya layanan"
+  },
+  "target-celengan": {
+    "id": "target-celengan",
+    "description": "Celengan dengan bendera target di atasnya"
+  },
+  "kalender-setoran": {
+    "id": "kalender-setoran",
+    "description": "Kalender 6 bulan dengan koin di tiap bulan"
+  },
+  "kalender-cicilan": {
+    "id": "kalender-cicilan",
+    "description": "Kalender dengan tanggal jatuh tempo dilingkari"
+  },
+  "rapor-kredit": {
+    "id": "rapor-kredit",
+    "description": "Kartu rapor dengan centang hijau dan tanda seru"
+  },
+  "payung-darurat": {
+    "id": "payung-darurat",
+    "description": "Payung yang melindungi dompet dari hujan"
+  },
+  "perisai-cek-ojk": {
+    "id": "perisai-cek-ojk",
+    "description": "Perisai dengan centang dan tulisan cek dulu"
+  },
+  "timbangan-2l": {
+    "id": "timbangan-2l",
+    "description": "Dua kartu berlabel Legal dan Logis"
+  },
+  "harga-naik": {
+    "id": "harga-naik",
+    "description": "Keranjang belanja dengan panah harga naik"
+  },
+  "brankas-lps": {
+    "id": "brankas-lps",
+    "description": "Brankas bank dengan perisai"
+  }
+}

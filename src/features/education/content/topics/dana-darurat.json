@@ -1,0 +1,146 @@
+{
+  "id": "dana-darurat",
+  "level": null,
+  "tier": "premium",
+  "title": "Dana darurat",
+  "tagline": "Bantalan untuk kejadian tak terduga, supaya nggak perlu berutang.",
+  "summary": [
+    "Dana darurat untuk kejadian tak terduga, beda dengan tabungan tujuan.",
+    "OJK: lajang berpenghasilan tetap idealnya punya 3–6 bulan pengeluaran.",
+    "Hitung dari pengeluaran bulanan, bukan dari gaji.",
+    "Simpan di tempat yang mudah dicairkan dan terpisah, misalnya rekening tabungan terpisah atau deposito tenor pendek."
+  ],
+  "sourceIds": [
+    "ojk-dana-darurat",
+    "ojk-simpan-dana-darurat"
+  ],
+  "lessons": [
+    {
+      "id": "dana-darurat-m1",
+      "order": 1,
+      "title": "Apa itu dana darurat?",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Dana darurat adalah uang khusus untuk kejadian tak terduga: motor mogok, laptop rusak saat banyak kerjaan, orang tua sakit, atau kena PHK. Beda dengan tabungan biasa yang dipakai untuk tujuan seperti HP baru atau liburan.",
+          "heading": "Bantalan saat jatuh",
+          "image": {
+            "kind": "illustration",
+            "id": "payung-darurat",
+            "alt": "Payung yang melindungi dompet dari hujan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dana-darurat-m2",
+      "order": 2,
+      "title": "Berapa yang ideal?",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Menurut OJK, lajang dengan penghasilan tetap idealnya punya dana darurat 3–6 bulan pengeluaran. Hitung dari pengeluaran bulanan, bukan dari gaji.",
+          "heading": "Hitung dari pengeluaran",
+          "image": {
+            "kind": "mascot",
+            "pose": "fokus"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Pengeluaran: Rp2.500.000 per bulan",
+              "3 bulan: Rp7.500.000",
+              "6 bulan: Rp15.000.000"
+            ]
+          }
+        },
+        {
+          "body": "Angkanya terasa besar? Mulai kecil dan rutin. Setiap setoran membuatmu lebih siap."
+        }
+      ]
+    },
+    {
+      "id": "dana-darurat-m3",
+      "order": 3,
+      "title": "Simpan di mana?",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "OJK menyarankan dana darurat disimpan terpisah dari rekening utama, misalnya di rekening tabungan terpisah, supaya tidak tercampur pengeluaran harian. Deposito tenor pendek (1 atau 3 bulan) juga bisa, karena relatif mudah dicairkan.",
+          "heading": "Mudah dicairkan, sulit tergoda",
+          "image": {
+            "kind": "mascot",
+            "pose": "tabungan-aman"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "dana-darurat-kuis-q1",
+      "topicId": "dana-darurat",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk penggunaan dana darurat?",
+      "options": [
+        "Servis motor yang mogok untuk ke kantor",
+        "Tiket konser",
+        "Flash sale gadget"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dana darurat untuk kejadian tak terduga yang mengganggu hidup atau kerja."
+    },
+    {
+      "id": "dana-darurat-kuis-q2",
+      "topicId": "dana-darurat",
+      "difficulty": 2,
+      "prompt": "Pengeluaranmu Rp2.500.000 per bulan, lajang, penghasilan tetap. Berapa kisaran dana darurat ideal menurut panduan OJK?",
+      "options": [
+        "Rp25.000.000–Rp50.000.000",
+        "Rp7.500.000–Rp15.000.000",
+        "Rp2.500.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "3 × Rp2.500.000 = Rp7.500.000 dan 6 × Rp2.500.000 = Rp15.000.000."
+    },
+    {
+      "id": "dana-darurat-kuis-q3",
+      "topicId": "dana-darurat",
+      "difficulty": 1,
+      "prompt": "Dana darurat dihitung dari…",
+      "options": [
+        "Harga barang impian",
+        "Pengeluaran bulanan",
+        "Gaji kotor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yang perlu ditutup saat darurat adalah biaya hidupmu."
+    },
+    {
+      "id": "dana-darurat-kuis-q4",
+      "topicId": "dana-darurat",
+      "difficulty": 1,
+      "prompt": "Di mana sebaiknya dana darurat disimpan?",
+      "options": [
+        "Rekening tabungan terpisah yang mudah dicairkan",
+        "Saham yang lagi naik",
+        "Dompet harian"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dana darurat harus aman dan cepat dicairkan, bukan untuk mengejar untung."
+    },
+    {
+      "id": "dana-darurat-kuis-q5",
+      "topicId": "dana-darurat",
+      "difficulty": 1,
+      "prompt": "Kenapa dana darurat dipisah dari rekening harian?",
+      "options": [
+        "Supaya bisa dipakai jajan",
+        "Supaya tidak terpakai untuk kebutuhan konsumtif",
+        "Supaya bunganya lebih tinggi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalau tercampur, dana darurat gampang terpakai tanpa sadar."
+    }
+  ]
+}

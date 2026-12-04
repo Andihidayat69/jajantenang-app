@@ -1,0 +1,228 @@
+{
+  "id": "arus-kas",
+  "level": 1,
+  "tier": "free",
+  "title": "Kenali uang jajanmu",
+  "tagline": "Uang masuk, uang keluar, dan kebocoran kecil yang sering nggak terasa.",
+  "summary": [
+    "Pemasukan dikurangi pengeluaran: sisa disebut surplus, kurang disebut defisit.",
+    "Pengeluaran tetap jumlahnya sama tiap bulan; pengeluaran tidak tetap berubah-ubah dan paling gampang bocor.",
+    "Jajan kecil yang rutin bisa jadi besar kalau dijumlah sebulan."
+  ],
+  "sourceIds": [
+    "ojk-sikapiuangmu"
+  ],
+  "lessons": [
+    {
+      "id": "arus-kas-m1",
+      "order": 1,
+      "title": "Uang masuk, uang keluar",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Pemasukan adalah semua uang yang kamu terima, misalnya gaji, uang saku, atau bonus. Pengeluaran adalah semua uang yang kamu pakai.",
+          "heading": "Dua sisi uangmu",
+          "image": {
+            "kind": "mascot",
+            "pose": "sapa"
+          }
+        },
+        {
+          "body": "Kalau pemasukan lebih besar dari pengeluaran, kamu surplus (ada sisa). Kalau pengeluaran lebih besar, kamu defisit (kurang) dan biasanya ditutup dengan utang atau tabungan.",
+          "image": {
+            "kind": "illustration",
+            "id": "dompet-masuk-keluar",
+            "alt": "Dompet dengan panah hijau masuk dan panah oranye keluar"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Pemasukan: Rp3.000.000",
+              "Pengeluaran: Rp3.200.000",
+              "Hasil: defisit Rp200.000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arus-kas-m2",
+      "order": 2,
+      "title": "Pengeluaran tetap dan tidak tetap",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Pengeluaran tetap jumlahnya kurang lebih sama tiap bulan: bayar kos, cicilan, atau langganan. Pengeluaran tidak tetap berubah-ubah: makan di luar, jajan, ojek, nongkrong.",
+          "heading": "Dua jenis pengeluaran",
+          "image": {
+            "kind": "mascot",
+            "pose": "berpikir"
+          }
+        },
+        {
+          "body": "Pengeluaran tidak tetap paling gampang bocor, tapi juga paling gampang diatur. Di situ biasanya ruang hematmu ada."
+        }
+      ]
+    },
+    {
+      "id": "arus-kas-m3",
+      "order": 3,
+      "title": "Kebocoran kecil",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Kebocoran kecil adalah pengeluaran kecil yang rutin dan nggak terasa, tapi besar kalau dijumlah.",
+          "heading": "Kecil tapi rutin",
+          "image": {
+            "kind": "illustration",
+            "id": "bocor-kecil",
+            "alt": "Celengan dengan tetesan koin kecil yang bocor dari bawah"
+          },
+          "example": {
+            "label": "Hitung",
+            "lines": [
+              "Es kopi Rp20.000",
+              "Dibeli 20 hari kerja",
+              "Total sebulan: Rp400.000"
+            ]
+          }
+        },
+        {
+          "body": "Bukan berarti nggak boleh jajan. Cukup sadari dan batasi, misalnya kopi 2 kali seminggu, supaya sisanya bisa ditabung.",
+          "image": {
+            "kind": "mascot",
+            "pose": "jempol"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "arus-kas-m1-q1",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m1",
+      "difficulty": 1,
+      "prompt": "Pemasukan Rp3.000.000, pengeluaran Rp2.600.000. Kondisinya?",
+      "options": [
+        "Defisit Rp400.000",
+        "Impas",
+        "Surplus Rp400.000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rp3.000.000 dikurangi Rp2.600.000 = Rp400.000. Ada sisa, jadi surplus."
+    },
+    {
+      "id": "arus-kas-m1-q2",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m1",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk pemasukan?",
+      "options": [
+        "Beli pulsa",
+        "Uang saku dari orang tua",
+        "Bayar kos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pemasukan adalah uang yang kamu terima. Bayar kos dan beli pulsa adalah pengeluaran."
+    },
+    {
+      "id": "arus-kas-m1-q3",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m1",
+      "difficulty": 1,
+      "prompt": "Kalau pengeluaran lebih besar dari pemasukan, kondisi itu disebut…",
+      "options": [
+        "Defisit",
+        "Surplus",
+        "Investasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Defisit artinya uang keluar lebih banyak dari uang masuk."
+    },
+    {
+      "id": "arus-kas-m2-q1",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m2",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk pengeluaran tetap?",
+      "options": [
+        "Bayar kos tiap bulan",
+        "Nonton bioskop",
+        "Beli camilan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bayar kos jumlahnya sama tiap bulan, jadi termasuk pengeluaran tetap."
+    },
+    {
+      "id": "arus-kas-m2-q2",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m2",
+      "difficulty": 1,
+      "prompt": "Pengeluaran yang jumlahnya berubah-ubah tiap bulan disebut…",
+      "options": [
+        "Pemasukan",
+        "Pengeluaran tidak tetap",
+        "Pengeluaran tetap"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jajan, makan di luar, dan ojek jumlahnya berubah, jadi termasuk pengeluaran tidak tetap."
+    },
+    {
+      "id": "arus-kas-m2-q3",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m2",
+      "difficulty": 1,
+      "prompt": "Kalau uang lagi seret, pengeluaran mana yang paling mudah dikurangi?",
+      "options": [
+        "Cicilan yang sudah berjalan",
+        "Jajan dan nongkrong",
+        "Bayar kos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kos dan cicilan sudah terikat. Jajan dan nongkrong bisa kamu atur sendiri."
+    },
+    {
+      "id": "arus-kas-m3-q1",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m3",
+      "difficulty": 1,
+      "prompt": "Es kopi Rp20.000 dibeli tiap hari kerja, 20 hari sebulan. Totalnya?",
+      "options": [
+        "Rp40.000",
+        "Rp400.000",
+        "Rp200.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp20.000 × 20 = Rp400.000 sebulan."
+    },
+    {
+      "id": "arus-kas-m3-q2",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m3",
+      "difficulty": 1,
+      "prompt": "Apa yang dimaksud kebocoran kecil?",
+      "options": [
+        "Biaya admin bank saja",
+        "Pengeluaran kecil yang rutin dan nggak terasa, tapi besar kalau dijumlah",
+        "Uang yang hilang dicuri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kebocoran kecil datang dari kebiasaan kecil yang berulang."
+    },
+    {
+      "id": "arus-kas-m3-q3",
+      "topicId": "arus-kas",
+      "lessonId": "arus-kas-m3",
+      "difficulty": 2,
+      "prompt": "Cara paling masuk akal menghadapi kebocoran kecil?",
+      "options": [
+        "Sadari dan batasi, misalnya kopi 2 kali seminggu",
+        "Larang diri jajan sama sekali selamanya",
+        "Abaikan karena nominalnya kecil"
+      ],
+      "correctIndex": 0,
+      "explanation": "Larangan total sulit dijalani. Batasan yang realistis lebih mudah dipertahankan."
+    }
+  ]
+}

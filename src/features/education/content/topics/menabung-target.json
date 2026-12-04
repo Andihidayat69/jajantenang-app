@@ -1,0 +1,223 @@
+{
+  "id": "menabung-target",
+  "level": 7,
+  "tier": "free",
+  "title": "Menabung untuk target",
+  "tagline": "Bikin target yang jelas, hitung setorannya, dan sisihkan di awal.",
+  "summary": [
+    "Target harus jelas: tujuannya apa, butuh berapa, dan kapan.",
+    "Setoran per bulan = jumlah yang diperlukan dibagi waktu menabung (bulan).",
+    "Sisihkan di awal waktu dapat uang, jangan menunggu sisa.",
+    "Simpan tabungan terpisah supaya nggak kepakai jajan."
+  ],
+  "sourceIds": [
+    "ojk-agenda-keuangan",
+    "ojk-sikapiuangmu"
+  ],
+  "lessons": [
+    {
+      "id": "menabung-target-m1",
+      "order": 1,
+      "title": "Target yang jelas",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "'Nabung buat HP' masih kabur. 'HP Rp3.000.000 dalam 6 bulan' jelas, karena ada tujuan, jumlah, dan batas waktu.",
+          "heading": "Tujuan, jumlah, waktu",
+          "image": {
+            "kind": "illustration",
+            "id": "target-celengan",
+            "alt": "Celengan dengan bendera target di atasnya"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menabung-target-m2",
+      "order": 2,
+      "title": "Rumus setoran",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Rumus dari buku agenda keuangan OJK: tabungan per bulan = jumlah uang yang diperlukan dibagi waktu menabung dalam bulan.",
+          "heading": "Satu rumus",
+          "image": {
+            "kind": "illustration",
+            "id": "kalender-setoran",
+            "alt": "Kalender 6 bulan dengan koin di tiap bulan"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Target: Rp3.000.000",
+              "Waktu: 6 bulan",
+              "Setoran: Rp500.000 per bulan"
+            ]
+          }
+        },
+        {
+          "body": "Kalau setorannya terasa terlalu berat, perpanjang waktunya atau turunkan targetnya. Jangan menutupnya dengan utang."
+        }
+      ]
+    },
+    {
+      "id": "menabung-target-m3",
+      "order": 3,
+      "title": "Sisihkan di awal, pisahkan",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Begitu gajian atau uang saku masuk, langsung sisihkan untuk tabungan. Kalau menunggu sisa di akhir bulan, biasanya sisanya nggak ada.",
+          "heading": "Bayar dirimu dulu",
+          "image": {
+            "kind": "mascot",
+            "pose": "menabung"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Gajian: Rp4.000.000",
+              "Sisihkan 10% di awal",
+              "= Rp400.000 langsung ke tabungan"
+            ]
+          }
+        },
+        {
+          "body": "Simpan tabungan di rekening atau kantong terpisah dari uang harian supaya nggak ikut terpakai jajan.",
+          "image": {
+            "kind": "mascot",
+            "pose": "tabungan-aman"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "menabung-target-m1-q1",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m1",
+      "difficulty": 1,
+      "prompt": "Mana target tabungan yang paling jelas?",
+      "options": [
+        "Nabung yang banyak",
+        "Nabung kalau ada sisa",
+        "HP Rp3.000.000 dalam 6 bulan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Target yang jelas punya tujuan, jumlah, dan batas waktu."
+    },
+    {
+      "id": "menabung-target-m1-q2",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m1",
+      "difficulty": 1,
+      "prompt": "Tiga hal yang membuat target tabungan jelas adalah…",
+      "options": [
+        "Teman, tempat, dan diskon",
+        "Tujuan, jumlah uang, dan batas waktu",
+        "Warna, merek, dan toko"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dengan tiga hal ini, setoranmu bisa dihitung."
+    },
+    {
+      "id": "menabung-target-m1-q3",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m1",
+      "difficulty": 1,
+      "prompt": "Kenapa target perlu batas waktu?",
+      "options": [
+        "Supaya setoran per bulannya bisa dihitung",
+        "Supaya harga turun",
+        "Supaya bisa pinjam"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jumlah dibagi waktu = setoran per bulan."
+    },
+    {
+      "id": "menabung-target-m2-q1",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m2",
+      "difficulty": 1,
+      "prompt": "Target Rp3.000.000 dalam 6 bulan. Berapa setoran per bulan?",
+      "options": [
+        "Rp500.000",
+        "Rp300.000",
+        "Rp600.000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rp3.000.000 ÷ 6 = Rp500.000."
+    },
+    {
+      "id": "menabung-target-m2-q2",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m2",
+      "difficulty": 1,
+      "prompt": "Target Rp1.200.000 dalam 4 bulan. Berapa setoran per bulan?",
+      "options": [
+        "Rp120.000",
+        "Rp300.000",
+        "Rp400.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp1.200.000 ÷ 4 = Rp300.000."
+    },
+    {
+      "id": "menabung-target-m2-q3",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m2",
+      "difficulty": 2,
+      "prompt": "Setoran Rp500.000 per bulan terasa terlalu berat. Pilihan yang masuk akal?",
+      "options": [
+        "Berhenti menabung",
+        "Perpanjang waktunya atau turunkan targetnya",
+        "Pinjam paylater untuk menutupnya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Atur ulang target atau waktu. Menabung dengan utang justru menambah beban."
+    },
+    {
+      "id": "menabung-target-m3-q1",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m3",
+      "difficulty": 1,
+      "prompt": "Kapan sebaiknya menyisihkan uang untuk tabungan?",
+      "options": [
+        "Di awal, begitu uang masuk",
+        "Dari sisa di akhir bulan",
+        "Kalau ingat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menyisihkan di awal membuat tabunganmu pasti terisi."
+    },
+    {
+      "id": "menabung-target-m3-q2",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m3",
+      "difficulty": 1,
+      "prompt": "Kenapa tabungan sebaiknya dipisah dari rekening harian?",
+      "options": [
+        "Karena diwajibkan bank",
+        "Supaya tidak ikut terpakai untuk jajan",
+        "Supaya bunganya dua kali"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uang yang tercampur gampang terpakai tanpa sadar."
+    },
+    {
+      "id": "menabung-target-m3-q3",
+      "topicId": "menabung-target",
+      "lessonId": "menabung-target-m3",
+      "difficulty": 1,
+      "prompt": "Gajian Rp4.000.000 dan kamu menyisihkan 10% di awal. Berapa yang disisihkan?",
+      "options": [
+        "Rp1.000.000",
+        "Rp400.000",
+        "Rp40.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "10% × Rp4.000.000 = Rp400.000."
+    }
+  ]
+}
