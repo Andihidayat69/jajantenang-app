@@ -1,0 +1,137 @@
+{
+  "id": "pinjol",
+  "level": null,
+  "tier": "premium",
+  "title": "Pinjol legal vs ilegal",
+  "tagline": "Kenali ciri pinjol ilegal dan cara mengecek sebelum meminjam.",
+  "summary": [
+    "Pinjol ilegal: tidak terdaftar atau berizin OJK, menawarkan lewat SMS/WA, bunga dan biaya tidak jelas, minta akses kontak dan galeri.",
+    "Cek legalitas ke Kontak OJK 157, WhatsApp 081-157-157-157, atau email konsumen@ojk.go.id.",
+    "Tawaran lewat SMS/WA: jangan klik, hapus, dan blokir.",
+    "Pinjam sesuai kebutuhan dan kemampuan membayar."
+  ],
+  "sourceIds": [
+    "ojk-pinjol-ilegal"
+  ],
+  "lessons": [
+    {
+      "id": "pinjol-m1",
+      "order": 1,
+      "title": "Ciri pinjol ilegal",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Pinjol ilegal tidak terdaftar atau berizin OJK, sering menawarkan pinjaman lewat SMS atau WhatsApp pribadi, bunga dan biayanya tidak jelas dan bisa sangat tinggi, meminta akses ke kontak dan galeri HP, dan menagih dengan cara mengancam.",
+          "heading": "Tanda bahaya",
+          "image": {
+            "kind": "mascot",
+            "pose": "kaget"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pinjol-m2",
+      "order": 2,
+      "title": "Cek dulu sebelum pinjam",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Cek legalitas pinjol lewat Kontak OJK 157, WhatsApp 081-157-157-157 (ketik nama pinjolnya), atau email konsumen@ojk.go.id. Daftar penyelenggara berizin juga ada di situs resmi OJK.",
+          "heading": "Satu pesan, langsung tahu",
+          "image": {
+            "kind": "illustration",
+            "id": "perisai-cek-ojk",
+            "alt": "Perisai dengan centang dan tulisan cek dulu"
+          }
+        },
+        {
+          "body": "Kalau dapat SMS atau WhatsApp tawaran pinjaman, jangan klik tautannya dan jangan hubungi kontaknya. Langsung hapus dan blokir nomornya."
+        }
+      ]
+    },
+    {
+      "id": "pinjol-m3",
+      "order": 3,
+      "title": "Pinjam dengan sadar",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Pinjam hanya sesuai kebutuhan dan kemampuan melunasi. Jangan meminjam di tempat baru untuk menutup pinjaman lama, karena itu membuat utang makin besar.",
+          "heading": "Pinjam secukupnya",
+          "image": {
+            "kind": "mascot",
+            "pose": "berpikir"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pinjol-kuis-q1",
+      "topicId": "pinjol",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk ciri pinjol ilegal?",
+      "options": [
+        "Bunga dan biaya dijelaskan di awal",
+        "Menawarkan pinjaman lewat SMS atau WhatsApp pribadi",
+        "Terdaftar di OJK"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pinjol legal tidak menawarkan pinjaman lewat pesan pribadi seperti itu."
+    },
+    {
+      "id": "pinjol-kuis-q2",
+      "topicId": "pinjol",
+      "difficulty": 1,
+      "prompt": "Berapa nomor WhatsApp resmi OJK untuk cek legalitas pinjol?",
+      "options": [
+        "0800-1234-5678",
+        "Nomor yang ada di SMS penawaran",
+        "081-157-157-157"
+      ],
+      "correctIndex": 2,
+      "explanation": "Simpan nomor resmi OJK dan kirim nama pinjol yang mau dicek."
+    },
+    {
+      "id": "pinjol-kuis-q3",
+      "topicId": "pinjol",
+      "difficulty": 1,
+      "prompt": "Kamu dapat SMS tawaran pinjaman cair 5 menit tanpa syarat. Sebaiknya?",
+      "options": [
+        "Jangan klik tautannya, lalu hapus dan blokir",
+        "Klik untuk cek",
+        "Balas minta info"
+      ],
+      "correctIndex": 0,
+      "explanation": "OJK menyarankan langsung hapus dan blokir nomor yang menawarkan pinjol."
+    },
+    {
+      "id": "pinjol-kuis-q4",
+      "topicId": "pinjol",
+      "difficulty": 2,
+      "prompt": "Aplikasi pinjaman minta akses ke semua kontak dan galeri HP. Ini tanda…",
+      "options": [
+        "Wajib untuk semua pinjaman",
+        "Waspada, bisa jadi pinjol ilegal",
+        "Pelayanannya bagus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Akses kontak dan galeri sering disalahgunakan pinjol ilegal untuk menagih."
+    },
+    {
+      "id": "pinjol-kuis-q5",
+      "topicId": "pinjol",
+      "difficulty": 1,
+      "prompt": "Prinsip meminjam yang aman adalah…",
+      "options": [
+        "Pinjam sebanyak limit",
+        "Pinjam di aplikasi baru untuk bayar yang lama",
+        "Pinjam sesuai kebutuhan dan kemampuan membayar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gali lubang tutup lubang membuat utang terus membesar."
+    }
+  ]
+}

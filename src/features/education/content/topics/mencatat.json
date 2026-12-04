@@ -1,0 +1,214 @@
+{
+  "id": "mencatat",
+  "level": 3,
+  "tier": "free",
+  "title": "Catat itu penting",
+  "tagline": "Tanpa catatan kita cuma menebak. Dengan catatan, kamu tahu apa yang perlu diubah.",
+  "summary": [
+    "Catatan menunjukkan uangmu lari ke mana.",
+    "Catat langsung setelah bayar, pakai kategori, jangan lupa jajan tunai dan transfer kecil.",
+    "Baca catatan rutin: cari kategori terbesar, pilih satu hal untuk dikurangi sedikit."
+  ],
+  "sourceIds": [
+    "ojk-sikapiuangmu",
+    "ojk-agenda-keuangan"
+  ],
+  "lessons": [
+    {
+      "id": "mencatat-m1",
+      "order": 1,
+      "title": "Kenapa harus dicatat?",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Tanpa catatan, kita cuma bisa menebak, dan tebakan sering meleset. Catatan menunjukkan uangmu lari ke mana, jadi kamu tahu apa yang perlu diubah.",
+          "heading": "Berhenti menebak",
+          "image": {
+            "kind": "illustration",
+            "id": "buku-catatan",
+            "alt": "Buku catatan dengan daftar dan pensil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mencatat-m2",
+      "order": 2,
+      "title": "Cara mencatat yang gampang",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Catat langsung setelah bayar. Tulis nominal, tanggal, dan kategori. Jangan lupa jajan tunai dan transfer kecil ke teman, karena dua ini paling sering terlewat.",
+          "heading": "Biasakan langsung",
+          "image": {
+            "kind": "mascot",
+            "pose": "cek-hp"
+          }
+        },
+        {
+          "body": "Kategori membuatmu gampang melihat kelompok pengeluaran terbesar, misalnya Makan & jajan atau Belanja online."
+        }
+      ]
+    },
+    {
+      "id": "mencatat-m3",
+      "order": 3,
+      "title": "Baca catatanmu",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Tiap akhir minggu atau akhir bulan, lihat kategori terbesar dan bandingkan dengan bulan lalu.",
+          "heading": "Waktunya evaluasi",
+          "image": {
+            "kind": "illustration",
+            "id": "grafik-kategori",
+            "alt": "Diagram batang 3 kategori, satu batang paling tinggi"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Oktober: Rp1.200.000",
+              "November: Rp1.050.000",
+              "Turun Rp150.000"
+            ]
+          }
+        },
+        {
+          "body": "Pilih satu kategori untuk dikurangi sedikit. Perubahan kecil yang konsisten lebih kuat daripada perubahan drastis yang cuma bertahan seminggu.",
+          "image": {
+            "kind": "mascot",
+            "pose": "semangat"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "mencatat-m1-q1",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m1",
+      "difficulty": 1,
+      "prompt": "Apa manfaat utama mencatat pengeluaran?",
+      "options": [
+        "Tahu uangmu lari ke mana",
+        "Pemasukan otomatis naik",
+        "Supaya bisa pamer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Catatan memberi gambaran nyata soal kebiasaan belanjamu."
+    },
+    {
+      "id": "mencatat-m1-q2",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m1",
+      "difficulty": 1,
+      "prompt": "Tanpa catatan, kita biasanya…",
+      "options": [
+        "Selalu tahu persis",
+        "Pasti lebih hemat",
+        "Menebak-nebak dan sering meleset"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ingatan kita mudah lupa pengeluaran kecil."
+    },
+    {
+      "id": "mencatat-m1-q3",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m1",
+      "difficulty": 1,
+      "prompt": "Mencatat paling berguna kalau…",
+      "options": [
+        "Dilakukan sekali setahun",
+        "Hanya untuk belanja besar",
+        "Dilakukan rutin dan dibaca ulang"
+      ],
+      "correctIndex": 2,
+      "explanation": "Catatan yang rutin dan dibaca ulang membantu kamu melihat pola."
+    },
+    {
+      "id": "mencatat-m2-q1",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m2",
+      "difficulty": 1,
+      "prompt": "Kapan waktu terbaik untuk mencatat?",
+      "options": [
+        "Langsung setelah bayar",
+        "Akhir bulan dari ingatan",
+        "Kalau sempat saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mencatat langsung membuat catatanmu lengkap dan akurat."
+    },
+    {
+      "id": "mencatat-m2-q2",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m2",
+      "difficulty": 1,
+      "prompt": "Pengeluaran mana yang paling sering lupa dicatat?",
+      "options": [
+        "Jajan tunai kecil dan transfer ke teman",
+        "Bayar kos",
+        "Gaji"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nominal kecil dan tunai mudah terlupa, padahal bisa menumpuk."
+    },
+    {
+      "id": "mencatat-m2-q3",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m2",
+      "difficulty": 1,
+      "prompt": "Kenapa catatan perlu kategori?",
+      "options": [
+        "Supaya gampang melihat kelompok pengeluaran terbesar",
+        "Supaya kelihatan rapi saja",
+        "Supaya nominalnya berkurang"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dengan kategori, kamu langsung tahu bagian mana yang paling besar."
+    },
+    {
+      "id": "mencatat-m3-q1",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m3",
+      "difficulty": 2,
+      "prompt": "Catatanmu: Makan & jajan Rp900.000, Transportasi Rp300.000, Hiburan Rp200.000. Kategori mana yang paling berpengaruh kalau dikurangi?",
+      "options": [
+        "Hiburan",
+        "Makan & jajan",
+        "Transportasi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kategori terbesar memberi dampak paling besar kalau dikurangi sedikit saja."
+    },
+    {
+      "id": "mencatat-m3-q2",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m3",
+      "difficulty": 1,
+      "prompt": "Pengeluaran Oktober Rp1.200.000, November Rp1.050.000. Turun berapa?",
+      "options": [
+        "Rp250.000",
+        "Rp105.000",
+        "Rp150.000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rp1.200.000 dikurangi Rp1.050.000 = Rp150.000."
+    },
+    {
+      "id": "mencatat-m3-q3",
+      "topicId": "mencatat",
+      "lessonId": "mencatat-m3",
+      "difficulty": 1,
+      "prompt": "Setelah membaca catatan, langkah paling realistis adalah…",
+      "options": [
+        "Potong semua pengeluaran drastis besok",
+        "Berhenti mencatat karena kaget",
+        "Pilih satu kategori untuk dikurangi sedikit"
+      ],
+      "correctIndex": 2,
+      "explanation": "Satu perubahan kecil lebih mudah dijaga daripada banyak perubahan sekaligus."
+    }
+  ]
+}

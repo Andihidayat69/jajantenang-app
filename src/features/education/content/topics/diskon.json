@@ -1,0 +1,218 @@
+{
+  "id": "diskon",
+  "level": 6,
+  "tier": "free",
+  "title": "Jebakan diskon",
+  "tagline": "Diskon belum tentu hemat. Kenali triknya sebelum checkout.",
+  "summary": [
+    "Diskon hanya hemat kalau barangnya memang mau dibeli dan sudah dianggarkan.",
+    "Trik umum: harga coret, hitung mundur, stok 'tinggal sedikit', gratis ongkir dengan minimal belanja.",
+    "Sebelum checkout: bandingkan harga, hitung harga per satuan dan total biaya, cek kuota jajan."
+  ],
+  "sourceIds": [
+    "ojk-sikapiuangmu"
+  ],
+  "lessons": [
+    {
+      "id": "diskon-m1",
+      "order": 1,
+      "title": "Diskon belum tentu hemat",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Saat membeli barang diskon, uangmu tetap berkurang. Diskon baru disebut hemat kalau barangnya memang mau kamu beli dan sudah ada di anggaran.",
+          "heading": "Tetap keluar uang",
+          "image": {
+            "kind": "illustration",
+            "id": "label-diskon",
+            "alt": "Label harga coret dengan tulisan -30%"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Kaos Rp200.000 diskon 30%",
+              "Kamu bayar Rp140.000",
+              "Kalau tadinya nggak mau beli, uangmu berkurang Rp140.000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "diskon-m2",
+      "order": 2,
+      "title": "Trik yang sering dipakai",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Hati-hati dengan harga coret, hitung mundur 'promo berakhir 10 menit lagi', tulisan 'stok tinggal 2!', gratis ongkir dengan minimal belanja, dan 'beli 2 lebih murah'. Semua dibuat supaya kamu cepat memutuskan atau menambah belanja.",
+          "heading": "Kenali triknya",
+          "image": {
+            "kind": "mascot",
+            "pose": "kaget"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diskon-m3",
+      "order": 3,
+      "title": "Cek sebelum checkout",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Bandingkan harga di toko lain. Untuk barang isi ulang, hitung harga per satuan. Jumlahkan total bayar termasuk ongkir dan biaya layanan.",
+          "heading": "Hitung dulu",
+          "image": {
+            "kind": "illustration",
+            "id": "hitung-checkout",
+            "alt": "Struk belanja dengan baris ongkir dan biaya layanan"
+          },
+          "example": {
+            "label": "Harga per ml",
+            "lines": [
+              "Sabun A: Rp30.000 / 500 ml = Rp60 per ml",
+              "Sabun B: Rp20.000 / 250 ml = Rp80 per ml",
+              "Sabun A lebih murah per ml"
+            ]
+          }
+        },
+        {
+          "body": "Langkah terakhir: cek apakah total belanjanya masih masuk kuota jajanmu.",
+          "image": {
+            "kind": "mascot",
+            "pose": "jempol"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "diskon-m1-q1",
+      "topicId": "diskon",
+      "lessonId": "diskon-m1",
+      "difficulty": 1,
+      "prompt": "Kaos Rp200.000 diskon 30%. Berapa yang dibayar?",
+      "options": [
+        "Rp170.000",
+        "Rp60.000",
+        "Rp140.000"
+      ],
+      "correctIndex": 2,
+      "explanation": "30% × Rp200.000 = Rp60.000. Rp200.000 dikurangi Rp60.000 = Rp140.000."
+    },
+    {
+      "id": "diskon-m1-q2",
+      "topicId": "diskon",
+      "lessonId": "diskon-m1",
+      "difficulty": 1,
+      "prompt": "Kapan diskon benar-benar membuat hemat?",
+      "options": [
+        "Kalau temanmu juga beli",
+        "Kalau barangnya memang mau dibeli dan sudah dianggarkan",
+        "Kalau diskonnya di atas 50%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hemat diukur dari rencana belanjamu, bukan dari besar diskonnya."
+    },
+    {
+      "id": "diskon-m1-q3",
+      "topicId": "diskon",
+      "lessonId": "diskon-m1",
+      "difficulty": 2,
+      "prompt": "Kamu tidak berencana beli, lalu beli karena diskon 30%. Apa yang terjadi pada uangmu?",
+      "options": [
+        "Tetap berkurang sebesar harga yang dibayar",
+        "Bertambah 30%",
+        "Tidak berubah"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uang yang keluar tetap uang keluar, berapa pun diskonnya."
+    },
+    {
+      "id": "diskon-m2-q1",
+      "topicId": "diskon",
+      "lessonId": "diskon-m2",
+      "difficulty": 1,
+      "prompt": "Hitung mundur 'promo berakhir 10 menit lagi' bertujuan…",
+      "options": [
+        "Memberi garansi",
+        "Membuatmu buru-buru memutuskan",
+        "Membantumu membandingkan harga"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tekanan waktu membuat kita kurang sempat berpikir."
+    },
+    {
+      "id": "diskon-m2-q2",
+      "topicId": "diskon",
+      "lessonId": "diskon-m2",
+      "difficulty": 2,
+      "prompt": "Gratis ongkir dengan minimal belanja Rp100.000, padahal kamu cuma butuh barang Rp60.000. Apa jebakannya?",
+      "options": [
+        "Tidak ada jebakan",
+        "Kamu terdorong menambah belanja Rp40.000 yang tidak direncanakan",
+        "Ongkirnya jadi lebih mahal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalau ongkirnya lebih murah dari Rp40.000, membayar ongkir justru lebih hemat."
+    },
+    {
+      "id": "diskon-m2-q3",
+      "topicId": "diskon",
+      "lessonId": "diskon-m2",
+      "difficulty": 1,
+      "prompt": "Tulisan 'stok tinggal 2!' sebaiknya disikapi dengan…",
+      "options": [
+        "Tetap tenang dan cek apakah memang butuh",
+        "Langsung checkout",
+        "Beli dua sekaligus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kelangkaan bisa dibuat-buat untuk mendorongmu cepat membeli."
+    },
+    {
+      "id": "diskon-m3-q1",
+      "topicId": "diskon",
+      "lessonId": "diskon-m3",
+      "difficulty": 2,
+      "prompt": "Sabun A Rp30.000 isi 500 ml, sabun B Rp20.000 isi 250 ml. Mana yang lebih murah per ml?",
+      "options": [
+        "Sama saja",
+        "Sabun A",
+        "Sabun B"
+      ],
+      "correctIndex": 1,
+      "explanation": "A: Rp30.000 ÷ 500 = Rp60 per ml. B: Rp20.000 ÷ 250 = Rp80 per ml."
+    },
+    {
+      "id": "diskon-m3-q2",
+      "topicId": "diskon",
+      "lessonId": "diskon-m3",
+      "difficulty": 1,
+      "prompt": "Barang Rp95.000, ongkir Rp15.000, biaya layanan Rp2.000. Berapa totalnya?",
+      "options": [
+        "Rp110.000",
+        "Rp112.000",
+        "Rp95.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp95.000 + Rp15.000 + Rp2.000 = Rp112.000."
+    },
+    {
+      "id": "diskon-m3-q3",
+      "topicId": "diskon",
+      "lessonId": "diskon-m3",
+      "difficulty": 1,
+      "prompt": "Langkah terakhir sebelum checkout saat ada promo?",
+      "options": [
+        "Tambah barang supaya dapat voucher",
+        "Langsung bayar sebelum promo habis",
+        "Cek apakah masih masuk kuota jajan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Promo apa pun tetap harus muat di anggaranmu."
+    }
+  ]
+}

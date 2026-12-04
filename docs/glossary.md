@@ -20,11 +20,20 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | jajan moved to saving | Deposits made from Pause Before Buying ("Pindahkan ke tabungan"); they reduce jajan left in their month | `jajanMovedToSaving()` |
 | pause | One Pause Before Buying decision: item, price, jajan category, reflection question, decision (`wait` or `buy`). On screen: "Tahan dulu" | `Pause` |
 | money saved | The price of an item the user decided to wait on. On screen: "Uang yang terselamatkan" | `pause.price` where `decision = "wait"` |
-| mission | A short daily quiz task in Daily Habit Mission | — |
-| points | Reward earned by waiting in Pause Before Buying (10, at most 3 times a day) and later by missions and streaks; spent on mascot items (tier 3). On screen: "poin" | `points` (stored per pause; total = sum) |
+| mission | Today's Daily Habit Mission: one lesson then 3 questions, a level quiz, or a review. On screen: "Misi hari ini" | `mission_days` (planned) |
+| lesson | One short text-and-image lesson of 1–3 slides. On screen: "materi" | `Lesson` |
+| slide | One screen of a lesson: text, optional image and example card | `Slide` |
+| topic | A group of 3 lessons with their questions: a free level or a premium module | `Topic` |
+| level | A free topic in the daily-mission path, 1–8, unlocked in order by passing its level quiz. On screen: "Level" | `topic.level` |
+| level quiz | 5 random questions from a level; 4 correct to pass. On screen: "Kuis akhir level" | `level_quiz` |
+| question bank | All questions, each tied to a topic and (for levels) a lesson. On screen: "soal" | `Question` |
+| education library | The Belajar screen: free levels plus premium modules. On screen: "Belajar" | `premiumModules` |
+| premium module | A premium topic in the education library. On screen: "modul" | `tier: "premium"` |
+| review | Rereading finished levels and practicing without points. On screen: "Ulas level" | — |
+| points | Reward earned by waiting in Pause Before Buying (10, at most 3 times a day) and by missions (10 per correct answer); spent on mascot items (tier 3). On screen: "poin" | `points` (stored per pause and per mission day; total = sum) |
 | reflection question | The one question shown on step 3 of Pause Before Buying, picked at random | `question` (1–3), `reflectionQuestions` |
 | streak | Consecutive days the user kept their daily habits | — |
 | onboarding | Welcome, Financial Habit Check and jajan budget, shown until the jajan budget is saved | `onboarding`, `onboardingCompletedAt` |
 | payday | The day of the month the user gets paid; in a shorter month, its last day. On screen: "hari gajian" | `paydayIn()`, `latestPayday()` |
 | payday reminder | Notification at 09:00 on payday plus a Home pop-up (payday and the 3 days after) to set money aside first. On screen: "pengingat gajian" | `profile.payday` (`day`, `saveAmount`) |
-| premium | Paid features, shown locked to free users | — |
+| premium | Paid features, shown locked to free users. In Next: the education library's premium modules | `isPremium` (planned, `src/features/premium/`) |

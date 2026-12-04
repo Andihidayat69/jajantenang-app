@@ -1,6 +1,6 @@
 # Product Definition
 
-- Status: draft, revised 2026-11-05
+- Status: draft, revised 2026-12-04 (premium education library moved into Next, decision 0006)
 - Source of truth for what the product is and what each version includes. Change it in this repo, in the same change as any code that depends on it.
 
 ## Summary
@@ -23,8 +23,8 @@ Gen Z aged 18–29 with their own income, active e-wallet users who like snackin
 | Version | Focus | Where |
 |---|---|---|
 | v0.1 | Clickable UI prototype with dummy data, to validate the core flow and interest in premium | Built in Google Stitch, not in this repo |
-| Next | Working app with real data storage, tier 1 and tier 2 features | **This repo** |
-| Later | Premium features, scan bill, full character animation, measuring real habit change | — |
+| Next | Working app with real data storage, tier 1 and tier 2 features, including the premium education library | **This repo** |
+| Later | Other premium features, scan bill, full character animation, measuring real habit change | — |
 
 The order after v0.1 is a proposal and will be set from v0.1 test results.
 
@@ -40,7 +40,8 @@ Grouped by habit stage. Tier sets build order: 1 = must have, 2 = next, 3 = mini
 | Action | Smart Saving | Named goals ("Tiket konser", "Dana darurat") with a user-set target; record deposits; show progress | Suggested target amount | 1 |
 | Action | Pause Before Buying | **Signature flow.** Enter item and price, see the budget left if bought, answer a reflection question, decide to buy or wait. Waiting shows money saved, gives points, and offers moving it to savings. Every decision is logged. | Buy-or-wait advice | 1 |
 | Action | Saving Challenge | Daily saving challenge with user-chosen amount and duration | — | 3 |
-| Motivation | Daily Habit Mission | Short quiz-style missions that build money awareness, graded by user level | — | 2 |
+| Motivation | Daily Habit Mission | One short lesson, then three questions about it; 8 levels, a level quiz to move up, and review of finished levels (`docs/specs/daily-habit-mission.md`) | — | 2 |
+| Motivation | Education Library | Text-and-image modules beyond the daily basics (emergency fund, illegal lending, investment scams, inflation, deposit insurance), each with sources and a quiz (`docs/specs/education-library.md`) | Full modules (free: list and preview) | 2 |
 | Motivation | Reward & Achievement | Points for missions and streaks; points unlock mascot items | — | 3 (item shop) |
 | Monitoring | Habit Tracker | Daily checklist (save, record, mission) and a consistency calendar | — | 2 |
 | Monitoring | Progress Report | Total saved and how often purchases were delayed or cancelled | Spending trend charts | 2 |
@@ -57,7 +58,8 @@ Example: salary Rp3.000.000, goal Rp300.000 a month. Payday reminder → set asi
 
 - Never in the product: Saving Battle, leaderboards, saving challenges with friends.
 - Not planned: Split Bill (dropped on 2026-11-05).
-- Later version: premium features, real scan bill processing, full character animation.
+- Later version: premium features other than the education library, real scan bill processing, full character animation.
+- Not in this version: video lessons; downloading content from a server.
 - Not planned yet: connection to real bank accounts or e-wallets.
 
 ## Success Metrics
@@ -76,8 +78,8 @@ Items marked *proposed* are the working answer until confirmed.
 
 1. Saving Challenge: *proposed* as a mode inside Smart Saving, not a separate feature.
 2. ~~Expense categories~~ Decided 2026-11-12: Makan & jajan, Transportasi, Belanja online, Hiburan, Tagihan, Lainnya. Only Makan & jajan, Belanja online and Hiburan count against the jajan budget (`docs/specs/home.md`).
-3. Premium: subscription form, price, and the free vs premium line. Are premium locks and the offer screen part of the Next version?
-4. Mission content: source and number of questions (5 sample questions in v0.1).
+3. Premium: subscription form, price and trial. Decided 2026-12-04: the education library is the first premium feature in Next, with a local entitlement flag (decision 0006); the purchase flow is still open.
+4. ~~Mission content~~ Decided 2026-12-04: bundled bank of 13 topics (8 free levels, 5 premium modules), 39 lessons and 97 questions with sources (`docs/content/education-bank.md`).
 5. Mascot name. Look and expressions are set in `docs/design/design-system.md`.
 6. Distribution: Play Store and App Store, or test builds only (TestFlight, APK)?
 7. Success metrics: the Next version is local-first and sends no usage data (decision 0002). How are the metrics above measured (for example, interviews or self-report from test users)?

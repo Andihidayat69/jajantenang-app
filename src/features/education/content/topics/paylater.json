@@ -1,0 +1,223 @@
+{
+  "id": "paylater",
+  "level": 8,
+  "tier": "free",
+  "title": "Paylater dan cicilan",
+  "tagline": "Paylater itu utang. Pahami biayanya, riwayatnya, dan aturannya.",
+  "summary": [
+    "Paylater adalah utang: bisa ada bunga, biaya, dan denda, jadi total bayar bisa lebih mahal dari harga tunai.",
+    "Riwayat paylater tercatat di SLIK OJK; telat bayar bisa menyulitkan pengajuan kredit seperti KPR.",
+    "OJK: paylater perusahaan pembiayaan hanya untuk usia minimal 18 tahun atau sudah menikah, dengan penghasilan rata-rata minimal Rp3 juta per bulan.",
+    "Pakai untuk kebutuhan yang sudah dihitung, catat jatuh temponya, dan bayar tepat waktu."
+  ],
+  "sourceIds": [
+    "ojk-paylater-slik",
+    "ojk-bnpl-2026"
+  ],
+  "lessons": [
+    {
+      "id": "paylater-m1",
+      "order": 1,
+      "title": "Paylater itu utang",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Beli sekarang bayar nanti artinya kamu meminjam uang. Bisa ada bunga atau biaya layanan, dan denda kalau telat. Total yang kamu bayar bisa lebih besar dari harga barangnya.",
+          "heading": "Beli sekarang, bayar nanti",
+          "image": {
+            "kind": "illustration",
+            "id": "kalender-cicilan",
+            "alt": "Kalender dengan tanggal jatuh tempo dilingkari"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "HP Rp3.000.000 dicicil 6 × Rp550.000",
+              "Total bayar: Rp3.300.000",
+              "Lebih mahal Rp300.000 dari harga tunai"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "paylater-m2",
+      "order": 2,
+      "title": "Riwayat bayarmu dicatat",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Paylater tercatat di SLIK (Sistem Layanan Informasi Keuangan) OJK, yang dulu dikenal sebagai BI Checking. Tunggakan memengaruhi skor kreditmu.",
+          "heading": "Ada rapornya",
+          "image": {
+            "kind": "illustration",
+            "id": "rapor-kredit",
+            "alt": "Kartu rapor dengan centang hijau dan tanda seru"
+          }
+        },
+        {
+          "body": "OJK mencatat banyak anak muda kesulitan mengajukan KPR karena tunggakan paylater. Catat tanggal jatuh tempo dan bayar tepat waktu.",
+          "image": {
+            "kind": "mascot",
+            "pose": "cek-hp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paylater-m3",
+      "order": 3,
+      "title": "Aturan dan batas aman",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Menurut aturan OJK (PADK No. 2 Tahun 2026), paylater dari perusahaan pembiayaan hanya diberikan ke orang berusia minimal 18 tahun atau sudah menikah, dengan penghasilan rata-rata minimal Rp3 juta per bulan. Aturan ini berlaku paling lambat 1 Juli 2026.",
+          "heading": "Ada aturannya",
+          "image": {
+            "kind": "mascot",
+            "pose": "fokus"
+          }
+        },
+        {
+          "body": "OJK juga membatasi cicilan paylater perusahaan pembiayaan maksimal 40% dari penghasilan pada 2027–2028, lalu 30% mulai 2029. Untuk dirimu sendiri, makin kecil porsinya makin aman.",
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Penghasilan: Rp4.000.000",
+              "Cicilan paylater: Rp1.600.000",
+              "= 40% dari penghasilan"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "paylater-m1-q1",
+      "topicId": "paylater",
+      "lessonId": "paylater-m1",
+      "difficulty": 1,
+      "prompt": "Paylater pada dasarnya adalah…",
+      "options": [
+        "Diskon dari toko",
+        "Tabungan",
+        "Utang yang harus dibayar nanti"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kamu memakai uang pihak lain dan wajib mengembalikannya."
+    },
+    {
+      "id": "paylater-m1-q2",
+      "topicId": "paylater",
+      "lessonId": "paylater-m1",
+      "difficulty": 1,
+      "prompt": "HP Rp3.000.000 dicicil 6 kali Rp550.000. Berapa total yang dibayar?",
+      "options": [
+        "Rp3.000.000",
+        "Rp3.550.000",
+        "Rp3.300.000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rp550.000 × 6 = Rp3.300.000."
+    },
+    {
+      "id": "paylater-m1-q3",
+      "topicId": "paylater",
+      "lessonId": "paylater-m1",
+      "difficulty": 2,
+      "prompt": "Harga tunai HP Rp3.000.000. Kalau dicicil, total bayarnya Rp3.300.000. Berapa lebih mahalnya?",
+      "options": [
+        "Rp300.000",
+        "Rp550.000",
+        "Rp0"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rp3.300.000 dikurangi Rp3.000.000 = Rp300.000."
+    },
+    {
+      "id": "paylater-m2-q1",
+      "topicId": "paylater",
+      "lessonId": "paylater-m2",
+      "difficulty": 1,
+      "prompt": "Riwayat pembayaran paylater tercatat di…",
+      "options": [
+        "SLIK OJK",
+        "Media sosial",
+        "Tidak tercatat di mana pun"
+      ],
+      "correctIndex": 0,
+      "explanation": "SLIK OJK mencatat riwayat kredit, termasuk paylater."
+    },
+    {
+      "id": "paylater-m2-q2",
+      "topicId": "paylater",
+      "lessonId": "paylater-m2",
+      "difficulty": 1,
+      "prompt": "Apa akibat sering telat bayar paylater?",
+      "options": [
+        "Riwayat kredit buruk, bisa menyulitkan pengajuan kredit seperti KPR",
+        "Dapat poin bonus",
+        "Tidak ada akibat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tunggakan tercatat dan dilihat lembaga keuangan saat kamu mengajukan kredit."
+    },
+    {
+      "id": "paylater-m2-q3",
+      "topicId": "paylater",
+      "lessonId": "paylater-m2",
+      "difficulty": 1,
+      "prompt": "Cara menjaga riwayat kredit tetap baik?",
+      "options": [
+        "Buka paylater di banyak aplikasi",
+        "Tunda bayar sampai ditagih",
+        "Bayar tepat waktu dan catat tanggal jatuh tempo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pembayaran tepat waktu adalah kunci riwayat kredit yang baik."
+    },
+    {
+      "id": "paylater-m3-q1",
+      "topicId": "paylater",
+      "lessonId": "paylater-m3",
+      "difficulty": 2,
+      "prompt": "Menurut aturan OJK untuk paylater perusahaan pembiayaan, siapa yang boleh mengajukan?",
+      "options": [
+        "Siapa saja yang punya HP",
+        "Minimal 25 tahun tanpa syarat penghasilan",
+        "Usia minimal 18 tahun atau sudah menikah, penghasilan minimal Rp3 juta per bulan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aturan ini dibuat untuk mencegah jebakan utang, terutama bagi anak muda."
+    },
+    {
+      "id": "paylater-m3-q2",
+      "topicId": "paylater",
+      "lessonId": "paylater-m3",
+      "difficulty": 1,
+      "prompt": "Paylater paling masuk akal dipakai untuk…",
+      "options": [
+        "Belanja impulsif saat promo",
+        "Menutup cicilan paylater lain",
+        "Kebutuhan yang sudah dihitung dan mampu dicicil"
+      ],
+      "correctIndex": 2,
+      "explanation": "Menutup utang dengan utang baru membuat beban makin berat."
+    },
+    {
+      "id": "paylater-m3-q3",
+      "topicId": "paylater",
+      "lessonId": "paylater-m3",
+      "difficulty": 2,
+      "prompt": "Penghasilan Rp4.000.000. Cicilan paylater Rp1.600.000 per bulan berarti berapa persen dari penghasilan?",
+      "options": [
+        "16%",
+        "25%",
+        "40%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rp1.600.000 ÷ Rp4.000.000 = 0,4 = 40%."
+    }
+  ]
+}

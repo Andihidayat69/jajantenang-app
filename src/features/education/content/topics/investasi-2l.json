@@ -1,0 +1,140 @@
+{
+  "id": "investasi-2l",
+  "level": null,
+  "tier": "premium",
+  "title": "Investasi aman & waspada bodong",
+  "tagline": "Pahami prinsip Legal dan Logis sebelum menaruh uang.",
+  "summary": [
+    "Investasi selalu punya risiko; mulai setelah punya dana darurat.",
+    "Prinsip 2L dari OJK: Legal (berizin/terdaftar di OJK) dan Logis (imbal hasil masuk akal).",
+    "Waspadai janji untung tinggi, pasti, dan cepat.",
+    "Laporkan tawaran mencurigakan ke Kontak OJK 157 atau sipasti.ojk.go.id; korban penipuan ke iasc.ojk.go.id."
+  ],
+  "sourceIds": [
+    "ojk-satgas-pasti-2l"
+  ],
+  "lessons": [
+    {
+      "id": "investasi-2l-m1",
+      "order": 1,
+      "title": "Investasi itu apa?",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Investasi adalah menempatkan uang supaya berkembang dalam jangka panjang. Selalu ada risikonya: makin tinggi potensi untungnya, biasanya makin tinggi juga risikonya. Mulailah setelah punya dana darurat.",
+          "heading": "Uang yang bekerja",
+          "image": {
+            "kind": "mascot",
+            "pose": "fokus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "investasi-2l-m2",
+      "order": 2,
+      "title": "Prinsip 2L: Legal dan Logis",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Legal: pastikan pelaku usaha dan produknya berizin atau terdaftar di OJK. Logis: perhatikan apakah keuntungan yang ditawarkan masuk akal.",
+          "heading": "Dua pertanyaan wajib",
+          "image": {
+            "kind": "illustration",
+            "id": "timbangan-2l",
+            "alt": "Dua kartu berlabel Legal dan Logis"
+          }
+        },
+        {
+          "body": "OJK dan Satgas PASTI mengingatkan untuk waspada pada tawaran yang menjanjikan keuntungan tinggi, pasti, dan cepat."
+        }
+      ]
+    },
+    {
+      "id": "investasi-2l-m3",
+      "order": 3,
+      "title": "Modus yang sering muncul",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "Modus yang sering ditemukan: meniru nama, logo, atau akun media sosial lembaga resmi; promosi lewat influencer; dan ajakan merekrut anggota baru untuk dapat bonus.",
+          "heading": "Kenali modusnya",
+          "image": {
+            "kind": "mascot",
+            "pose": "kaget"
+          }
+        },
+        {
+          "body": "Laporkan tawaran yang mencurigakan ke Kontak OJK 157 atau sipasti.ojk.go.id. Kalau sudah jadi korban penipuan transaksi, laporkan ke iasc.ojk.go.id dengan bukti yang ada."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "investasi-2l-kuis-q1",
+      "topicId": "investasi-2l",
+      "difficulty": 1,
+      "prompt": "Prinsip 2L dari OJK adalah…",
+      "options": [
+        "Lama dan Lambat",
+        "Legal dan Logis",
+        "Laku dan Laris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Legal: berizin. Logis: keuntungannya masuk akal."
+    },
+    {
+      "id": "investasi-2l-kuis-q2",
+      "topicId": "investasi-2l",
+      "difficulty": 2,
+      "prompt": "Ada tawaran 'untung pasti 10% per minggu, tanpa risiko'. Menurut prinsip 2L, ini…",
+      "options": [
+        "Aman karena ada kata 'pasti'",
+        "Tidak logis dan patut dicurigai",
+        "Investasi terbaik"
+      ],
+      "correctIndex": 1,
+      "explanation": "Keuntungan tinggi, pasti, dan cepat adalah tanda bahaya."
+    },
+    {
+      "id": "investasi-2l-kuis-q3",
+      "topicId": "investasi-2l",
+      "difficulty": 1,
+      "prompt": "Bagaimana memastikan aspek Legal?",
+      "options": [
+        "Tanya teman yang sudah untung",
+        "Cek izin atau status terdaftar di OJK lewat Kontak 157",
+        "Lihat jumlah follower"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jumlah follower dan testimoni bukan bukti izin."
+    },
+    {
+      "id": "investasi-2l-kuis-q4",
+      "topicId": "investasi-2l",
+      "difficulty": 2,
+      "prompt": "Akun memakai logo lembaga resmi, tapi meminta transfer ke rekening pribadi. Modus ini disebut…",
+      "options": [
+        "Diversifikasi",
+        "Bunga majemuk",
+        "Peniruan nama lembaga resmi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pelaku meniru identitas lembaga berizin untuk meyakinkan korban."
+    },
+    {
+      "id": "investasi-2l-kuis-q5",
+      "topicId": "investasi-2l",
+      "difficulty": 1,
+      "prompt": "Sebelum mulai investasi, sebaiknya kamu…",
+      "options": [
+        "Punya dana darurat dan paham risikonya",
+        "Pinjam uang supaya modalnya besar",
+        "Ikut saran influencer saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Investasi dengan uang pinjaman atau tanpa dana darurat berisiko tinggi."
+    }
+  ]
+}

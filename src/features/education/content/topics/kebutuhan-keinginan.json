@@ -1,0 +1,207 @@
+{
+  "id": "kebutuhan-keinginan",
+  "level": 2,
+  "tier": "free",
+  "title": "Kebutuhan vs keinginan",
+  "tagline": "Biar tahu mana yang harus dibeli dan mana yang boleh ditunda.",
+  "summary": [
+    "Kebutuhan: kalau tidak dipenuhi, hidup atau kerjamu terganggu. Keinginan: bikin hidup lebih menyenangkan.",
+    "Satu barang bisa punya porsi kebutuhan dan porsi keinginan.",
+    "Tanyakan: apa yang terjadi kalau aku tidak membelinya?",
+    "Keinginan boleh dipenuhi selama sudah dianggarkan."
+  ],
+  "sourceIds": [
+    "ojk-sikapiuangmu",
+    "ojk-503020"
+  ],
+  "lessons": [
+    {
+      "id": "kebutuhan-keinginan-m1",
+      "order": 1,
+      "title": "Bedanya apa?",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Kebutuhan adalah hal yang kalau tidak dipenuhi, hidup atau kerjamu terganggu: makan, tempat tinggal, transportasi ke kantor. Keinginan bikin hidup lebih menyenangkan, tapi tanpa itu kamu tetap baik-baik saja.",
+          "heading": "Butuh atau ingin?",
+          "image": {
+            "kind": "illustration",
+            "id": "timbangan-butuh-ingin",
+            "alt": "Timbangan: kiri ikon rumah/makanan (butuh), kanan ikon tas/gim (ingin)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kebutuhan-keinginan-m2",
+      "order": 2,
+      "title": "Satu barang, dua sisi",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Makan itu kebutuhan. Tapi memilih kafe mahal padahal ada pilihan yang sama kenyangnya dengan harga lebih murah, selisihnya adalah keinginan.",
+          "heading": "Ada porsinya",
+          "image": {
+            "kind": "mascot",
+            "pose": "berpikir"
+          }
+        },
+        {
+          "body": "Sama dengan HP: kamu butuh HP untuk kerja atau kuliah. Tapi HP seri terbaru dengan fitur yang jarang dipakai sudah masuk porsi keinginan."
+        }
+      ]
+    },
+    {
+      "id": "kebutuhan-keinginan-m3",
+      "order": 3,
+      "title": "Pertanyaan saringan",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Sebelum membeli, tanyakan ke diri sendiri: Apakah aku butuh sekarang? Apa yang terjadi kalau aku tidak membelinya? Sudah punya yang mirip? Kalau ditunda seminggu, masih mau?",
+          "heading": "Saring dulu",
+          "image": {
+            "kind": "illustration",
+            "id": "saringan-pertanyaan",
+            "alt": "Corong saringan dengan tanda tanya di atasnya"
+          }
+        },
+        {
+          "body": "Keinginan bukan musuh. Keinginan boleh dipenuhi selama sudah ada di anggaranmu, misalnya dari kuota jajan.",
+          "image": {
+            "kind": "mascot",
+            "pose": "jempol"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "kebutuhan-keinginan-m1-q1",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m1",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk kebutuhan?",
+      "options": [
+        "Sepatu edisi terbatas",
+        "Ongkos transportasi ke kantor",
+        "Langganan streaming kedua"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tanpa ongkos ke kantor, kerjamu terganggu. Dua lainnya menyenangkan tapi bisa ditunda."
+    },
+    {
+      "id": "kebutuhan-keinginan-m1-q2",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m1",
+      "difficulty": 1,
+      "prompt": "Mana yang termasuk keinginan?",
+      "options": [
+        "Bayar listrik kos",
+        "Ganti HP padahal HP lama masih lancar",
+        "Makan siang"
+      ],
+      "correctIndex": 1,
+      "explanation": "HP lama masih berfungsi, jadi HP baru lebih ke keinginan."
+    },
+    {
+      "id": "kebutuhan-keinginan-m1-q3",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m1",
+      "difficulty": 1,
+      "prompt": "Kebutuhan adalah sesuatu yang…",
+      "options": [
+        "Sedang tren",
+        "Bikin senang",
+        "Kalau tidak dipenuhi, hidup atau kerjamu terganggu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ukurannya dampak kalau tidak dipenuhi, bukan tren atau rasa senang."
+    },
+    {
+      "id": "kebutuhan-keinginan-m2-q1",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m2",
+      "difficulty": 2,
+      "prompt": "Makan itu kebutuhan. Bagian mana yang termasuk keinginan?",
+      "options": [
+        "Makan tiga kali sehari",
+        "Minum air putih",
+        "Memilih kafe mahal padahal ada pilihan lebih murah yang sama kenyangnya"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kebutuhannya kenyang dan sehat. Selisih harga untuk suasana atau gengsi adalah keinginan."
+    },
+    {
+      "id": "kebutuhan-keinginan-m2-q2",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m2",
+      "difficulty": 1,
+      "prompt": "Laptop untuk kerja rusak total. Membeli laptop pengganti yang cukup untuk kerja termasuk…",
+      "options": [
+        "Keinginan",
+        "Investasi bodong",
+        "Kebutuhan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tanpa laptop, kerjamu terganggu. Laptop yang cukup untuk kerja adalah kebutuhan."
+    },
+    {
+      "id": "kebutuhan-keinginan-m2-q3",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m2",
+      "difficulty": 2,
+      "prompt": "Sepatu kerjamu jebol. Pilihan paling bijak?",
+      "options": [
+        "Sepatu termahal biar keren",
+        "Tunda terus sampai makin parah",
+        "Sepatu yang awet dan sesuai anggaran"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kebutuhannya sepatu kerja yang layak. Merek termahal adalah porsi keinginan."
+    },
+    {
+      "id": "kebutuhan-keinginan-m3-q1",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m3",
+      "difficulty": 1,
+      "prompt": "Pertanyaan mana yang paling membantu membedakan kebutuhan dan keinginan?",
+      "options": [
+        "Apa yang terjadi kalau aku tidak membelinya?",
+        "Teman-temanku sudah punya belum?",
+        "Diskonnya berapa persen?"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pertanyaan ini mengukur dampak, bukan tekanan sosial atau promo."
+    },
+    {
+      "id": "kebutuhan-keinginan-m3-q2",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m3",
+      "difficulty": 1,
+      "prompt": "Kamu sudah punya 3 tas yang masih bagus, lalu lihat tas baru yang lucu. Ini lebih ke…",
+      "options": [
+        "Dana darurat",
+        "Keinginan",
+        "Kebutuhan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kebutuhan akan tas sudah terpenuhi, jadi tas baru adalah keinginan."
+    },
+    {
+      "id": "kebutuhan-keinginan-m3-q3",
+      "topicId": "kebutuhan-keinginan",
+      "lessonId": "kebutuhan-keinginan-m3",
+      "difficulty": 1,
+      "prompt": "Bagaimana sebaiknya menyikapi keinginan?",
+      "options": [
+        "Harus didahulukan sebelum kebutuhan",
+        "Boleh dipenuhi selama sudah dianggarkan",
+        "Selalu salah dan harus dihindari"
+      ],
+      "correctIndex": 1,
+      "explanation": "Keinginan wajar. Kuncinya: kebutuhan dulu, keinginan sesuai anggaran."
+    }
+  ]
+}

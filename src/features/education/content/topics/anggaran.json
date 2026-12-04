@@ -1,0 +1,223 @@
+{
+  "id": "anggaran",
+  "level": 4,
+  "tier": "free",
+  "title": "Bikin kuota jajan",
+  "tagline": "Rencanakan uangmu sebelum dipakai, supaya jajan tetap tenang.",
+  "summary": [
+    "Anggaran adalah rencana penggunaan uang sebelum uangnya dipakai.",
+    "OJK mendorong anak muda memakai pola 50:30:20: 50% kebutuhan, 30% tabungan dan investasi, 20% keinginan.",
+    "Pola ini panduan, boleh disesuaikan dengan kondisimu.",
+    "Bagi kuota jajan per minggu; kalau ada sisa, pindahkan ke tabungan."
+  ],
+  "sourceIds": [
+    "ojk-503020",
+    "ojk-sikapiuangmu"
+  ],
+  "lessons": [
+    {
+      "id": "anggaran-m1",
+      "order": 1,
+      "title": "Apa itu anggaran?",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Anggaran adalah rencana mau dipakai untuk apa uangmu, dibuat sebelum uangnya dipakai, idealnya begitu uang baru masuk. Kuota jajan adalah batas uang untuk keinginan dalam sebulan.",
+          "heading": "Rencana dulu, belanja kemudian",
+          "image": {
+            "kind": "mascot",
+            "pose": "fokus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anggaran-m2",
+      "order": 2,
+      "title": "Pola 50:30:20",
+      "readMinutes": 3,
+      "slides": [
+        {
+          "body": "OJK mendorong anak muda membagi penghasilan dengan pola 50:30:20: 50% untuk kebutuhan, 30% untuk masa depan lewat tabungan dan investasi, dan 20% untuk keinginan, termasuk jajan dan belanja online.",
+          "heading": "Bagi jadi tiga",
+          "image": {
+            "kind": "illustration",
+            "id": "pie-503020",
+            "alt": "Diagram lingkaran 3 bagian berlabel 50, 30, 20"
+          },
+          "example": {
+            "label": "Penghasilan Rp4.000.000",
+            "lines": [
+              "Kebutuhan 50%: Rp2.000.000",
+              "Tabungan dan investasi 30%: Rp1.200.000",
+              "Keinginan 20%: Rp800.000"
+            ]
+          }
+        },
+        {
+          "body": "Angka ini panduan, bukan aturan mati. Kalau kebutuhanmu lebih besar, sesuaikan, asal tetap ada porsi untuk menabung."
+        }
+      ]
+    },
+    {
+      "id": "anggaran-m3",
+      "order": 3,
+      "title": "Biar kuota nggak jebol",
+      "readMinutes": 2,
+      "slides": [
+        {
+          "body": "Bagi kuota jajan per minggu supaya nggak habis di awal bulan. Cek sisa kuota sebelum jajan.",
+          "heading": "Pecah jadi mingguan",
+          "image": {
+            "kind": "illustration",
+            "id": "amplop-mingguan",
+            "alt": "Empat amplop berlabel Minggu 1 sampai Minggu 4"
+          },
+          "example": {
+            "label": "Contoh",
+            "lines": [
+              "Kuota jajan: Rp800.000 sebulan",
+              "Dibagi 4 minggu",
+              "Rp200.000 per minggu"
+            ]
+          }
+        },
+        {
+          "body": "Kalau di akhir bulan ada sisa, pindahkan ke tabungan. Kalau kuota minggu ini habis lebih cepat, tahan dulu sampai minggu depan, jangan ambil dari dana darurat atau paylater.",
+          "image": {
+            "kind": "mascot",
+            "pose": "tabungan-aman"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "anggaran-m1-q1",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m1",
+      "difficulty": 1,
+      "prompt": "Anggaran adalah…",
+      "options": [
+        "Catatan setelah uang habis",
+        "Pinjaman dari bank",
+        "Rencana penggunaan uang sebelum uangnya dipakai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anggaran dibuat di depan, catatan dibuat sesudah."
+    },
+    {
+      "id": "anggaran-m1-q2",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m1",
+      "difficulty": 1,
+      "prompt": "Kuota jajan dipakai untuk…",
+      "options": [
+        "Mengganti dana darurat",
+        "Membatasi pengeluaran keinginan dalam sebulan",
+        "Membayar kos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kuota jajan adalah batas untuk jajan dan keinginan lain."
+    },
+    {
+      "id": "anggaran-m1-q3",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m1",
+      "difficulty": 1,
+      "prompt": "Kapan anggaran sebaiknya dibuat?",
+      "options": [
+        "Setelah bulan berakhir",
+        "Di awal, saat uang baru masuk",
+        "Saat uang tinggal sedikit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalau dibuat di awal, uangmu sudah punya tugas sebelum sempat terpakai."
+    },
+    {
+      "id": "anggaran-m2-q1",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m2",
+      "difficulty": 1,
+      "prompt": "Dengan pola 50:30:20 yang didorong OJK, penghasilan Rp4.000.000. Berapa porsi keinginan (20%)?",
+      "options": [
+        "Rp2.000.000",
+        "Rp800.000",
+        "Rp1.200.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "20% × Rp4.000.000 = Rp800.000."
+    },
+    {
+      "id": "anggaran-m2-q2",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m2",
+      "difficulty": 1,
+      "prompt": "Pada pola 50:30:20 yang didorong OJK, porsi 30% dialokasikan untuk…",
+      "options": [
+        "Cicilan paylater",
+        "Tabungan dan investasi",
+        "Jajan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Versi OJK: 50% kebutuhan, 30% tabungan dan investasi, 20% keinginan."
+    },
+    {
+      "id": "anggaran-m2-q3",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m2",
+      "difficulty": 1,
+      "prompt": "Pola 50:30:20 sebaiknya dianggap sebagai…",
+      "options": [
+        "Aturan wajib yang tidak boleh diubah",
+        "Cara cepat kaya",
+        "Panduan yang bisa disesuaikan dengan kondisimu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Setiap orang kondisinya berbeda. Yang penting tetap ada porsi untuk menabung."
+    },
+    {
+      "id": "anggaran-m3-q1",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m3",
+      "difficulty": 1,
+      "prompt": "Kuota jajan Rp800.000 sebulan dibagi 4 minggu. Berapa per minggu?",
+      "options": [
+        "Rp80.000",
+        "Rp200.000",
+        "Rp400.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rp800.000 ÷ 4 = Rp200.000."
+    },
+    {
+      "id": "anggaran-m3-q2",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m3",
+      "difficulty": 1,
+      "prompt": "Akhir bulan, kuota jajanmu masih sisa Rp150.000. Pilihan paling bijak?",
+      "options": [
+        "Habiskan di hari terakhir biar nggak sayang",
+        "Pakai untuk bayar paylater teman",
+        "Pindahkan ke tabungan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sisa kuota adalah tabungan tambahan yang gampang didapat."
+    },
+    {
+      "id": "anggaran-m3-q3",
+      "topicId": "anggaran",
+      "lessonId": "anggaran-m3",
+      "difficulty": 2,
+      "prompt": "Kuota jajan minggu ini sudah habis hari Kamis. Sebaiknya?",
+      "options": [
+        "Tahan jajan sampai minggu depan, lalu evaluasi",
+        "Ambil dari dana darurat",
+        "Pakai paylater dulu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dana darurat untuk kejadian tak terduga, dan paylater menambah utang. Evaluasi apa yang bikin cepat habis."
+    }
+  ]
+}
