@@ -3,8 +3,10 @@ import { useState } from "react";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { AppText, Button, MoneyInput, Pad, Screen, StepHeader } from "@/components";
+import { parseRupiahInput } from "@/lib/money";
 import { colors, fontFamily, layout, maxFontSizeMultiplier } from "@/theme";
 
+import { GoalHeroCard } from "./GoalHeroCard";
 import {
   DEFAULT_GOAL_ICON,
   GOAL_NAME_MAX_LENGTH,
@@ -22,12 +24,14 @@ type Props = {
   submitLabel: string;
   initial?: SavingGoal;
   intro?: string;
+  /** Saved so far, for the preview card when editing. */
+  saved?: number;
   onBack: () => void;
   onSave: (input: GoalInput) => Promise<void>;
 };
 
 /** Create or edit a saving goal (docs/specs/smart-saving.md). */
-export function GoalForm({ title, submitLabel, initial, intro, onBack, onSave }: Props) {
+export function GoalForm({ title, submitLabel, initial, intro, saved = 0, onBack, onSave }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [digits, setDigits] = useState(initial ? String(initial.target) : "");
   const [icon, setIcon] = useState<GoalIcon>(initial?.icon ?? DEFAULT_GOAL_ICON);
@@ -63,7 +67,18 @@ export function GoalForm({ title, submitLabel, initial, intro, onBack, onSave }:
             {intro}
           </AppText>
         ) : null}
-        <View style={[styles.field, !intro && { marginTop: 12 }]}>
+        <View style={!intro && { marginTop: 12 }}>
+          <GoalHeroCard
+            testID="goal-preview"
+            badge="Pratinjau"
+            name={name.trim() || "Nama tujuanmu"}
+            icon={icon}
+            saved={saved}
+            target={parseRupiahInput(digits) ?? 0}
+          />
+        </View>
+
+        <View style={styles.field}>
           <AppText variant="label">Nama tujuan</AppText>
           <TextInput
             testID="goal-name-input"
@@ -101,7 +116,8 @@ export function GoalForm({ title, submitLabel, initial, intro, onBack, onSave }:
 
         <View style={styles.field}>
           <AppText variant="label">Ikon</AppText>
-          <View style={styles.icons}>
+          <AppText variant="caption">Gambar kartunya ikut ikon yang kamu pilih.</AppText>
+          <View style={styles.icons} accessibilityRole="radiogroup">
             {goalIconCodes.map((code) => {
               const selected = icon === code;
               return (
@@ -111,9 +127,19 @@ export function GoalForm({ title, submitLabel, initial, intro, onBack, onSave }:
                   accessibilityLabel={goalIconLabels[code]}
                   accessibilityState={{ selected, checked: selected }}
                   onPress={() => setIcon(code)}
-                  style={[styles.iconChip, selected && styles.iconChipOn]}
+                  style={styles.iconCell}
                 >
-                  <Feather name={code} size={22} color={selected ? colors.primary : colors.text} />
+                  <View style={[styles.iconTile, selected && styles.iconTileOn]}>
+                    <Feather name={code} size={24} color={selected ? colors.primary : colors.text} />
+                  </View>
+                  <AppText
+                    variant={selected ? "label" : "caption"}
+                    color={colors.text}
+                    align="center"
+                    numberOfLines={2}
+                  >
+                    {goalIconLabels[code]}
+                  </AppText>
                 </Pressable>
               );
             })}
@@ -132,18 +158,20 @@ export function GoalForm({ title, submitLabel, initial, intro, onBack, onSave }:
 
 const styles = StyleSheet.create({
   field: { gap: 8 },
-  icons: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  iconChip: {
+  // Four per row on every phone width: each cell takes a quarter, the tile stays 52 px.
+  icons: { flexDirection: "row", flexWrap: "wrap", rowGap: 12 },
+  iconCell: { width: "25%", alignItems: "center", gap: 6, paddingHorizontal: 2, minHeight: layout.touchTarget },
+  iconTile: {
     width: 52,
     height: 52,
-    borderRadius: 26,
-    borderWidth: 1.5,
-    borderColor: colors.accent,
-    backgroundColor: colors.white,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: "transparent",
+    backgroundColor: colors.bg1,
     alignItems: "center",
     justifyContent: "center",
   },
-  iconChipOn: { backgroundColor: colors.accent, borderColor: colors.primary },
+  iconTileOn: { backgroundColor: colors.accent, borderColor: colors.primary },
   textInput: {
     height: layout.controlHeight,
     borderWidth: 1.5,

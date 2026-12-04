@@ -17,6 +17,7 @@ import type { Pause } from "@/features/pause/pause";
 import type { Deposit, SavingGoal } from "@/features/saving/goals";
 import { EntriesProvider } from "@/state/entries-context";
 import { PausesProvider } from "@/state/pauses-context";
+import { PremiumProvider } from "@/state/premium-context";
 import { SavingsProvider } from "@/state/savings-context";
 import { ProfileProvider, useProfile } from "@/state/profile-context";
 import { colors, layout } from "@/theme";
@@ -93,10 +94,12 @@ export default function RootLayout() {
       <EntriesProvider store={ready.entryStore} initialEntries={ready.entries}>
         <SavingsProvider store={ready.savingStore} initialGoals={ready.goals} initialDeposits={ready.deposits}>
           <PausesProvider store={ready.pauseStore} initialPauses={ready.pauses}>
-            <ToastProvider>
-              <StatusBar style="dark" />
-              <RootStack />
-            </ToastProvider>
+            <PremiumProvider>
+              <ToastProvider>
+                <StatusBar style="dark" />
+                <RootStack />
+              </ToastProvider>
+            </PremiumProvider>
           </PausesProvider>
         </SavingsProvider>
       </EntriesProvider>
@@ -133,6 +136,7 @@ function RootStack() {
         <Stack.Screen name="setoran/[id]" />
         <Stack.Screen name="setoran/tercapai" />
         <Stack.Screen name="gajian" />
+        <Stack.Screen name="premium" />
       </Stack.Protected>
     </Stack>
   );

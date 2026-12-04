@@ -1,6 +1,6 @@
 # Smart Saving
 
-- Status: implemented (2026-11-13)
+- Status: implemented (2026-11-13), revised 2026-12-05 (goal pictures, free limit of three active goals: decision 0007)
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: Smart Saving)
 - Depends on: `docs/specs/ui-foundation.md`
@@ -25,26 +25,43 @@ The app records what the user says they set aside; it does not move real money (
 
 ### Tabung Tab
 
-Top to bottom, at most three blocks below the hero:
+Top to bottom:
 
 1. **Hero** (Ice Blue): label "Total tabunganmu", the big number (sum of all deposits in all goals), caption "di N tujuan", mascot `menabung` (104 px).
 2. **Primary button** "Catat setoran" → Add Deposit.
-3. **Tujuanmu** card: each goal with its icon, name, percentage, "RpX dari RpY" and a progress bar; reached goals show a "Tercapai" badge (Butter Yellow) and sort after unfinished ones. Tapping a goal opens Goal Detail. At the bottom, a secondary button "Buat tujuan baru".
+3. **Main goal picture card** (when there is an unfinished goal): the main goal in a large Electric Blue card with its goal picture on the right, a small pill "Sedang jalan", the name, "RpX / RpY", a white progress bar and the percentage. Tapping it opens Goal Detail.
+4. **Quota row** (free users with at least one goal): "Tujuan aktif N dari 3", "Sisa M slot gratis" or "Slot gratis penuh", and one small bar per free slot.
+5. **Tujuan lain** card (or **Tujuanmu** when every goal is reached): the other goals, each with its goal picture as a thumbnail, name, percentage, "RpX dari RpY" and a progress bar; reached goals show a "Tercapai" badge (Butter Yellow) and sort after unfinished ones. Tapping a goal opens Goal Detail. When a free user is at the limit, a locked row "Tujuan ke-4 dan seterusnya" with a crown and a "Premium" badge follows the list. At the bottom, a secondary button "Buat tujuan baru".
 
 Empty state (no goals): the `menabung` mascot, "Belum ada tujuan tabungan. Buat yang pertama, yuk." and the primary button becomes "Buat tujuan baru".
+
+### Goal Pictures
+
+- Each of the eight goal icons has one bundled picture in `assets/goals/<icon>.webp` (1440×800, 9:5), built by `tools/build_goal_images.py`: smartphone (desk with laptop and phone), music (concert stage), map (beach), gift (gift boxes), book (graduation cap on books), shield (umbrella over coins in the rain), home (modern house at dusk), star (mountains under stars).
+- The picture follows the icon: it is not stored separately, so changing the icon changes the picture. Unknown codes cannot happen (icons are a fixed list).
+- Pictures are bundled with the app; nothing is downloaded (decision 0002).
+- The big card puts the picture on the right 64% and fades its left edge into Electric Blue, so text always sits on solid blue. Thumbnails are 52 px rounded squares; Goal Detail shows a 72 px one.
+- Users cannot upload their own picture in this version.
+
+### Free Limit (decision 0007)
+
+- Free users can have **3 active goals** (not yet reached) at the same time. Reached goals do not count. Premium users have no limit.
+- At the limit, "Buat tujuan baru" (and any other way into Create Goal) opens a bottom sheet instead of the form: the `juara` mascot, "Impianmu lebih dari 3? Keren!", "Versi gratis bisa 3 tujuan aktif. Dengan Premium, semua impianmu bisa jalan bareng.", the premium perks, the tip "Tujuan yang sudah tercapai tidak dihitung, jadi slot gratismu bisa kosong lagi.", a primary button "Lihat Premium" (premium offer screen) and "Nanti dulu" (closes).
+- Nothing existing is locked. A user who loses premium with more than three active goals keeps them all and can still deposit; only creating a new goal waits until fewer than three are active.
 
 ### Create or Edit Goal
 
 - **Nama tujuan**: required, up to 30 characters, placeholder "HP baru".
 - **Target**: `MoneyInput`, required, Rp1.000 to Rp100.000.000, placeholder `4.000.000`.
-- **Ikon**: one of eight line icons as chips (with accessible names): smartphone (Gadget), music (Konser), map (Liburan), gift (Hadiah), book (Belajar), shield (Dana darurat), home (Rumah), star (Lainnya). Default star.
+- **Preview** (top of the form): the goal picture card with the pill "Pratinjau", the typed name (or "Nama tujuanmu"), saved so far (0 when creating) and the typed target. It updates as the user types and picks an icon.
+- **Ikon**: one of eight line icons in a grid of four per row, each a 52 px tile with its name below (accessible names): smartphone (Gadget), music (Konser), map (Liburan), gift (Hadiah), book (Belajar), shield (Dana darurat), home (Rumah), star (Lainnya). Default star. Caption: "Gambar kartunya ikut ikon yang kamu pilih."
 - Button "Buat tujuan" (create) or "Simpan" (edit).
 - Validation: "Isi nama tujuannya dulu, ya.", "Isi targetnya dulu, ya.", "Minimal Rp1.000, ya.", "Maksimal Rp100.000.000, ya."
 - After creating: toast `Tujuan "<name>" dibuat.` and open Goal Detail.
 
 ### Goal Detail
 
-- Hero: goal icon, name, big number = saved so far, caption "dari target RpY", progress bar, and a line: "Kurang RpZ lagi." or, when reached, "Tercapai! Keren banget." with the `tabungan-aman` mascot.
+- Hero: goal picture (72 px), name, big number = saved so far, caption "dari target RpY", progress bar, and a line: "Kurang RpZ lagi." or, when reached, "Tercapai! Keren banget." with the `tabungan-aman` mascot.
 - Primary button "Catat setoran" (goal pre-selected).
 - **Riwayat setoran**: deposits newest first (amount, day label). Tapping one opens Edit Deposit.
 - Header actions: "Ubah" (Edit Goal) and "Hapus tujuan" (confirmation pop-up: "Hapus tujuan ini? Setorannya juga ikut terhapus." with "Hapus" / "Batal"). Deleting is allowed even with deposits; deposits from Pause that are deleted with the goal give their money back to jajan left.
@@ -117,3 +134,5 @@ Saved per goal = sum of its deposits. Deposits are not expenses: they never appe
 - [x] Schema, migration and `docs/architecture/data-model.md` updated
 - [x] User-facing text is in Indonesian
 - [x] Glossary updated (saving goal, deposit, main goal code name, reached)
+- [ ] Goal pictures: every icon has a picture (unit test); preview follows name, target and icon (app test)
+- [ ] Free limit: active count, reached goals free a slot, premium unlimited (unit tests); sheet instead of form, locked row, offer screen, development premium toggle (app tests)

@@ -96,6 +96,18 @@ export function nextReachedAt(
   return { reachedAt: null, justReached: false };
 }
 
+// --- Free plan limit ---
+
+/** Goals that have not reached their target. Reached goals never count toward the free limit. */
+export function activeGoalCount(goals: SavingGoal[], saved: Map<string, number>): number {
+  return goals.filter((g) => (saved.get(g.id) ?? 0) < g.target).length;
+}
+
+/** Whether the user may create another goal (docs/decisions/0007-free-goal-limit.md). */
+export function canCreateGoal(goals: SavingGoal[], saved: Map<string, number>, isPremium: boolean, limit: number): boolean {
+  return isPremium || activeGoalCount(goals, saved) < limit;
+}
+
 // --- Jajan moved to saving ---
 
 /** Deposits from Pause Before Buying in a month: they reduce jajan left (docs/specs/smart-saving.md). */

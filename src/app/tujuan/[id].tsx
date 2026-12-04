@@ -17,7 +17,7 @@ import {
   TextAction,
   useToast,
 } from "@/components";
-import { GoalIconCircle } from "@/features/saving/GoalRow";
+import { GoalThumb } from "@/features/saving/GoalRow";
 import { goalProgress } from "@/features/saving/goals";
 import { dayLabel } from "@/lib/dates";
 import { formatRupiah } from "@/lib/money";
@@ -62,7 +62,7 @@ export default function GoalDetail() {
       }
     >
       <Hero tone="soft">
-        {p.reached ? <Mascot pose="tabungan-aman" height={120} /> : <GoalIconCircle icon={goal.icon} size={56} />}
+        {p.reached ? <Mascot pose="tabungan-aman" height={120} /> : <GoalThumb icon={goal.icon} size={72} />}
         <AppText variant="title" align="center" numberOfLines={2}>
           {goal.name}
         </AppText>

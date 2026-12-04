@@ -1,19 +1,24 @@
-import { Feather } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText, ProgressBar } from "@/components";
 import { formatRupiah } from "@/lib/money";
 import { colors, layout } from "@/theme";
 
+import { goalImages } from "./goal-images";
 import { goalProgress, type SavingGoal } from "./goals";
 
 type Props = { goal: SavingGoal; saved: number; onPress: () => void };
 
-export function GoalIconCircle({ icon, size = 40 }: { icon: SavingGoal["icon"]; size?: number }) {
+/** The goal's picture as a rounded square (docs/specs/smart-saving.md, "Goal Pictures"). */
+export function GoalThumb({ icon, size = 52 }: { icon: SavingGoal["icon"]; size?: number }) {
   return (
-    <View style={[styles.icon, { width: size, height: size, borderRadius: size / 2 }]}>
-      <Feather name={icon} size={size / 2} color={colors.primary} />
-    </View>
+    <Image
+      source={goalImages[icon]}
+      contentFit="cover"
+      accessible={false}
+      style={[styles.thumb, { width: size, height: size, borderRadius: Math.round(size * 0.27) }]}
+    />
   );
 }
 
@@ -34,7 +39,7 @@ export function GoalRow({ goal, saved, onPress }: Props) {
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
     >
-      <GoalIconCircle icon={goal.icon} />
+      <GoalThumb icon={goal.icon} />
       <View style={styles.grow}>
         <View style={styles.titleRow}>
           <AppText numberOfLines={1} style={[styles.grow, styles.name]}>
@@ -60,8 +65,8 @@ export function GoalRow({ goal, saved, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 12, paddingVertical: 8, minHeight: layout.touchTarget },
-  icon: { backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, minHeight: layout.touchTarget },
+  thumb: { backgroundColor: colors.accent },
   grow: { flex: 1 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   name: { fontFamily: "PlusJakartaSans_600SemiBold" },
