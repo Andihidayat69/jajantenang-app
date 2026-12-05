@@ -36,10 +36,12 @@ Grouped by habit stage. Tier sets build order: 1 = must have, 2 = next, 3 = mini
 |---|---|---|---|---|
 | Awareness | Financial Habit Check | Onboarding quiz that identifies the user's money habit type (impulsive, hard to save, not tracking), then sets the monthly jajan budget | — | 1 |
 | Awareness | Expense Tracker | Record income and spending by category; monthly summary and largest category | Scan bill, spending evaluation | 1 |
+| Action | Money Pockets | Income is split into recurring needs, saving first, jajan allowance and main money; jajan past the allowance asks first; recurring needs (rent, bills, food, yearly costs) are set aside and reminded. Approved by the product owner 2026-12-05 (decision 0008) | — | 1 |
 | Action | Payday Reminder | User sets payday and an amount or percentage to save; a notification on payday prompts setting money aside first | — | 1 |
 | Action | Smart Saving | Named goals ("Tiket konser", "Dana darurat") with a user-set target; record deposits; show progress | Suggested target amount | 1 |
 | Action | Pause Before Buying | **Signature flow.** Enter item and price, see the budget left if bought, answer a reflection question, decide to buy or wait. Waiting shows money saved, gives points, and offers moving it to savings. Every decision is logged. | Buy-or-wait advice | 1 |
 | Action | Saving Challenge | Daily saving challenge with user-chosen amount and duration | — | 3 |
+| Motivation | Smart Notifications | Daily reminders at times the user ticks, with a useful message chosen from the user's day; local only. Approved 2026-12-05 | — | 2 |
 | Motivation | Daily Habit Mission | Short quiz-style missions that build money awareness, graded by user level | — | 2 |
 | Motivation | Reward & Achievement | Points for missions and streaks; points unlock mascot items | — | 3 (item shop) |
 | Monitoring | Habit Tracker | Daily checklist (save, record, mission) and a consistency calendar | — | 2 |

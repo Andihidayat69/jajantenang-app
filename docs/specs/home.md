@@ -1,6 +1,6 @@
 # Home
 
-- Status: implemented (2026-11-13)
+- Status: implemented (2026-11-13); revision drafted 2026-12-05 (money pockets, see "Revision: Money Pockets")
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: "Tier 1 also includes … the Home screen")
 - Depends on: `docs/specs/ui-foundation.md`, `docs/specs/financial-habit-check.md` (jajan budget)
@@ -74,6 +74,20 @@ Home's blocks depend on features that are not built yet. Each block ships with t
 | Pause card | Pause Before Buying |
 | Main saving goal card | Smart Saving |
 | Payday pop-up | Payday Reminder |
+
+## Revision: Money Pockets (draft, 2026-12-05)
+
+Decision 0008, `docs/specs/money-pockets.md`. This is an update, not a redesign: the blocks, their order and their look stay. Changes:
+
+- **Jajan left** comes from `computePockets()` and never shows below Rp0. The cycle follows payday when one is set (otherwise the calendar month).
+- **Over state:** big number Rp0, a yellow "Jatah habis" label next to it, full yellow bar, mascot `semangat`, and one line under the bar: "Lewat RpX · pakai uang utama". Safe and low states keep one line: "Terpakai RpX · aman" / "· menipis". A small link "Atur ›" on the same line opens the monthly plan. The old two-line mood text and the large "Atur kuota" link are removed, so the card gets shorter.
+- Caption "dari kuota RpX" → "dari jatah RpX".
+- Footer row: "Total uangmu", "Uang utama" (was "Dompet"), "Tabungan". Hidden by default as "Rp ••••••"; the eye button toggles and the choice is remembered (`amountsHidden`). Tapping the numbers opens the sheet "Kantong uangmu" (jatah jajan, kebutuhan rutin, uang utama, tabungan, with "Atur kebutuhan rutin").
+- Amounts: full when they fit, short form ("Rp53,9 jt") when they do not (money display rule in the money pockets spec).
+- New card under the hero, only for users without money setup: "Atur rencana bulananmu" (`docs/specs/money-setup.md`).
+- New card under the quick actions, only when a bill is due within 3 days (`docs/specs/recurring-needs.md`).
+- Recent entries: the second line adds where the money went ("dibagi ke kantong", "lewat jatah", "kebutuhan").
+- Saving goal row uses the goal's icon artwork.
 
 ## Edge Cases
 

@@ -57,6 +57,9 @@ Scoring: count the signals per habit type. The type with the most signals wins. 
 
 ### 4. Jajan Budget
 
+> Revision drafted 2026-12-05: in the money setup flow this step is replaced by three steps (income, recurring needs, monthly plan), see `docs/specs/money-setup.md`. The step below remains as the fallback when the user skips money setup ("Lewati, pakai kuota jajan saja").
+
+
 - Step header with back to the result.
 - Title: "Berapa kuota jajanmu sebulan?"
 - Body: "Buat jajan, nongkrong, dan belanja kecil. Bisa diubah kapan saja."

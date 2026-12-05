@@ -1,6 +1,6 @@
 # Payday Reminder
 
-- Status: implemented (2026-11-13)
+- Status: implemented (2026-11-13); revision drafted 2026-12-05 (money pockets)
 - Tier: 1
 - Product reference: `docs/product/product-definition.md` (Features: Payday Reminder; Core Loop: "Payday reminder → set aside Rp300.000 in Smart Saving")
 - Depends on: `docs/specs/smart-saving.md` (the deposit flow), `docs/specs/home.md` (hosts the pop-up)
@@ -56,6 +56,11 @@ The form:
 - All scheduling is local (`expo-notifications`); nothing is sent to a server (decision 0002).
 - Delivery is best effort: Android may deliver up to an hour after 09:00 (inexact alarm window), which is fine for a reminder.
 - Known gap: the notification uses the default small icon; a monochrome app icon for notifications is still to be added.
+
+### Revision: Money Pockets (draft, 2026-12-05)
+
+- The payday is now also asked in money setup (step 1) and defines the jajan cycle (`docs/specs/money-pockets.md`).
+- "Sisihkan sekarang" in the pop-up opens "Bagi pemasukan" (record the salary and split it) when money setup is done; otherwise it keeps opening Add Deposit as today.
 
 ## Stored Data
 
