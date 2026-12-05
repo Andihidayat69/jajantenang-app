@@ -35,7 +35,7 @@ Grouped by habit stage. Tier sets build order: 1 = must have, 2 = next, 3 = mini
 | Stage | Feature | What it does | Premium part | Tier |
 |---|---|---|---|---|
 | Awareness | Financial Habit Check | Onboarding quiz that identifies the user's money habit type (impulsive, hard to save, not tracking), then sets the monthly jajan budget | — | 1 |
-| Awareness | Expense Tracker | Record income and spending by category; monthly summary and largest category | Scan bill, spending evaluation | 1 |
+| Awareness | Expense Tracker | Record income and spending by category; monthly summary and largest category | Scan bill (moved to Next as Scan to Record, decision 0009: free 3 scans a month, premium unlimited), spending evaluation | 1 |
 | Action | Money Pockets | Income is split into recurring needs, saving first, jajan allowance and main money; jajan past the allowance asks first; recurring needs (rent, bills, food, yearly costs) are set aside and reminded. Approved by the product owner 2026-12-05 (decision 0008) | — | 1 |
 | Action | Payday Reminder | User sets payday and an amount or percentage to save; a notification on payday prompts setting money aside first | — | 1 |
 | Action | Smart Saving | Named goals ("Tiket konser", "Dana darurat") with a user-set target; record deposits; show progress | Suggested target amount | 1 |

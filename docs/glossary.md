@@ -36,4 +36,6 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | over the allowance | A jajan expense larger than jajan left; the excess comes from main money after confirmation. On screen: "lewat jatah" | `overQuotaAmount` |
 | cycle | Payday to the day before the next payday, or the calendar month without a payday | `currentCycle()` |
 | money setup | Onboarding steps income, recurring needs and monthly plan. On screen: "Rencana bulanan" | `moneySetupCompletedAt` |
+| scan | Recording entries from payment screenshots or a receipt photo, read on the device. On screen: "Scan", "Catat dari foto" | `source: "scan"`, `src/features/scan/` |
+| merchant memory | The user's own corrections of shop names and categories from scans, kept on the phone | `merchant_memory` |
 | fallback mode | Users who skipped money setup: only the jajan allowance, no split | `moneySetupCompletedAt == null` |

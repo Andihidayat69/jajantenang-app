@@ -87,6 +87,7 @@ See `docs/specs/money-pockets.md`.
 - Saving a jajan expense larger than jajan left opens the over-allowance sheet before saving (no more "Kuota jajanmu sudah lewat" toast).
 - Need categories (Makan harian, Transportasi, Tagihan) show "Untuk kebutuhan" with the matching recurring need preselected, when the user has needs.
 - Saving an income opens "Bagi pemasukan" instead of returning to the tab.
+- The Add Entry header gets a camera icon that opens Scan to Record (`docs/specs/scan-to-record.md`); scanned entries have `source = scan`.
 - Each expense stores the pocket it was charged to and, when over the allowance, the excess.
 
 ## Stored Data

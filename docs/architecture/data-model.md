@@ -125,6 +125,16 @@ Added by the money pockets revision: `source` may also be `split` (from "Bagi pe
 
 Saved per goal = sum of its deposits.
 
+### Scan to Record (draft)
+
+Spec: `docs/specs/scan-to-record.md`, decision 0009.
+
+- `entries.source`: text, not null, default `manual`; `scan` for entries saved from a scan.
+- `merchant_memory`: `key` (text, primary key; lowercase shop name without punctuation), `name` (text, not null), `category` (text, not null), `updated_at` (ms). The user's corrections.
+- `scan_uses`: `id` (UUID), `used_on` (`YYYY-MM-DD`, indexed), `images` (integer). Free monthly quota = rows in the month.
+
+Images and OCR text are never stored.
+
 ### Recurring Needs (draft)
 
 Spec: `docs/specs/recurring-needs.md`.
