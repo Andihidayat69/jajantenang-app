@@ -36,8 +36,8 @@ If a document is contradictory or unclear, ask first; do not guess.
 
 This repo builds the **Next** version: a working app with real data storage. (v0.1 is a clickable prototype made outside this repo.)
 
-1. Tier 1: welcome and Financial Habit Check (ending with the jajan budget), Home, Pause Before Buying (the signature flow), Smart Saving, Payday Reminder, Expense Tracker.
-2. Tier 2: Daily Habit Mission, Habit Tracker, Progress Report.
+1. Tier 1: welcome and Financial Habit Check (ending with money setup, or the jajan budget when skipped), Home, Pause Before Buying (the signature flow), Smart Saving, Payday Reminder, Expense Tracker, Money Pockets with recurring needs (decision 0008).
+2. Tier 2: Daily Habit Mission, Habit Tracker, Progress Report, Smart Notifications.
 
 Out of scope: Saving Battle, leaderboards, saving with friends, Split Bill, bank or e-wallet connection, and the Later version (premium features, scan bill, full character animation). Full list and open questions are in `docs/product/product-definition.md`.
 

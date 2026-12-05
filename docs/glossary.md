@@ -7,7 +7,7 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | jajan | Spending on snacks, treats and small personal wants, as opposed to needs | — |
 | jajan budget | Monthly limit for jajan, set at the end of onboarding. On screen: "kuota jajan" | `jajanBudget` |
 | habit type | Result of the Financial Habit Check: impulsive ("Si Gercep"), hard to save ("Si Nanti-Nanti"), not tracking ("Si Mengalir") or steady ("Si Tenang") | `habitType`: `impulsive`, `hard_to_save`, `not_tracking`, `steady` |
-| jajan left | Jajan budget minus jajan spending minus money moved from jajan to saving (deposits from Pause Before Buying) in the current calendar month; can be negative. On screen: "sisa jajan" | `jajanLeft` (`jajanStatus().left`) |
+| jajan left | Jajan budget minus jajan spending minus money moved from jajan to saving (deposits from Pause Before Buying) in the current calendar month; can be negative. Money pockets revision (decision 0008): per cycle, plus top-ups, never below 0 (the excess is "over the allowance"). On screen: "sisa jajan" | `jajanLeft` (`jajanStatus().left`) |
 | entry | One recorded expense or income in Expense Tracker. On screen: "catatan" | `Entry` |
 | expense | Money spent, with a category. On screen: "pengeluaran" | `type: "expense"` |
 | income | Money received, no category. On screen: "pemasukan" | `type: "income"` |
@@ -28,3 +28,12 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | payday | The day of the month the user gets paid; in a shorter month, its last day. On screen: "hari gajian" | `paydayIn()`, `latestPayday()` |
 | payday reminder | Notification at 09:00 on payday plus a Home pop-up (payday and the 3 days after) to set money aside first. On screen: "pengingat gajian" | `profile.payday` (`day`, `saveAmount`) |
 | premium | Paid features, shown locked to free users | — |
+| pocket | One of the places money is split into: recurring needs, jajan allowance, main money (saving goals are the fourth). On screen: "kantong" | `pocket`: `needs`, `jajan`, `main` |
+| jajan allowance | The jajan budget per cycle, filled from income. On screen: "jatah jajan" (replaces "kuota jajan" on screen) | `jajanBudget`, pocket `jajan` |
+| main money | Money not set aside for needs, saving or jajan; covers anything the other pockets cannot. On screen: "uang utama" (was "Dompet") | pocket `main` |
+| recurring need | Spending that repeats: fixed, approximate or yearly; can be paid by someone else. On screen: "kebutuhan rutin" | `RecurringNeed` (`recurring_needs`) |
+| income split | Splitting an income into the pockets in order needs, saving, jajan, main. On screen: "Bagi pemasukan" | `allocations` (`kind = split`), `splitIncome()` |
+| over the allowance | A jajan expense larger than jajan left; the excess comes from main money after confirmation. On screen: "lewat jatah" | `overQuotaAmount` |
+| cycle | Payday to the day before the next payday, or the calendar month without a payday | `currentCycle()` |
+| money setup | Onboarding steps income, recurring needs and monthly plan. On screen: "Rencana bulanan" | `moneySetupCompletedAt` |
+| fallback mode | Users who skipped money setup: only the jajan allowance, no split | `moneySetupCompletedAt == null` |

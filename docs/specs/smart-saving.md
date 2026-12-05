@@ -92,6 +92,12 @@ Decided 2026-11-13. A deposit made from Pause Before Buying moves money that was
 
 Saved per goal = sum of its deposits. Deposits are not expenses: they never appear in Catat. Only deposits with `source = pause` reduce jajan left (see Jajan Left and Deposits).
 
+## Revision: Money Pockets (draft, 2026-12-05)
+
+- Deposits created by "Bagi pemasukan" have `source = split` and link to the income (`incomeId`); deleting the income keeps the deposit.
+- End-of-cycle "Tabung" creates a deposit with `source = leftover`.
+- Deposits are taken from main money when they are not from a split (decision 0008), so Tabung never makes another balance negative.
+
 ## Edge Cases
 
 - Editing a target below what is already saved: the goal becomes reached; no celebration (only deposits celebrate).
