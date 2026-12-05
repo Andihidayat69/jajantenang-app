@@ -46,7 +46,8 @@ Progress per image ("Membaca 2 dari 5…", each row "Membaca…", the amount, or
 ### C3 · Cek hasil
 
 - "N transaksi kebaca", "Centang yang mau dicatat. Kategori kami tebak dari nama toko, ketuk untuk ganti."
-- One row per transaction: checkbox (checked by default except the cases below), shop, amount, "<app> · <date> · <time>", category chip, optional "beli apa" note.
+- One compact row per transaction: checkbox (checked by default except the cases below), shop, a small category dot with "<kategori> · <app> · <jam>", amount. Rows that need attention are grouped in a card above the others.
+- Tapping a row opens its fields inline, all editable: **Nominal**, **Kategori**, **Toko**, **Beli apa?** (optional item), **Tanggal** (no future dates) and **Jam**. Edits change the totals and jajan left at once; rows do not move while being edited.
 - **Unsure fields** are yellow with "Cek lagi"; an unreadable amount shows an input "Nominal tidak kebaca. Isi sendiri, ya." and the row stays unchecked until filled.
 - **Not an expense:** top-ups ("Top up", "Isi saldo") and transfers between own accounts are unchecked with "Isi saldo, bukan pengeluaran". Incoming money ("Uang masuk", "Diterima", "Transfer masuk") becomes an **income** row (and opens "Bagi pemasukan" after saving). A transfer to a person's name asks "Ini bayar apa?" and stays unchecked until a category is chosen.
 - **Possible duplicate:** same amount within 10 minutes of an existing entry, or the same image twice → unchecked with "Mungkin sudah tercatat: ada Rp25.000 jam 15.20 di Catat. Centang kalau ini beda."
