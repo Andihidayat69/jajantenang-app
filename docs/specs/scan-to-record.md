@@ -99,9 +99,19 @@ No per-app templates. General rules, tried in order:
 - **App name** (shown only, optional): from header words; unknown is fine.
 - **Category:** first the user's own memory (below), then a keyword dictionary (`src/features/scan/merchant-keywords.ts`): `kopi`, `coffee`, `kedai`, `warung`, `bakso` → Makan & jajan; `indomaret`, `alfamart` → Belanja (Makan & jajan by default, editable); `grab`, `gojek` ride, `KRL`, `MRT`, `pertamina` → Transportasi; `PLN`, `token`, `PDAM`, `telkomsel`, `indihome`, `pulsa`, `kuota` → Tagihan; `shopee`, `tokopedia`, `lazada` → Belanja online; `netflix`, `spotify`, `bioskop`, `XXI`, `CGV` → Hiburan; else Lainnya.
 
-### 4. Confidence
+### 4. Confidence and Filling Gaps
 
-Each field gets high, medium or low. Low is shown yellow with "Cek lagi". Rows are never saved without the user tapping "Catat".
+Each field gets high, medium or low. Rows are never saved without the user tapping "Catat".
+
+| Field | High | Medium | Low or not read |
+|---|---|---|---|
+| Amount | Filled, row checked | Best candidate filled, yellow "Cek lagi", row checked | **Never guessed silently.** Empty input "Isi nominal", plus up to 3 tap-to-fill chips "Mungkin: Rp18.000 · Rp20.000" from the other money-looking numbers on the image; row unchecked until filled. Money is the one field the app never fills on its own when unsure |
+| Shop | Filled | Filled, yellow | "Pembayaran <app>" (or "Pembayaran QRIS"); editable |
+| Date and time | Filled | Filled, yellow | The image's own date (file or capture time); otherwise now; yellow |
+| Category | From merchant memory or keywords | — | The category last used with the same app, else Makan & jajan; the chip is shown so it is easy to change |
+| Type | Payment, incoming, top-up | — | Treated as a payment, row unchecked, "Ini bayar apa?" |
+
+Yellow fields stay yellow until the user taps the row or saves; the save button counts them: "Catat 4 · 1 belum dicek" is allowed (the user decides).
 
 ### 5. Privacy Filter
 
