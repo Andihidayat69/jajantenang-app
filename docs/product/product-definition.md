@@ -42,6 +42,7 @@ Grouped by habit stage. Tier sets build order: 1 = must have, 2 = next, 3 = mini
 | Action | Pause Before Buying | **Signature flow.** Enter item and price, see the budget left if bought, answer a reflection question, decide to buy or wait. Waiting shows money saved, gives points, and offers moving it to savings. Every decision is logged. | Buy-or-wait advice | 1 |
 | Action | Saving Challenge | Daily saving challenge with user-chosen amount and duration | — | 3 |
 | Motivation | Smart Notifications | Daily reminders at times the user ticks, with a useful message chosen from the user's day; local only. Approved 2026-12-05 | — | 2 |
+| Motivation | Friend Nudge | Add friends with a code; nudge them to save with fixed lines; they get a notification from Jajan Tenang. No money data, no ranking, no chat. Needs the small backend in decision 0010. Approved 2026-12-08 | — | 2 |
 | Motivation | Daily Habit Mission | Short quiz-style missions that build money awareness, graded by user level | — | 2 |
 | Motivation | Reward & Achievement | Points for missions and streaks; points unlock mascot items | — | 3 (item shop) |
 | Monitoring | Habit Tracker | Daily checklist (save, record, mission) and a consistency calendar | — | 2 |
@@ -57,7 +58,7 @@ Example: salary Rp3.000.000, goal Rp300.000 a month. Payday reminder → set asi
 
 ## Out of Scope
 
-- Never in the product: Saving Battle, leaderboards, saving challenges with friends.
+- Never in the product: Saving Battle, leaderboards, saving challenges with friends (comparing or pooling money). Friend Nudge (reminders only, no money data) is allowed by decision 0010. No in-app chat.
 - Not planned: Split Bill (dropped on 2026-11-05).
 - Later version: premium features, real scan bill processing, full character animation.
 - Not planned yet: connection to real bank accounts or e-wallets.

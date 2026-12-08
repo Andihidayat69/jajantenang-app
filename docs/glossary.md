@@ -38,4 +38,6 @@ Domain terms, what they mean, and the single name to use in code. Add a term the
 | money setup | Onboarding steps income, recurring needs and monthly plan. On screen: "Rencana bulanan" | `moneySetupCompletedAt` |
 | scan | Recording entries from payment screenshots or a receipt photo, read on the device. On screen: "Scan", "Catat dari foto" | `source: "scan"`, `src/features/scan/` |
 | merchant memory | The user's own corrections of shop names and categories from scans, kept on the phone | `merchant_memory` |
+| friend nudge | A one-tap reminder to a friend to save, delivered as a notification from Jajan Tenang. On screen: "colek", "Colek teman" | `nudges`, `send_nudge` |
+| friend code | A user's code for adding friends, `JT-` + 5 characters. On screen: "Kode temanmu" | `friend_code` |
 | fallback mode | Users who skipped money setup: only the jajan allowance, no split | `moneySetupCompletedAt == null` |
