@@ -36,10 +36,10 @@ If a document is contradictory or unclear, ask first; do not guess.
 
 This repo builds the **Next** version: a working app with real data storage. (v0.1 is a clickable prototype made outside this repo.)
 
-1. Tier 1: welcome and Financial Habit Check (ending with the jajan budget), Home, Pause Before Buying (the signature flow), Smart Saving, Payday Reminder, Expense Tracker.
-2. Tier 2: Daily Habit Mission, Habit Tracker, Progress Report.
+1. Tier 1: welcome and Financial Habit Check (ending with money setup, or the jajan budget when skipped), Home, Pause Before Buying (the signature flow), Smart Saving, Payday Reminder, Expense Tracker, Money Pockets with recurring needs (decision 0008).
+2. Tier 2: Daily Habit Mission, Habit Tracker, Progress Report, Smart Notifications, Scan to Record (on-device, decision 0009), Friend Nudge (decision 0010).
 
-Out of scope: Saving Battle, leaderboards, saving with friends, Split Bill, bank or e-wallet connection, and the Later version (premium features, scan bill, full character animation). Full list and open questions are in `docs/product/product-definition.md`.
+Out of scope: Saving Battle, leaderboards, shared or compared saving with friends (nudges only, decision 0010), chat, Split Bill, bank or e-wallet connection, and the Later version (other premium features, cloud OCR, full character animation). Full list and open questions are in `docs/product/product-definition.md`.
 
 ## Hard Rules
 
@@ -52,7 +52,7 @@ Out of scope: Saving Battle, leaderboards, saving with friends, Split Bill, bank
 
 Expo (React Native) with TypeScript, using development builds (not Expo Go). Local-first: no backend, all data in an on-device SQLite database encrypted with SQLCipher, accessed through Drizzle ORM. Tests: Jest + React Native Testing Library, Maestro for end-to-end. Details in `docs/architecture/architecture.md`, reasons in `docs/decisions/0001`–`0004`.
 
-The app sends no user data over the network. Adding any network call or backend needs a new decision.
+The app sends no user data over the network, with one exception: the Friend Nudge service (decision 0010) receives a nickname, friend code, push token, friendships and nudges, never financial data. Adding any other network call or backend needs a new decision.
 
 Expo ships breaking changes every SDK release; do not rely on memory for Expo or React Native APIs. Check the `expo` major version in `package.json` and read the matching docs at `https://docs.expo.dev/versions/v<major>.0.0/` (index: `https://docs.expo.dev/llms.txt`).
 

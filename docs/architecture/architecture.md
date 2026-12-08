@@ -13,14 +13,14 @@ Android and iOS. The app must install and run on both.
 | Mobile framework | Expo (React Native), TypeScript, development builds (not Expo Go) | 0001 |
 | Motion | React Native Reanimated; Lottie or Rive later for full character animation | 0001 |
 | Notifications | `expo-notifications` (local, scheduled on the device) | 0001 |
-| Backend | None in the Next version (local-first) | 0002 |
+| Backend | None for user data (local-first). Friend Nudge only: Supabase (anonymous auth, Postgres, functions) + Expo push service | 0002, 0010 |
 | Data storage | SQLite (`expo-sqlite`) encrypted with SQLCipher, Drizzle ORM | 0003 |
 | Encryption key | `expo-secure-store` (Keychain / Keystore) | 0003 |
 | Tests | Jest + React Native Testing Library; Maestro for end-to-end | 0004 |
 
 ## Data Flow
 
-Everything happens on the device; the app sends no user data over the network.
+Everything happens on the device; the app sends no user data over the network. The one exception is Friend Nudge (decision 0010): nickname, friend code, push token, friendships and nudges go to its small backend; financial data never does.
 
 1. On start, the root layout (`src/app/_layout.tsx`) loads the fonts, reads the database key from the secure store (creating it on first launch), opens the encrypted database, runs pending migrations and loads the profile. The splash screen stays up until this is done; if the database cannot be opened, a friendly error screen shows instead.
 2. With no profile, only the onboarding routes are reachable; with a profile, only the main tabs (`Stack.Protected`).

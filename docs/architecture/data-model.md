@@ -28,6 +28,20 @@ The single local user. Exactly one row (`id = 1`), written when onboarding compl
 | `paydaySaveAmount` | `payday_save_amount` | integer | Rupiah to set aside on payday; empty when off |
 | `paydayHandledFor` | `payday_handled_for` | text | The payday (`YYYY-MM-DD`) whose pop-up was last acted on, so it shows once per payday |
 
+Added by the money pockets revision (draft, decision 0008):
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `incomeSource` | `income_source` | text | `salary`, `parents`, `freelance` or `irregular`; empty in fallback mode |
+| `monthlyIncome` | `monthly_income` | integer | Rupiah, Rp1.000 to Rp1.000.000.000; the user's estimate from money setup |
+| `moneySetupCompletedAt` | `money_setup_completed_at` | integer (ms) | Empty: fallback mode (jajan allowance only) and the Home setup card |
+| `amountsHidden` | `amounts_hidden` | integer (boolean), not null, default 1 | Home footer amounts hidden |
+| `reminderEnabled` | `reminder_enabled` | integer (boolean), not null, default 0 | Smart Notifications |
+| `reminderTimes` | `reminder_times` | text | JSON array of `HH:MM`, at most 5 |
+| `notificationsHideAmounts` | `notifications_hide_amounts` | integer (boolean), not null, default 1 | |
+
+`jajanBudget` is now the jajan allowance per cycle (on screen "jatah jajan"); `paydaySaveAmount` is the "Nabung duluan" amount in the income split.
+
 Quiz answers are not stored. Scheduled payday notifications live in the operating system, found by the identifier prefix `payday-`; they are not stored.
 
 ### Entries
@@ -44,6 +58,16 @@ Recorded expenses and income, one row per entry. Spec: `docs/specs/expense-track
 | `occurredOn` | `occurred_on` | text, not null | Local calendar date `YYYY-MM-DD` (indexed). Month filters compare this, so an entry stays on the day the user picked even if the time zone changes |
 | `createdAt` | `created_at` | integer (ms), not null | |
 | `updatedAt` | `updated_at` | integer (ms), not null | |
+
+Added by the money pockets revision (draft, decision 0008):
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `pocket` | `pocket` | text | Expenses only: `jajan`, `needs` or `main`. Migration fills it from the category (jajan categories → `jajan`, others → `main`) |
+| `needId` | `need_id` | text | Foreign key to `recurring_needs.id`, `ON DELETE SET NULL` |
+| `overQuotaAmount` | `over_quota_amount` | integer | Rupiah of a jajan expense above jajan left, charged to main money; ≥ 0 |
+
+New category code `meals` (Makan harian), not a jajan category.
 
 Whether a category counts against the jajan budget (Makan & jajan, Belanja online, Hiburan) is defined in code (`src/features/expenses/categories.ts`), not stored.
 
@@ -97,7 +121,55 @@ Money recorded as set aside toward a goal. Not expenses.
 | `createdAt` | `created_at` | integer (ms), not null | |
 | `updatedAt` | `updated_at` | integer (ms), not null | |
 
+Added by the money pockets revision: `source` may also be `split` (from "Bagi pemasukan") or `leftover` (end-of-cycle jajan left); new column `income_id` (text, foreign key to `entries.id`, `ON DELETE SET NULL`).
+
 Saved per goal = sum of its deposits.
+
+### Scan to Record (draft)
+
+Spec: `docs/specs/scan-to-record.md`, decision 0009.
+
+- `entries.source`: text, not null, default `manual`; `scan` for entries saved from a scan.
+- `merchant_memory`: `key` (text, primary key; lowercase shop name without punctuation), `name` (text, not null), `category` (text, not null), `updated_at` (ms). The user's corrections.
+- `scan_uses`: `id` (UUID), `used_on` (`YYYY-MM-DD`, indexed), `images` (integer). Free monthly quota = rows in the month.
+
+Images and OCR text are never stored.
+
+### Recurring Needs (draft)
+
+Spec: `docs/specs/recurring-needs.md`.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID |
+| `name` | `name` | text, not null | Up to 30 characters, trimmed |
+| `icon` | `icon` | text, not null | `kos`, `listrik`, `kuota`, `wifi`, `cicilan`, `langganan`, `makan`, `transport`, `ortu`, `lainnya` |
+| `category` | `category` | text, not null | Expense category used when paid (`bills`, `transport`, `meals`, `other`) |
+| `kind` | `kind` | text, not null | `fixed` or `approx` |
+| `frequency` | `frequency` | text, not null | `monthly` or `yearly` |
+| `amount` | `amount` | integer, not null | Rupiah per occurrence; > 0 |
+| `dueDay` | `due_day` | integer | 1–31; fixed monthly and yearly |
+| `dueMonth` | `due_month` | integer | 1–12; yearly only |
+| `paidByOther` | `paid_by_other` | integer (boolean), not null, default 0 | Not set aside |
+| `createdAt`, `updatedAt` | | integer (ms), not null | |
+| `archivedAt` | `archived_at` | integer (ms) | Deleted needs are archived so past expenses keep their link |
+
+### Allocations (draft)
+
+Money put into a pocket. Spec: `docs/specs/money-pockets.md`.
+
+| Field (code) | Column | Type | Notes |
+|---|---|---|---|
+| `id` | `id` | text, primary key | UUID |
+| `kind` | `kind` | text, not null | `split` (from an income), `opening` (money setup), `topup` (jajan top-up), `cycle_end` (leftovers moved), `legacy` (migration) |
+| `pocket` | `pocket` | text, not null | `needs`, `jajan` or `main` |
+| `needId` | `need_id` | text | For `needs`: which need. Foreign key, `ON DELETE SET NULL` |
+| `incomeId` | `income_id` | text | For `split` and `legacy`: the income. Foreign key to `entries.id`, `ON DELETE CASCADE` |
+| `amount` | `amount` | integer, not null | Rupiah; may be negative for the "from" side of a move (`topup`, `cycle_end`) |
+| `occurredOn` | `occurred_on` | text, not null | `YYYY-MM-DD` (indexed) |
+| `createdAt` | `created_at` | integer (ms), not null | |
+
+A move (top-up, cycle end) is two rows with opposite amounts written in one transaction. Pocket balances are never stored; `computePockets()` replays everything (personal-scale data, already in memory).
 
 ## Relations
 
@@ -106,3 +178,4 @@ Foreign keys are enforced (`PRAGMA foreign_keys = ON` when the database opens).
 - `pauses.entry_id` → `entries.id` (optional, on delete set null).
 - `deposits.goal_id` → `goals.id` (required, on delete cascade).
 - `deposits.pause_id` → `pauses.id` (optional, on delete set null).
+- Draft (decision 0008): `entries.need_id` → `recurring_needs.id` (set null); `deposits.income_id` → `entries.id` (set null); `allocations.income_id` → `entries.id` (cascade); `allocations.need_id` → `recurring_needs.id` (set null).
